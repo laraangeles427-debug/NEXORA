@@ -1,4 +1,4 @@
-/* NEXORA · Currículo extendido 2026. Contenido educativo revisado al 03-12-2026. */
+/* NEXORA · Currículo de 75 niveles. Revisión normativa: 03-12-2026. */
 window.NEXORA_CURRICULA_2026 = {
   "finanzas": [
     [
@@ -292,6 +292,202 @@ window.NEXORA_CURRICULA_2026 = {
       "Preparas el expediente educativo de una microempresa ficticia para 2026 y separas hechos confirmados de datos que todavía faltan.",
       "Presentar una ruta de cumplimiento transparente sin reemplazar asesoría tributaria profesional.",
       "El producto final es una guía didáctica, no una declaración real ni asesoría legal. Las tarifas, plazos y obligaciones deben reconfirmarse al momento de cada periodo."
+    ]
+  ],
+  "tecnologia": [
+    [
+      "Navegación y buscadores",
+      "Un buscador localiza páginas y documentos a partir de palabras clave y filtros.",
+      "Elegir términos concretos, comparar resultados y evitar abrir enlaces sospechosos.",
+      "Investigas un tema escolar y ajustas las palabras clave para encontrar fuentes relevantes.",
+      "Encontrar información útil con menos ruido y mayor seguridad.",
+      "Ejemplo aplicado: Elegir términos concretos, comparar resultados y evitar abrir enlaces sospechosos. Después comprueba: Encontrar información útil con menos ruido y mayor seguridad."
+    ],
+    [
+      "Evaluación de fuentes",
+      "Una fuente confiable identifica autoría, fecha, evidencia y propósito de publicación.",
+      "Comprobar quién publica, cuándo se actualizó y si otras fuentes confiables confirman el dato.",
+      "Encuentras una guía antigua y contrastas su contenido con una fuente institucional vigente.",
+      "Distinguir información sustentada de rumores, publicidad o contenido desactualizado.",
+      "Ejemplo aplicado: Comprobar quién publica, cuándo se actualizó y si otras fuentes confiables confirman el dato. Después comprueba: Distinguir información sustentada de rumores, publicidad o contenido desactualizado."
+    ],
+    [
+      "Documentos digitales",
+      "Un procesador de texto permite redactar, estructurar, revisar y compartir documentos.",
+      "Usar títulos, párrafos claros, ortografía, fuentes legibles y nombres de archivo descriptivos.",
+      "Preparas un informe y utilizas estilos de título para que sea fácil de leer y navegar.",
+      "Comunicar ideas de forma ordenada, editable y profesional.",
+      "Ejemplo aplicado: Usar títulos, párrafos claros, ortografía, fuentes legibles y nombres de archivo descriptivos. Después comprueba: Comunicar ideas de forma ordenada, editable y profesional."
+    ],
+    [
+      "Hojas de cálculo",
+      "Una hoja de cálculo organiza datos en celdas y permite calcular mediante fórmulas.",
+      "Separar encabezados y datos, usar fórmulas verificables y revisar referencias antes de compartir.",
+      "Registras gastos escolares y calculas el total con una fórmula en lugar de sumar manualmente.",
+      "Reducir errores y convertir datos en información comprensible.",
+      "Ejemplo aplicado: Separar encabezados y datos, usar fórmulas verificables y revisar referencias antes de compartir. Después comprueba: Reducir errores y convertir datos en información comprensible."
+    ],
+    [
+      "Presentaciones visuales",
+      "Una presentación combina texto y recursos visuales para explicar una idea a una audiencia.",
+      "Organizar una idea por diapositiva, priorizar legibilidad y citar imágenes o datos ajenos.",
+      "Expones un proyecto y reemplazas párrafos largos por ideas clave y gráficos claros.",
+      "Explicar resultados con claridad sin saturar a quienes escuchan.",
+      "Ejemplo aplicado: Organizar una idea por diapositiva, priorizar legibilidad y citar imágenes o datos ajenos. Después comprueba: Explicar resultados con claridad sin saturar a quienes escuchan."
+    ],
+    [
+      "Entornos virtuales de aprendizaje",
+      "Un aula virtual reúne materiales, tareas, evaluaciones, avisos y comunicación académica.",
+      "Revisar instrucciones, fechas y archivos; entregar la actividad y confirmar el envío.",
+      "Tu docente publica una tarea y verificas que el archivo correcto quedó enviado.",
+      "Gestionar el aprendizaje y las entregas sin perder información.",
+      "Ejemplo aplicado: Revisar instrucciones, fechas y archivos; entregar la actividad y confirmar el envío. Después comprueba: Gestionar el aprendizaje y las entregas sin perder información."
+    ],
+    [
+      "Colaboración en la nube",
+      "Las herramientas en la nube permiten crear y editar archivos compartidos con permisos.",
+      "Definir quién puede ver o editar, usar comentarios y revisar el historial de cambios.",
+      "Un equipo elabora un informe y asigna permisos de edición solo a sus integrantes.",
+      "Trabajar en equipo con control de versiones y responsabilidades claras.",
+      "Ejemplo aplicado: Definir quién puede ver o editar, usar comentarios y revisar el historial de cambios. Después comprueba: Trabajar en equipo con control de versiones y responsabilidades claras."
+    ],
+    [
+      "Comunicación digital",
+      "La comunicación digital requiere adaptar el mensaje, el canal y el tono al propósito.",
+      "Escribir asuntos claros, respetar horarios y comprobar destinatario y archivos adjuntos.",
+      "Envías una consulta formal a tu docente y revisas el mensaje antes de enviarlo.",
+      "Comunicarte con respeto y evitar errores o malentendidos.",
+      "Ejemplo aplicado: Escribir asuntos claros, respetar horarios y comprobar destinatario y archivos adjuntos. Después comprueba: Comunicarte con respeto y evitar errores o malentendidos."
+    ],
+    [
+      "Ciudadanía y huella digital",
+      "La huella digital es el rastro de datos que dejamos al publicar, comentar o utilizar servicios.",
+      "Pensar antes de publicar, respetar derechos de autor y cuidar la reputación propia y ajena.",
+      "Una publicación incluye datos de otra persona y solicitas permiso antes de compartirla.",
+      "Participar en línea de manera responsable, respetuosa y consciente.",
+      "Ejemplo aplicado: Pensar antes de publicar, respetar derechos de autor y cuidar la reputación propia y ajena. Después comprueba: Participar en línea de manera responsable, respetuosa y consciente."
+    ],
+    [
+      "Ciberseguridad cotidiana",
+      "La ciberseguridad protege dispositivos, cuentas y datos frente a accesos o engaños.",
+      "Usar contraseñas únicas, autenticación adicional y verificar enlaces y remitentes.",
+      "Recibes un mensaje urgente que pide tu clave y confirmas por un canal oficial sin abrir el enlace.",
+      "Reducir riesgos de suplantación, fraude y pérdida de información.",
+      "Ejemplo aplicado: Usar contraseñas únicas, autenticación adicional y verificar enlaces y remitentes. Después comprueba: Reducir riesgos de suplantación, fraude y pérdida de información."
+    ],
+    [
+      "Creación multimedia",
+      "Los recursos multimedia combinan imágenes, audio y video para comunicar contenidos.",
+      "Elegir formatos adecuados, comprimir archivos y respetar licencias y permisos de uso.",
+      "Creas un tutorial breve y utilizas imágenes propias o con licencia permitida.",
+      "Producir recursos claros, accesibles y respetuosos de la autoría.",
+      "Ejemplo aplicado: Elegir formatos adecuados, comprimir archivos y respetar licencias y permisos de uso. Después comprueba: Producir recursos claros, accesibles y respetuosos de la autoría."
+    ],
+    [
+      "Proyecto digital integrador",
+      "Un proyecto digital integra planificación, herramientas, seguridad, colaboración y evaluación.",
+      "Definir objetivo, audiencia, recursos, cronograma, permisos y criterios para revisar el resultado.",
+      "Diseñas una guía digital para tu curso y pruebas su claridad antes de compartirla.",
+      "Entregar una solución digital útil, segura y evaluable.",
+      "Ejemplo aplicado: Definir objetivo, audiencia, recursos, cronograma, permisos y criterios para revisar el resultado. Después comprueba: Entregar una solución digital útil, segura y evaluable."
+    ]
+  ],
+  "inclusion": [
+    [
+      "Navegación accesible",
+      "Una navegación accesible ofrece estructura clara, controles identificables y alternativas de interacción.",
+      "Usar encabezados, enlaces descriptivos, foco visible y recorridos previsibles.",
+      "Navegas una página con teclado y reconoces dónde estás gracias al foco visible.",
+      "Encontrar funciones sin depender exclusivamente del ratón o de señales visuales.",
+      "Ejemplo aplicado: Usar encabezados, enlaces descriptivos, foco visible y recorridos previsibles. Después comprueba: Encontrar funciones sin depender exclusivamente del ratón o de señales visuales."
+    ],
+    [
+      "Lectura y escritura accesibles",
+      "Los contenidos accesibles presentan lenguaje claro, estructura y formatos que facilitan comprender y producir textos.",
+      "Usar frases directas, títulos descriptivos, listas y documentos compatibles con lectores de pantalla.",
+      "Preparas una guía con encabezados ordenados y explicas las siglas la primera vez que aparecen.",
+      "Comprender y compartir información con menos barreras.",
+      "Ejemplo aplicado: Usar frases directas, títulos descriptivos, listas y documentos compatibles con lectores de pantalla. Después comprueba: Comprender y compartir información con menos barreras."
+    ],
+    [
+      "Accesibilidad visual",
+      "Las opciones visuales incluyen contraste, ampliación, lectores de pantalla y descripciones alternativas.",
+      "Ajustar contraste y zoom, añadir texto alternativo y no comunicar solo mediante colores.",
+      "Una imagen contiene información importante y añades una descripción que explica su contenido.",
+      "Permitir que más personas perciban y comprendan la información.",
+      "Ejemplo aplicado: Ajustar contraste y zoom, añadir texto alternativo y no comunicar solo mediante colores. Después comprueba: Permitir que más personas perciban y comprendan la información."
+    ],
+    [
+      "Accesibilidad auditiva",
+      "La accesibilidad auditiva utiliza subtítulos, transcripciones y señales visuales equivalentes al audio.",
+      "Incluir subtítulos sincronizados y transcripciones completas en materiales audiovisuales.",
+      "Publicas una clase grabada y adjuntas subtítulos y una transcripción revisada.",
+      "Acceder al contenido sin depender de escuchar el audio.",
+      "Ejemplo aplicado: Incluir subtítulos sincronizados y transcripciones completas en materiales audiovisuales. Después comprueba: Acceder al contenido sin depender de escuchar el audio."
+    ],
+    [
+      "Navegación por teclado y movilidad",
+      "La interacción por teclado y controles alternativos facilita usar servicios con distintas capacidades motoras.",
+      "Comprobar el orden del foco, permitir pausas y evitar controles que exijan movimientos precisos.",
+      "Completar un formulario usando Tab, Enter y las indicaciones visibles.",
+      "Navegar y completar tareas con métodos de interacción flexibles.",
+      "Ejemplo aplicado: Comprobar el orden del foco, permitir pausas y evitar controles que exijan movimientos precisos. Después comprueba: Navegar y completar tareas con métodos de interacción flexibles."
+    ],
+    [
+      "Tecnologías de apoyo",
+      "Las tecnologías de apoyo incluyen lectores de pantalla, dictado, magnificadores y dispositivos alternativos.",
+      "Identificar la barrera, elegir la herramienta apropiada y practicar sus funciones básicas.",
+      "Una persona utiliza dictado por voz para redactar cuando escribir con teclado le resulta difícil.",
+      "Aumentar autonomía mediante herramientas ajustadas a cada necesidad.",
+      "Ejemplo aplicado: Identificar la barrera, elegir la herramienta apropiada y practicar sus funciones básicas. Después comprueba: Aumentar autonomía mediante herramientas ajustadas a cada necesidad."
+    ],
+    [
+      "Diseño universal para el aprendizaje",
+      "El diseño universal ofrece múltiples formas de presentar información, participar y demostrar lo aprendido.",
+      "Combinar texto, audio, ejemplos, práctica y alternativas de respuesta sin bajar el objetivo educativo.",
+      "Una lección ofrece lectura, audio y una actividad visual para alcanzar el mismo objetivo.",
+      "Ampliar oportunidades de aprendizaje para grupos diversos.",
+      "Ejemplo aplicado: Combinar texto, audio, ejemplos, práctica y alternativas de respuesta sin bajar el objetivo educativo. Después comprueba: Ampliar oportunidades de aprendizaje para grupos diversos."
+    ],
+    [
+      "Comunicación inclusiva",
+      "La comunicación inclusiva utiliza lenguaje respetuoso, formatos alternativos y canales comprensibles.",
+      "Preguntar preferencias, evitar estereotipos y ofrecer texto, audio o apoyos cuando sean necesarios.",
+      "En una actividad grupal acuerdas cómo compartir instrucciones para que todos puedan participar.",
+      "Favorecer participación sin excluir ni asumir necesidades ajenas.",
+      "Ejemplo aplicado: Preguntar preferencias, evitar estereotipos y ofrecer texto, audio o apoyos cuando sean necesarios. Después comprueba: Favorecer participación sin excluir ni asumir necesidades ajenas."
+    ],
+    [
+      "Privacidad y seguridad para todos",
+      "La protección digital debe ser comprensible y aplicable por personas con diferentes niveles de experiencia.",
+      "Explicar permisos en lenguaje claro, proteger claves y verificar solicitudes antes de compartir datos.",
+      "Una aplicación solicita acceso a contactos sin explicar para qué y revisas o rechazas el permiso.",
+      "Tomar decisiones informadas y reducir riesgos de abuso o exposición.",
+      "Ejemplo aplicado: Explicar permisos en lenguaje claro, proteger claves y verificar solicitudes antes de compartir datos. Después comprueba: Tomar decisiones informadas y reducir riesgos de abuso o exposición."
+    ],
+    [
+      "Servicios y trámites digitales",
+      "Los servicios digitales permiten realizar consultas y gestiones, pero deben ser seguros y comprensibles.",
+      "Verificar el sitio oficial, leer requisitos y solicitar apoyo confiable sin compartir credenciales.",
+      "Necesitas realizar un trámite y confirmas que estás en el portal oficial antes de ingresar datos.",
+      "Acceder a oportunidades y servicios con autonomía y seguridad.",
+      "Ejemplo aplicado: Verificar el sitio oficial, leer requisitos y solicitar apoyo confiable sin compartir credenciales. Después comprueba: Acceder a oportunidades y servicios con autonomía y seguridad."
+    ],
+    [
+      "Autonomía y solución de barreras",
+      "La autonomía digital se fortalece al identificar obstáculos, probar ajustes y evaluar resultados.",
+      "Describir la barrera, elegir una alternativa, probarla y registrar qué funcionó.",
+      "Un botón no se puede activar con teclado y reportas el problema y buscas una ruta alternativa segura.",
+      "Resolver tareas y comunicar barreras de manera práctica.",
+      "Ejemplo aplicado: Describir la barrera, elegir una alternativa, probarla y registrar qué funcionó. Después comprueba: Resolver tareas y comunicar barreras de manera práctica."
+    ],
+    [
+      "Proyecto de inclusión digital comunitaria",
+      "Un proyecto inclusivo identifica necesidades reales y propone una solución digital accesible y evaluable.",
+      "Consultar a las personas usuarias, definir objetivos, probar accesibilidad y mejorar con retroalimentación.",
+      "Organizas una guía accesible para ayudar a tu comunidad a usar un servicio digital.",
+      "Crear una mejora útil que amplíe el acceso y la participación.",
+      "Ejemplo aplicado: Consultar a las personas usuarias, definir objetivos, probar accesibilidad y mejorar con retroalimentación. Después comprueba: Crear una mejora útil que amplíe el acceso y la participación."
     ]
   ]
 };
