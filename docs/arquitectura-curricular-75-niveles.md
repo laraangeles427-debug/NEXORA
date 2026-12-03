@@ -1,6 +1,6 @@
 # Arquitectura curricular NEXORA: 5 áreas × 15 niveles
 
-> Documento de diseño curricular interno. Define la ruta propuesta para desarrollar 75 niveles independientes. **No significa que los 75 niveles estén implementados en el sitio web.** La disponibilidad debe reflejarse siempre según contenidos, prácticas, evaluaciones y persistencia que hayan sido probados.
+> Documento de diseño curricular interno. Define la ruta propuesta para desarrollar 75 niveles independientes. La implementación de los 75 niveles se encuentra incorporada en la versión curricular 2026; cada publicación debe superar pruebas funcionales y revisión docente. La disponibilidad debe reflejarse según contenidos, prácticas y evaluaciones implementados; las pruebas de uso y la revisión docente deben documentarse antes de afirmar conformidad total.
 
 ## 1. Principios de diseño
 
@@ -140,19 +140,22 @@
 
 ## 9. Estados de implementación
 
-| Componente | Estado verificado en el prototipo |
+| Componente | Estado en la versión curricular 2026 |
 |---|---|
-| Educación Financiera | Tres niveles activos (básico, intermedio y avanzado), con clase, práctica, reto aplicado y evaluación. Los niveles 4–15 siguen en desarrollo. |
-| Contabilidad | Tres niveles activos (básico, intermedio y avanzado), con clase, práctica, reto aplicado y evaluación. Los niveles 4–15 siguen en desarrollo. |
-| Tributación | Tres niveles activos (básico, intermedio y avanzado), con clase, práctica, reto aplicado y evaluación. Los niveles 4–15 siguen en desarrollo; la normativa requiere revisión periódica en fuentes oficiales. |
-| Tecnología Educativa | Ruta de 15 niveles implementada en el prototipo, con clases, prácticas, retos aplicados y evaluaciones. Requiere validación pedagógica y pruebas con estudiantes. |
-| Inclusión Digital | Ruta de 15 niveles implementada en el prototipo, con clases, prácticas, retos aplicados y evaluaciones. Requiere validación de accesibilidad y pruebas con usuarios diversos. |
-| Cobertura actual | 39 de los 75 niveles previstos tienen ruta y banco de evaluación: 3 niveles en cada una de las tres áreas principales y 15 en cada una de las dos áreas transversales. Los 36 niveles restantes pertenecen a las áreas principales (niveles 4–15). |
-| Banco de evaluaciones | 312 preguntas activas: 8 por cada una de las 39 combinaciones área/nivel actualmente implementadas. El servicio `nexora-assessments` está activo y valida la sesión y la calificación en el servidor. |
-| NEXORA Access | Espacio transversal de preferencias y accesibilidad de la plataforma; no es un área curricular. |
-| Progreso y desbloqueos | El resultado de la evaluación se calcula y registra en servidor; la vista de progreso y parte del desbloqueo se reconcilian con almacenamiento local. Antes de un lanzamiento público debe completarse una revisión de autoridad del servidor y sincronización entre dispositivos. |
+| Educación Financiera | 15 niveles con clase, ejemplo, práctica, reto aplicado y banco de evaluación. |
+| Contabilidad | 15 niveles con clase, ejemplo, práctica, reto aplicado y banco de evaluación. |
+| Tributación | 15 niveles con clase, ejemplos y ejercicios. Las tarifas, porcentajes y plazos están fechados y vinculados a fuentes oficiales del SRI; deben reconfirmarse al cambiar el periodo o la normativa. |
+| Tecnología Educativa | 15 niveles con clase, práctica, reto y evaluación; incorpora referencias 2026 de ciberseguridad y protección de datos. |
+| Inclusión Digital | 15 niveles con clase, práctica, reto y evaluación; incorpora referencias ecuatorianas de acceso a información y comunicación y WCAG 2.2 como referencia técnica. |
+| Cobertura curricular | 75 de 75 niveles implementados: 15 en cada una de las cinco áreas. |
+| Banco de evaluaciones | 600 preguntas activas: ocho por cada combinación área/nivel de los 75 niveles. |
+| NEXORA Access | Espacio transversal de preferencias y accesibilidad; no es un área curricular. |
+| Progresión | Cada área tiene una ruta independiente. Se requiere aprobar los tres niveles iniciales y su examen integrador para abrir la fase 2; luego cada nivel se desbloquea al aprobar el anterior. |
+| Evidencia y vigencia | Se incluye una bitácora de fuentes normativas y técnicas con fecha de corte 03-12-2026 en `docs/fuentes-normativas-2026.md`. |
 
-## 10. Puertas de calidad antes de publicar un nivel
+**Alcance de la verificación:** la cobertura y el banco de preguntas están implementados en el sitio y en el servicio de evaluaciones. La revisión documental de fuentes no equivale a un dictamen jurídico, una certificación contable ni una validación pedagógica institucional. Las reglas tributarias deben comprobarse nuevamente para cada ejercicio y operación. La revisión docente y las pruebas de accesibilidad con personas usuarias reales siguen pendientes.
+
+## 10. Puertas de calidad para la validación docente y las revisiones futuras
 
 Un nivel no debe marcarse como disponible hasta cumplir todos estos puntos:
 
@@ -168,4 +171,4 @@ Un nivel no debe marcarse como disponible hasta cumplir todos estos puntos:
 - [ ] Evaluación del servidor y desbloqueo probados de extremo a extremo.
 
 ---
-**Regla de comunicación:** NEXORA debe distinguir siempre entre contenido diseñado, contenido en desarrollo, contenido publicado y contenido probado. La cobertura activa verificada es de 39 niveles; la meta curricular sigue siendo 75. La ambición de 75 niveles no justifica presentar como terminada una función que aún no ha superado sus pruebas.
+**Regla de comunicación:** NEXORA debe distinguir siempre entre contenido diseñado, contenido en desarrollo, contenido publicado y contenido probado. La cobertura curricular activa comprobada en navegador es de 75 niveles, con 600 preguntas activas en el banco del servidor. Las pruebas automatizadas verificaron carga de clase, práctica, reto, mapas, desbloqueo secuencial y vista móvil. La revisión docente de los contenidos y las pruebas de accesibilidad con personas usuarias siguen siendo controles distintos y necesarios.
