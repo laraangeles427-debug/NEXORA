@@ -140,14 +140,17 @@
 
 ## 9. Estados de implementación
 
-| Componente | Estado que debe mostrarse |
+| Componente | Estado verificado en el prototipo |
 |---|---|
-| Tres áreas actuales (Educación Financiera, Contabilidad y Tributación) | Hay contenido y flujo inicial para tres niveles; requiere ampliación curricular y adaptación del backend antes de declarar 15 niveles operativos. |
-| Tecnología Educativa | Existe una experiencia introductoria con módulos; no equivale a una ruta completa de 15 niveles. |
-| Inclusión Digital | Se define aquí su mapa curricular; la vista inicial no equivale a 15 niveles implementados. |
+| Educación Financiera | Tres niveles activos (básico, intermedio y avanzado), con clase, práctica, reto aplicado y evaluación. Los niveles 4–15 siguen en desarrollo. |
+| Contabilidad | Tres niveles activos (básico, intermedio y avanzado), con clase, práctica, reto aplicado y evaluación. Los niveles 4–15 siguen en desarrollo. |
+| Tributación | Tres niveles activos (básico, intermedio y avanzado), con clase, práctica, reto aplicado y evaluación. Los niveles 4–15 siguen en desarrollo; la normativa requiere revisión periódica en fuentes oficiales. |
+| Tecnología Educativa | Ruta de 15 niveles implementada en el prototipo, con clases, prácticas, retos aplicados y evaluaciones. Requiere validación pedagógica y pruebas con estudiantes. |
+| Inclusión Digital | Ruta de 15 niveles implementada en el prototipo, con clases, prácticas, retos aplicados y evaluaciones. Requiere validación de accesibilidad y pruebas con usuarios diversos. |
+| Cobertura actual | 39 de los 75 niveles previstos tienen ruta y banco de evaluación: 3 niveles en cada una de las tres áreas principales y 15 en cada una de las dos áreas transversales. Los 36 niveles restantes pertenecen a las áreas principales (niveles 4–15). |
+| Banco de evaluaciones | 312 preguntas activas: 8 por cada una de las 39 combinaciones área/nivel actualmente implementadas. El servicio `nexora-assessments` está activo y valida la sesión y la calificación en el servidor. |
 | NEXORA Access | Espacio transversal de preferencias y accesibilidad de la plataforma; no es un área curricular. |
-| Banco de evaluaciones | Existe una base inicial para tres áreas y tres niveles; debe ampliarse y revisarse antes de cubrir 75 niveles. |
-| Progreso y desbloqueos | Parte del progreso sigue gestionándose en el cliente; requiere autoridad del servidor antes de considerarse resistente a manipulación. |
+| Progreso y desbloqueos | El resultado de la evaluación se calcula y registra en servidor; la vista de progreso y parte del desbloqueo se reconcilian con almacenamiento local. Antes de un lanzamiento público debe completarse una revisión de autoridad del servidor y sincronización entre dispositivos. |
 
 ## 10. Puertas de calidad antes de publicar un nivel
 
@@ -165,4 +168,4 @@ Un nivel no debe marcarse como disponible hasta cumplir todos estos puntos:
 - [ ] Evaluación del servidor y desbloqueo probados de extremo a extremo.
 
 ---
-**Regla de comunicación:** NEXORA debe distinguir siempre entre contenido diseñado, contenido en desarrollo, contenido publicado y contenido probado. La ambición de 75 niveles no justifica presentar como terminada una función que aún no ha superado sus pruebas.
+**Regla de comunicación:** NEXORA debe distinguir siempre entre contenido diseñado, contenido en desarrollo, contenido publicado y contenido probado. La cobertura activa verificada es de 39 niveles; la meta curricular sigue siendo 75. La ambición de 75 niveles no justifica presentar como terminada una función que aún no ha superado sus pruebas.
