@@ -296,6 +296,30 @@ window.NEXORA_CURRICULA_2026 = {
   ],
   "tecnologia": [
     [
+      "Dispositivos digitales",
+      "Un dispositivo combina componentes físicos y programas para recibir, procesar y mostrar información.",
+      "Identificar sus componentes, comprobar su estado y elegir el equipo adecuado para la tarea.",
+      "Preparas una clase virtual y verificas batería, conexión, cámara y teclado antes de ingresar.",
+      "Usar el equipo con criterio y evitar interrupciones por fallas previsibles.",
+      "Ejemplo aplicado: Identificar sus componentes, comprobar su estado y elegir el equipo adecuado para la tarea. Después comprueba: Usar el equipo con criterio y evitar interrupciones por fallas previsibles."
+    ],
+    [
+      "Sistema operativo y ajustes",
+      "El sistema operativo administra el dispositivo, sus aplicaciones, archivos y preferencias.",
+      "Revisar actualizaciones, idioma, accesibilidad, almacenamiento y permisos antes de instalar algo.",
+      "Una aplicación no funciona y revisas la versión del sistema y los permisos necesarios.",
+      "Mantener un entorno estable, seguro y adaptado a la actividad.",
+      "Ejemplo aplicado: Revisar actualizaciones, idioma, accesibilidad, almacenamiento y permisos antes de instalar algo. Después comprueba: Mantener un entorno estable, seguro y adaptado a la actividad."
+    ],
+    [
+      "Archivos y carpetas",
+      "Los archivos guardan información y las carpetas permiten clasificarla para encontrarla fácilmente.",
+      "Nombrar documentos con claridad, organizarlos por tema y fecha y conservar copias de respaldo.",
+      "Guardas tareas de varias asignaturas y creas carpetas separadas para evitar confusiones.",
+      "Localizar, proteger y recuperar información sin duplicaciones innecesarias.",
+      "Ejemplo aplicado: Nombrar documentos con claridad, organizarlos por tema y fecha y conservar copias de respaldo. Después comprueba: Localizar, proteger y recuperar información sin duplicaciones innecesarias."
+    ],
+    [
       "Navegación y buscadores",
       "Un buscador localiza páginas y documentos a partir de palabras clave y filtros.",
       "Elegir términos concretos, comparar resultados y evitar abrir enlaces sospechosos.",
@@ -393,6 +417,30 @@ window.NEXORA_CURRICULA_2026 = {
     ]
   ],
   "inclusion": [
+    [
+      "Alfabetización digital inicial",
+      "La alfabetización digital reúne habilidades para usar dispositivos, información y servicios con autonomía.",
+      "Reconocer funciones básicas, practicar pasos con calma y pedir apoyo sin entregar contraseñas.",
+      "Una persona aprende a abrir una aplicación, volver al inicio y cerrar sesión de forma segura.",
+      "Realizar tareas digitales cotidianas con mayor confianza.",
+      "Ejemplo aplicado: Reconocer funciones básicas, practicar pasos con calma y pedir apoyo sin entregar contraseñas. Después comprueba: Realizar tareas digitales cotidianas con mayor confianza."
+    ],
+    [
+      "Acceso y configuración",
+      "La configuración del dispositivo puede reducir barreras mediante tamaño, idioma, sonido y controles.",
+      "Ajustar preferencias según las necesidades y comprobar que los cambios sean cómodos.",
+      "Aumentas el tamaño del texto para leer instrucciones sin forzar la vista.",
+      "Adaptar la tecnología a la persona y no exigir que todas la usen igual.",
+      "Ejemplo aplicado: Ajustar preferencias según las necesidades y comprobar que los cambios sean cómodos. Después comprueba: Adaptar la tecnología a la persona y no exigir que todas la usen igual."
+    ],
+    [
+      "Conectividad responsable",
+      "La conectividad permite acceder a recursos, pero depende de redes, datos y prácticas seguras.",
+      "Elegir redes confiables, reconocer conexiones públicas y evitar trámites sensibles en redes abiertas.",
+      "Necesitas consultar una tarea desde una red pública y evitas ingresar datos privados.",
+      "Acceder a internet con precaución y continuidad.",
+      "Ejemplo aplicado: Elegir redes confiables, reconocer conexiones públicas y evitar trámites sensibles en redes abiertas. Después comprueba: Acceder a internet con precaución y continuidad."
+    ],
     [
       "Navegación accesible",
       "Una navegación accesible ofrece estructura clara, controles identificables y alternativas de interacción.",
