@@ -153,7 +153,7 @@
 | Progresión | Cada área tiene una ruta independiente. Se requiere aprobar los tres niveles iniciales y su examen integrador para abrir la fase 2; luego cada nivel se desbloquea al aprobar el anterior. |
 | Evidencia y vigencia | Se incluye una bitácora de fuentes normativas y técnicas con fecha de corte 03-12-2026 en `docs/fuentes-normativas-2026.md`. |
 
-**Alcance de la verificación:** la cobertura y el banco de preguntas están implementados en el sitio y en el servicio de evaluaciones. La revisión documental de fuentes no equivale a un dictamen jurídico, una certificación contable ni una validación pedagógica institucional. Las reglas tributarias deben comprobarse nuevamente para cada ejercicio y operación.
+**Alcance de la verificación:** la cobertura y el banco de preguntas están implementados en el sitio y en el servicio de evaluaciones. La revisión documental de fuentes no equivale a un dictamen jurídico, una certificación contable ni una validación pedagógica institucional. Las reglas tributarias deben comprobarse nuevamente para cada ejercicio y operación. La revisión docente y las pruebas de accesibilidad con personas usuarias reales siguen pendientes.
 
 ## 10. Puertas de calidad antes de publicar un nivel
 
