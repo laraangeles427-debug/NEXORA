@@ -2318,7 +2318,8 @@ body{padding:26px;background:#e9edf2}
   practicalChallenges[area]=practicalChallenges[area]||{};
   items.forEach((item,index)=>{
    const [title,concept,action,scenario,outcome,example]=item;
-   const offset=(area==="tecnologia"||area==="inclusion")?0:3;\n   const level=levelDefs[index+offset].id,number=index+offset+1;
+   const offset=(area==="tecnologia"||area==="inclusion")?0:3;
+   const level=levelDefs[index+offset].id,number=index+offset+1;
    const weakIdea="Actuar sin revisar datos, documentos ni condiciones del caso.";
    const weakAction="Aplicar una regla general sin comprobar si corresponde a esta situación.";
    const weakOutcome="Aumentar errores y tomar una decisión sin evidencia suficiente.";
