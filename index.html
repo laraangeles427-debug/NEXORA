@@ -2318,7 +2318,7 @@ body{padding:26px;background:#e9edf2}
   practicalChallenges[area]=practicalChallenges[area]||{};
   items.forEach((item,index)=>{
    const [title,concept,action,scenario,outcome,example]=item;
-   const level=levelDefs[index+3].id,number=index+4;
+   const offset=(area==="tecnologia"||area==="inclusion")?0:3;\n   const level=levelDefs[index+offset].id,number=index+offset+1;
    const weakIdea="Actuar sin revisar datos, documentos ni condiciones del caso.";
    const weakAction="Aplicar una regla general sin comprobar si corresponde a esta situación.";
    const weakOutcome="Aumentar errores y tomar una decisión sin evidencia suficiente.";
@@ -2336,6 +2336,26 @@ body{padding:26px;background:#e9edf2}
    practicalChallenges[area][level]={title:"Reto aplicado · "+title,scenario:scenario+" Selecciona la respuesta y explica qué evidencia revisarías.",options:ordered.map((v,i)=>[String.fromCharCode(65+i),v]),correct:ordered.indexOf(action),feedback:action+" "+outcome};
   });
  });
+ const initialPracticeExtras={
+  finanzas:{
+   basico:["Si recibes $30 y gastas $12, ¿qué cálculo permite conocer el saldo?",["$30 − $12 = $18","$30 + $12 = $42","$30 ÷ $12"],0,"El saldo se calcula restando los gastos a los ingresos."],
+   intermedio:["Si tus gastos aumentan, ¿qué debes hacer con el presupuesto?",["Revisarlo y ajustar categorías con criterio","Ignorar el cambio","Registrar solo los ingresos"],0,"Un presupuesto debe reflejar las circunstancias reales."],
+   avanzado:["¿Qué dato ayuda a distinguir una decisión sostenible de una impulsiva?",["El efecto sobre obligaciones, metas y saldo disponible","Solo el color del producto","La opinión de una publicidad"],0,"Analizar consecuencias y recursos disponibles mejora la decisión."]
+  },
+  contabilidad:{
+   basico:["¿Qué documento ayuda a respaldar una operación contable?",["Un comprobante o documento fuente","Un recuerdo sin datos","Una cifra estimada sin explicación"],0,"Los documentos fuente permiten comprobar la operación."],
+   intermedio:["Si una compra se paga en efectivo, ¿qué recurso disminuye?",["Caja o efectivo","La deuda con el proveedor siempre aumenta","Los ingresos automáticamente"],0,"El pago reduce el efectivo disponible."],
+   avanzado:["¿Qué haces si un asiento no tiene soporte suficiente?",["Solicitar y verificar evidencia antes de validar el registro","Inventar el documento","Forzar el saldo"],0,"Los registros requieren respaldo y revisión."]
+  },
+  tributacion:{
+   basico:["¿Dónde compruebas una obligación tributaria ecuatoriana?",["En la información oficial del SRI y la norma aplicable","En un mensaje sin fecha","En una tabla antigua sin fuente"],0,"El SRI publica información tributaria oficial."],
+   intermedio:["¿Qué debes hacer con un comprobante que contiene un error?",["Solicitar la corrección por el procedimiento autorizado","Modificarlo manualmente","Eliminarlo sin registro"],0,"Los comprobantes se corrigen por los mecanismos autorizados."],
+   avanzado:["¿Qué datos necesitas antes de concluir qué obligación tiene un contribuyente?",["Actividad, régimen, periodo y norma vigente","Solo el nombre del negocio","Una tarifa recordada"],0,"Las obligaciones dependen del caso y la normativa aplicable."]
+  }
+ };
+ Object.entries(initialPracticeExtras).forEach(([area,levels])=>Object.entries(levels).forEach(([level,q])=>{
+  const material=learningLessons[area]?.[level];if(material&&material.questions.length<4)material.questions.push({q:q[0],o:q[1],a:q[2],why:q[3]});
+ }));
  function renderNewAreaLevels(area){
   const root=document.getElementById("learningLevels");if(!root)return;
   let grid=root.querySelector(":scope > .grid");
@@ -2428,7 +2448,7 @@ body{padding:26px;background:#e9edf2}
  window.updateLearningGuide=function(subject,level){
   if(!isNewArea(subject))return originalGuide(subject,level);
   const title=document.getElementById("learningNexoTitle"),message=document.getElementById("learningNexoMessage"),face=document.getElementById("learningNexoFace"),step=document.getElementById("learningNexoStep");
-  const def=levelDefs.find(x=>x.id===level),item=def&&def.number>=4?curricula[subject]?.[def.number-4]:null,material=learningLessons[subject]?.[level];
+  const def=levelDefs.find(x=>x.id===level),curriculumIndex=def?((subject==="tecnologia"||subject==="inclusion")?def.number-1:def.number-4):-1,item=def&&curriculumIndex>=0?curricula[subject]?.[curriculumIndex]:null,material=learningLessons[subject]?.[level];
   if(title)title.textContent=level==="start"?"¡Vamos con "+areaNames[subject]+"!":(item?.[0]||material?.title||"Aprendizaje")+" · Nivel "+(def?.number||1);
   if(message)message.textContent=level==="start"?"Esta ruta tiene 15 niveles. Avanza paso a paso: comprende, practica, resuelve retos y demuestra lo aprendido.":item?item[1]+" "+item[2]:"Revisa la clase, identifica las ideas principales y completa la práctica antes de pasar al reto.";
   if(face)face.textContent=subject==="finanzas"?"◈":subject==="contabilidad"?"▤":subject==="tributacion"?"§":subject==="tecnologia"?"💻":"🌐";
