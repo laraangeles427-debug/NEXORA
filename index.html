@@ -378,7 +378,7 @@ body{background:var(--nx-black)}
 <a href="#inicio" class="brand" aria-label="NEXORA, inicio"><img src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png?v=2" alt="Logotipo oficial de NEXORA" class="brand-logo"></a>
 <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks">☰ Menú</button>
 <nav class="navlinks" id="navlinks" aria-label="Menú principal">
-<button class="active" data-view="inicio">Inicio</button><button data-view="explorar">Explorar áreas</button><button data-view="nexora">Guía NEXORA</button><button data-view="aprender">Aulas virtuales</button><button data-view="laboratorio">Laboratorios</button><button data-view="comunidad">Comunidad</button><button data-view="accesibilidad">Accesibilidad</button><button data-view="perfil">Mi perfil</button><button data-view="asesoria">Herramientas</button><button data-view="simulacros">Evaluaciones</button>
+<button class="active" data-view="inicio">Inicio</button><button data-view="explorar">Explorar NEXORA</button><button data-view="historia">Conocer NEXORA</button><button data-view="nexora">Guía NEXORA</button><button data-view="aprender">Aulas virtuales</button><button data-view="laboratorio">Laboratorios</button><button data-view="comunidad">Comunidad</button><button data-view="accesibilidad">Accesibilidad</button><button data-view="perfil">Mi perfil</button><button data-view="asesoria">Herramientas</button><button data-view="simulacros">Evaluaciones</button>
 </nav></div></header>
 <main id="main" tabindex="-1">
 <section class="view active" id="view-inicio">
@@ -391,6 +391,7 @@ body{background:var(--nx-black)}
       <p class="hero-welcome" role="status">Un espacio para aprender, practicar y desarrollar habilidades para la vida.</p>
       <div class="hero-ctas">
         <button class="btn hero-primary" data-go="explorar">Explorar NEXORA <span aria-hidden="true">↗</span></button>
+        <button class="btn hero-secondary" data-go="historia">Conocer NEXORA · Nuestra historia</button>
         <button class="btn hero-secondary" data-go="cuenta">Iniciar sesión o registrarme</button>
       </div>
       <div class="hero-trust"><span>✦</span> Aprende a tu ritmo <i></i><span>◉</span> Un espacio para todos</div>
@@ -409,7 +410,15 @@ body{background:var(--nx-black)}
 
 
 </section>
-<section class="view" id="view-explorar"><div class="container page">
+<section class="view" id="view-historia"><div class="container page">
+ <span class="nx-kicker">NEXORA · NUESTRA HISTORIA</span><h1 class="page-title">Una idea que nació para abrir oportunidades.</h1>
+ <p class="intro">NEXORA comenzó como una iniciativa educativa vinculada al aprendizaje de Contabilidad. La necesidad era clara: acercar conocimientos útiles a más personas, con explicaciones comprensibles y oportunidades reales para practicar.</p>
+ <div class="grid two"><article class="card"><span class="eyebrow">EL ORIGEN</span><h3>De Contabilidad a un ecosistema de aprendizaje</h3><p>La propuesta creció más allá de una sola asignatura. Incorporó Educación Financiera, Tributación, Tecnología Educativa e Inclusión Digital para conectar habilidades que se necesitan en la vida, los estudios y el trabajo.</p></article>
+ <article class="card"><span class="eyebrow">EL PROPÓSITO</span><h3>Aprender no debe depender de las posibilidades económicas</h3><p>NEXORA busca ofrecer una experiencia educativa accesible, progresiva y práctica. Cada persona puede aprender a su ritmo, reforzar lo que necesita y aplicar lo aprendido en situaciones cotidianas.</p></article></div>
+ <section class="panel"><span class="eyebrow">¿QUÉ SIGNIFICA NEXORA?</span><h2>Creación · Nacimiento · Habilidades · Estrategia</h2><p>El nombre representa el comienzo de nuevas posibilidades, el desarrollo de capacidades y la estrategia para transformar el conocimiento en decisiones y acciones.</p></section>
+ <section class="panel"><span class="eyebrow">CINCO ÁREAS, UN MISMO PROPÓSITO</span><div class="grid"><article class="card"><h3>Educación Financiera</h3><p>Comprender y gestionar el dinero con criterio.</p></article><article class="card"><h3>Contabilidad</h3><p>Interpretar operaciones y respaldar decisiones.</p></article><article class="card"><h3>Tributación</h3><p>Conocer obligaciones y consultar fuentes oficiales.</p></article><article class="card"><h3>Tecnología Educativa</h3><p>Usar herramientas digitales para aprender y crear.</p></article><article class="card"><h3>Inclusión Digital</h3><p>Reducir barreras y ampliar la participación.</p></article></div></section>
+ <section class="panel"><span class="eyebrow">NUESTRA VISIÓN</span><h2>Conocimiento en movimiento.</h2><p>Construir una plataforma que evolucione con sus estudiantes, docentes e instituciones; que combine aulas virtuales, laboratorios, simulaciones, retos y nuevas rutas de especialización.</p><div class="lesson-actions"><button class="btn" data-go="explorar">Explorar las cinco áreas →</button><button class="btn secondary" data-go="cuenta">Crear mi cuenta →</button></div></section>
+ </div></section><section class="view" id="view-explorar"><div class="container page">
  <div class="nx-section-head"><div><span class="nx-kicker">EXPLORA NEXORA</span><h2 id="nxAreasTitle">Conocimiento que se convierte en <span class="accent">acción.</span></h2></div><p>Elige un área para comenzar. Cada espacio te lleva a experiencias de aprendizaje y práctica.</p></div>
  <div class="nx-area-grid" aria-label="Áreas y ejes estratégicos de NEXORA">
   <button class="nx-area-card" data-topic-entry="finanzas"><span class="nx-area-index">01 · FORMACIÓN</span><span class="nx-area-icon">◈</span><strong>Educación Financiera</strong><small>Presupuesto, ahorro, planificación y decisiones económicas.</small><b>Entrar a las aulas virtuales ↗</b></button>
@@ -1225,7 +1234,7 @@ function renderLearningProgress(){
  const progress=readLearningProgress(),summary=document.getElementById("learningProgressSummary"),details=document.getElementById("learningProgressDetails");
  if(!summary||!details)return;
  const areas=[
-  {key:"finanzas",label:"Educación Financiera",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Base inicial de 3 niveles disponible; 12 niveles en desarrollo."},
+  {key:"finanzas",label:"Educación Financiera",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Ruta publicada de 15 niveles, con avance progresivo y evaluaciones por área."},
   {key:"contabilidad",label:"Contabilidad",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Base inicial de 3 niveles disponible; 12 niveles en desarrollo."},
   {key:"tributacion",label:"Tributación",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Base inicial de 3 niveles disponible; 12 niveles en desarrollo."},
   {key:"tecnologia",label:"Tecnología Educativa",destination:"tecnologia",legacy:["basico","intermedio","avanzado"],status:"Ruta funcional de 15 niveles disponible."},
@@ -2098,7 +2107,7 @@ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition
   const labels={basic:"CERTIFICADO DE LOGRO",distinction:"DISTINCIÓN DE ÁREA",premium:"RECONOCIMIENTO INTEGRAL"};
   const safeName=esc(name||"Estudiante NEXORA"),safeSubject=esc(subject||"Ruta integral NEXORA"),safeLevel=esc(level||"Trayectoria integral"),safeSkill=esc(skill||"Aprendizaje financiero, contable y tributario"),safeSubtitle=esc(subtitle);
   const tierClass=tier==="premium"?"premium":tier==="distinction"?"distinction":"basic";
-  const title=tier==="premium"?"NEXUS INTEGRAL":tier==="distinction"?"Distinción de Aprendizaje":level==="Examen integrador · Básico, Intermedio y Avanzado"?"Certificado Integral NEXORA":"Certificado de Aprobación";
+  const title=tier==="premium"?"NEXORA INTEGRAL":tier==="distinction"?"Distinción de Aprendizaje":level==="Examen integrador · Básico, Intermedio y Avanzado"?"Certificado Integral NEXORA":"Certificado de Aprobación";
   const percent=Number.isFinite(Number(score))?Math.max(0,Math.min(100,Number(score))):100;
   const copy=tier==="premium"?"ha culminado la ruta integral de aprendizaje reconocida por NEXORA.":tier==="distinction"?"ha demostrado un desempeño destacado en el área de aprendizaje indicada.":level==="Examen integrador · Básico, Intermedio y Avanzado"?"ha aprobado la evaluación integradora de los niveles básico, intermedio y avanzado.":"ha aprobado satisfactoriamente la evaluación del nivel indicado, alcanzando el porcentaje mínimo requerido.";
   win.document.open();
@@ -2146,9 +2155,52 @@ body{padding:26px;background:#e9edf2}
 @media(max-width:760px){body{padding:12px}.certificate{aspect-ratio:auto;min-height:760px;grid-template-columns:1fr}.rail{min-height:190px;padding:20px}.rail:after{inset:8px}.logo-wrap{width:70px;height:70px}.brand{font-size:15px}.rail-rule,.rail-caption,.rail-bottom{display:none}.main{padding:28px 20px}.footer{margin-top:25px}}
 @page{size:A4 landscape;margin:0}
 @media print{html,body{width:297mm;height:210mm;margin:0;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.certificate{width:297mm;height:210mm;max-width:none;aspect-ratio:auto;margin:0;box-shadow:none;break-inside:avoid;page-break-inside:avoid}.rail{padding:8mm 6mm}.logo-wrap{width:25mm;height:25mm}.brand{font-size:13pt}.brand-sub{font-size:6pt}.rail-caption{font-size:11pt}.rail-bottom{font-size:6pt}.main{padding:8mm 13mm 6mm}.kicker{font-size:7pt}.heading{font-size:25pt;margin:3mm 0 1mm}.intro{font-size:10pt}.person{font-size:27pt;margin:1mm 0 2mm}.copy{font-size:9pt;margin:1mm auto}.subject{font-size:8pt;margin-top:3mm;padding:2mm 5mm}.level{font-size:13pt;margin:2mm 0 1mm}.skill{font-size:7pt}.result{font-size:8pt;margin-top:2mm;padding:2mm 4mm}.footer{margin-top:auto;padding-top:4mm;gap:12mm}.footer-block{font-size:7pt;padding-top:2mm}.footer-block strong{font-size:8pt}.disclaimer{font-size:5.5pt;margin-top:2mm}.actions{display:none}}
+</style><style>
+:root{--navy:#061225;--cyan:#08c8f5;--gold:#c5a66b;--ink:#172b42;--muted:#63748a;--paper:#fff}
+html,body{font-family:Arial,Helvetica,sans-serif}
+body{padding:24px;background:#e9eef5}
+.certificate{grid-template-columns:22% 78%;width:min(100%,1180px);aspect-ratio:297/210;background:#fff;border:0;border-radius:15px;box-shadow:0 22px 65px rgba(4,18,37,.2)}
+.certificate:before{inset:12px;border:1px solid #b8c9d9;z-index:2;border-radius:8px;pointer-events:none}
+.rail{background:radial-gradient(circle at 50% 18%,rgba(8,200,245,.22),transparent 42%),linear-gradient(155deg,#061225,#0b2c49 58%,#061225);padding:30px 22px}
+.rail:after{inset:18px;border:1px solid rgba(8,200,245,.48)}
+.logo-wrap{width:104px;height:104px;border:2px solid #08c8f5;box-shadow:0 0 0 7px rgba(8,200,245,.08);padding:9px}
+.brand{font-family:Arial,sans-serif;font-size:20px;letter-spacing:6px}
+.brand-sub{font-size:8px;letter-spacing:1.5px}
+.rail-rule{background:linear-gradient(90deg,transparent,#08c8f5,transparent);width:75px}
+.rail-caption{font-family:Georgia,serif;font-size:16px;color:#e7f7ff}
+.main{padding:30px 58px 24px;background:radial-gradient(ellipse at 50% 0,rgba(8,200,245,.07),transparent 55%),#fff}
+.kicker{font:800 9px/1.4 Arial,sans-serif;letter-spacing:3px;color:#0785a7}
+.heading{font:800 clamp(27px,3vw,40px)/1.12 Arial,sans-serif;letter-spacing:1px;color:#061225;margin:13px 0 10px;text-transform:uppercase}
+.intro{font:14px/1.5 Arial,sans-serif;color:#5c6e82}
+.person{font-family:"Segoe Script","Brush Script MT",cursive;font-size:clamp(30px,3.5vw,45px);font-weight:600;color:#087e9f;border-bottom:2px solid #08c8f5;max-width:90%;padding:0 24px 9px}
+.copy{font:13px/1.6 Arial,sans-serif;color:#50647a;max-width:680px}
+.subject{margin-top:12px;padding:8px 22px;border:1px solid #c6d6e4;background:#f2f8fb;color:#0b3653;font:800 10px/1.4 Arial,sans-serif;letter-spacing:1.4px}
+.level{font:800 18px/1.3 Arial,sans-serif;color:#092a45;margin:12px 0 4px}
+.skill{font:10px/1.5 Arial,sans-serif;color:#65788c;max-width:680px}
+.result{font:800 10px/1.2 Arial,sans-serif;background:#e8faff;border:1px solid #8edff2;color:#07627c;padding:9px 17px}
+.footer{margin-top:auto;padding-top:17px;gap:24px}
+.footer-block{font:9px/1.5 Arial,sans-serif;border-top:1px solid #b8c9d9}
+.footer-block strong{font-size:10px}
+.signature-row{display:grid;grid-template-columns:1fr 1fr;gap:38px;width:100%;margin-top:20px}
+.signature{text-align:center;font:9px/1.35 Arial,sans-serif;color:#263e55}
+.signature span{display:block;height:24px;border-bottom:1px solid #7c8ea1;margin:0 12px 6px}
+.signature strong{display:block;font-size:9px}
+.signature small{display:block;color:#78889a;font-size:7px;margin-top:2px}
+.disclaimer{font:7px/1.35 Arial,sans-serif;color:#8a96a3;margin:8px 0 0;max-width:700px}
+.basic .main{border-top:5px solid #08c8f5}
+.distinction .rail{background:linear-gradient(155deg,#09223a,#154a65 60%,#061225)}
+.distinction .person{color:#087e9f}
+.premium .rail{background:radial-gradient(circle at 50% 18%,rgba(197,166,107,.25),transparent 45%),linear-gradient(155deg,#101b2b,#243c57 65%,#0a1728)}
+.premium .main{background:radial-gradient(ellipse at 50% 0,rgba(197,166,107,.12),transparent 58%),#fff}
+.premium .heading{color:#765a2e}
+.actions{margin:18px auto}
+.print{font:700 14px Arial,sans-serif;background:#061225;border-radius:10px;padding:13px 24px}
+@media(max-width:760px){.certificate{aspect-ratio:auto;min-height:760px;grid-template-columns:1fr}.main{padding:28px 22px}.signature-row{gap:18px}}
+@page{size:A4 landscape;margin:0}
+@media print{html,body{width:297mm;height:210mm;margin:0!important;padding:0!important;background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.certificate{width:297mm;height:210mm;max-width:none;aspect-ratio:auto;margin:0;border-radius:0;box-shadow:none;break-inside:avoid;page-break-inside:avoid}.certificate:before{inset:4mm}.rail{padding:8mm 6mm}.logo-wrap{width:26mm;height:26mm}.main{padding:8mm 13mm 6mm}.heading{font-size:24pt}.person{font-size:27pt}.copy{font-size:9pt}.subject{font-size:8pt}.level{font-size:13pt}.skill{font-size:7pt}.footer{padding-top:3mm}.signature-row{margin-top:4mm;gap:16mm}.signature span{height:9mm}.signature strong{font-size:7pt}.signature small{font-size:6pt}.disclaimer{font-size:5.5pt}.actions{display:none!important}}
 </style></head><body><main class="certificate ${tierClass}">
 <aside class="rail"><div><div class="logo-wrap"><img class="logo" src="${esc(logoUrl)}" alt="Logotipo NEXORA"></div><div class="brand">NEX<span>O</span>RA</div><div class="brand-sub">Conocimiento que abre caminos</div><div class="rail-rule"></div><div class="rail-caption">Conectando conocimiento,<br>creando oportunidades.</div></div><div class="rail-bottom">Plataforma educativa<br>Formación · Innovación · Inclusión</div></aside>
-<section class="main"><div class="kicker">${labels[tier]} · NEXORA</div><h1 class="heading">${title}</h1><p class="intro">Se concede el presente reconocimiento a</p><div class="person">${safeName}</div><p class="copy">${copy}</p><div class="subject">${safeSubject}</div><div class="level">${safeLevel}</div><p class="skill">${safeSubtitle ? safeSubtitle+" · " : ""}${safeSkill}</p><div class="result"><span class="result-mark">✓</span> APROBADO · ${percent}% DE DESEMPEÑO</div><div class="footer"><div class="footer-block"><strong>${esc(date)}</strong>Fecha de emisión</div><div class="footer-block"><strong>NEXORA</strong>Conectando conocimiento, creando oportunidades.</div></div><p class="disclaimer">Reconocimiento educativo generado por la plataforma NEXORA. No equivale a un título oficial, certificación profesional ni acreditación emitida por una institución autorizada.</p></section></main><div class="actions"><button class="print" onclick="window.print()">Imprimir o guardar como PDF</button></div>
+<section class="main"><div class="kicker">${labels[tier]} · NEXORA</div><h1 class="heading">${title}</h1><p class="intro">Se concede el presente reconocimiento a</p><div class="person">${safeName}</div><p class="copy">${copy}</p><div class="subject">${safeSubject}</div><div class="level">${safeLevel}</div><p class="skill">${safeSubtitle ? safeSubtitle+" · " : ""}${safeSkill}</p><div class="result"><span class="result-mark">✓</span> APROBADO · ${percent}% DE DESEMPEÑO</div><div class="footer"><div class="footer-block"><strong>${esc(date)}</strong>Fecha de emisión</div><div class="footer-block"><strong>NEXORA</strong>Conectando conocimiento, creando oportunidades.</div></div><div class="signature-row"><div class="signature"><span></span><strong>Coordinación académica NEXORA</strong><small>Firma y validación institucional</small></div><div class="signature"><span></span><strong>Representación institucional</strong><small>Firma y sello, cuando corresponda</small></div></div><p class="disclaimer">Reconocimiento educativo generado por NEXORA. No equivale a un título oficial ni a una certificación profesional o acreditación estatal. La firma institucional deberá incorporarse únicamente por la autoridad autorizada.</p></section></main><div class="actions"><button class="print" onclick="window.print()">Imprimir o guardar como PDF</button></div>
 
 </body></html>`);
   win.document.close();
@@ -2178,8 +2230,8 @@ body{padding:26px;background:#e9edf2}
     awards.push(el);
    });
    const premiumEarned=allCurrentLevelsComplete(progress);
-   const premium=card("NEXUS Integral Premium","Reconocimiento integral: culminación de los 75 niveles de las cinco áreas.",premiumEarned?"★ Reconocimiento integral disponible":"🔒 Completa los 75 niveles de las cinco áreas",premiumEarned,"premium");
-   if(premiumEarned)premium.appendChild(makeButton("Ver / imprimir certificado premium",()=>certificateDocument({name:getName(profile),subject:"Educación financiera · Contabilidad · Tributación",level:"Ruta integral de aprendizaje · Fase piloto",score:100,skill:"Culminación de todas las evaluaciones disponibles",tier:"premium",subtitle:"Reconocimiento integral de la ruta educativa actualmente implementada."})));
+   const premium=card("NEXORA Integral","Reconocimiento integral: culminación de los 75 niveles de las cinco áreas.",premiumEarned?"★ Reconocimiento integral disponible":"🔒 Completa los 75 niveles de las cinco áreas",premiumEarned,"premium");
+   if(premiumEarned)premium.appendChild(makeButton("Ver / imprimir certificado premium",()=>certificateDocument({name:getName(profile),subject:"Educación Financiera · Contabilidad · Tributación · Tecnología Educativa · Inclusión Digital",level:"Ruta integral de aprendizaje · 75 niveles",score:100,skill:"Culminación de todas las evaluaciones disponibles",tier:"premium",subtitle:"Reconocimiento integral de la ruta educativa actualmente implementada."})));
    awards.push(premium);
    awardsRoot.replaceChildren(...awards);
   }
@@ -2187,7 +2239,7 @@ body{padding:26px;background:#e9edf2}
    const items=roadmapNames.map((name,index)=>{
     const number=index+1,el=document.createElement("div");el.className="roadmap-level active";
     const title=document.createElement("strong");title.textContent="Nivel "+number;
-    const label=document.createElement("span");label.textContent=name+(number<=3?" · Disponible en las cinco áreas":" · Disponible en Tecnología e Inclusión");
+    const label=document.createElement("span");label.textContent=name+" · Ruta publicada en las cinco áreas";
     el.append(title,label);return el;
    });
    roadmapRoot.replaceChildren(...items);
@@ -2196,7 +2248,7 @@ body{padding:26px;background:#e9edf2}
  window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE=({topic,level,percent,skills=[]}={})=>{
    const subject=subjects.find(item=>item.id===topic);
    const levelNames={basico:"Nivel 1 · Fundamentos",intermedio:"Nivel 2 · Aplicación",avanzado:"Nivel 3 · Análisis",integrador:"Examen integrador · Básico, Intermedio y Avanzado",nivel_04:"Nivel 4 · Práctica guiada",nivel_05:"Nivel 5 · Resolución de casos",nivel_06:"Nivel 6 · Integración",nivel_07:"Nivel 7 · Planificación",nivel_08:"Nivel 8 · Evaluación aplicada",nivel_09:"Nivel 9 · Pensamiento crítico",nivel_10:"Nivel 10 · Gestión",nivel_11:"Nivel 11 · Estrategia",nivel_12:"Nivel 12 · Análisis avanzado",nivel_13:"Nivel 13 · Proyecto aplicado",nivel_14:"Nivel 14 · Dominio integral",nivel_15:"Nivel 15 · NEXORA Master"};
-   const skill=Array.isArray(skills)&&skills.length?skills.map(item=>item.name).filter(Boolean).join(" · "):"Aprendizaje y aplicación de conocimientos";
+   const number=({basico:1,intermedio:2,avanzado:3,nivel_04:4,nivel_05:5,nivel_06:6,nivel_07:7,nivel_08:8,nivel_09:9,nivel_10:10,nivel_11:11,nivel_12:12,nivel_13:13,nivel_14:14,nivel_15:15})[level]||0;const curriculumItem=number>=4?window.NEXORA_CURRICULA_2026?.[topic]?.[number-4]:null;const curriculumSkill=Array.isArray(curriculumItem)?curriculumItem[0]:"";const skill=Array.isArray(skills)&&skills.length?skills.map(item=>item.name).filter(Boolean).join(" · "):(curriculumSkill||subject?.skills?.[number-1]||"Aprendizaje y aplicación de conocimientos");
    certificateDocument({name:getName(profileData()),subject:subject?.name||"Área NEXORA",level:levelNames[level]||"Nivel completado",score:percent,skill,tier:"basic",subtitle:"Evaluación aprobada con el mínimo requerido del 70 %."});
   };
   window.NEXORA_RENDER_CERTIFICATES=render;
@@ -2444,11 +2496,11 @@ body{padding:26px;background:#e9edf2}
   if(n===3){
    const integrated=progress()[selected+"-integrador"]||{};
    if(passed(progress(),selected+"-integrador")){
-    next.textContent="✓ Examen integrador aprobado · Descargar certificado";next.onclick=()=>window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE?.({topic:selected,level:"integrador",percent:integrated.bestPercent||integrated.examPercent||100,skills:integrated.lastExamSkills||[]});
-    const phase=document.createElement("button");phase.type="button";phase.className="btn";phase.textContent="¡Has pasado a la siguiente fase! · Abrir nivel 4 →";phase.addEventListener("click",()=>window.openLearningLesson(selected,"nivel_04"));actions.appendChild(phase);
+    next.textContent="Continuar con el nivel 4 · Práctica guiada →";next.onclick=()=>window.openLearningLesson(selected,"nivel_04");
+    const integratedCert=document.createElement("button");integratedCert.type="button";integratedCert.className="btn secondary";integratedCert.textContent="↓ Descargar certificado integrador";integratedCert.addEventListener("click",()=>window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE?.({topic:selected,level:"integrador",percent:integrated.bestPercent||integrated.examPercent||100,skills:integrated.lastExamSkills||[]}));actions.appendChild(integratedCert);
    }else{next.textContent="📝 Presentar examen integrador de la fase 1 →";next.onclick=()=>window.startIntegrativeAssessment(selected);}
   }else if(n<15){const nextDef=levelDefs[n];next.textContent="Pasar al nivel "+(n+1)+" · "+nextDef.short+" →";next.onclick=()=>window.openLearningLesson(selected,nextDef.id);}
-  else{next.hidden=true;const finish=document.createElement("p");finish.className="notice";finish.textContent="¡Has completado los 15 niveles de "+areaName+"! Tu ruta formativa está concluida.";actions.appendChild(finish);}
+  else{next.hidden=true;const finish=document.createElement("p");finish.className="notice";finish.textContent="¡Has completado esta ruta de 15 niveles de "+areaName+"! Tu aprendizaje puede continuar en los laboratorios, proyectos y nuevas especializaciones de NEXORA.";actions.appendChild(finish);next.hidden=false;next.textContent="Abrir laboratorios y experiencias prácticas →";next.onclick=()=>showView("laboratorio");}
   showView("aprender");
  };
  const originalGuide=window.updateLearningGuide;
