@@ -378,7 +378,7 @@ body{background:var(--nx-black)}
 <a href="#inicio" class="brand" aria-label="NEXORA, inicio"><img src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png?v=2" alt="Logotipo oficial de NEXORA" class="brand-logo"></a>
 <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks">☰ Menú</button>
 <nav class="navlinks" id="navlinks" aria-label="Menú principal">
-<button class="active" data-view="inicio">Inicio</button><button data-view="explorar">Explorar áreas</button><button data-view="nexora">Guía NEXORA</button><button data-view="aprender">Aulas virtuales</button><button data-view="laboratorio">Laboratorios</button><button data-view="comunidad">Comunidad</button><button data-view="accesibilidad">Accesibilidad</button><button data-view="perfil">Mi perfil</button><button data-view="asesoria">Herramientas</button><button data-view="simulacros">Evaluaciones</button>
+<button class="active" data-view="inicio">Inicio</button><button data-view="explorar">Explorar áreas</button><button data-view="nexora">Conocer NEXORA</button><button data-view="aprender">Aulas virtuales</button><button data-view="laboratorio">Laboratorios</button><button data-view="comunidad">Comunidad</button><button data-view="accesibilidad">Accesibilidad</button><button data-view="perfil">Mi perfil</button><button data-view="asesoria">Herramientas</button><button data-view="simulacros">Evaluaciones</button>
 </nav></div></header>
 <main id="main" tabindex="-1">
 <section class="view active" id="view-inicio">
@@ -392,6 +392,7 @@ body{background:var(--nx-black)}
       <div class="hero-ctas">
         <button class="btn hero-primary" data-go="explorar">Explorar NEXORA <span aria-hidden="true">↗</span></button>
         <button class="btn hero-secondary" data-go="cuenta">Iniciar sesión o registrarme</button>
+        <button class="btn hero-secondary" data-view="nexora">Conocer la historia de NEXORA</button>
       </div>
       <div class="hero-trust"><span>✦</span> Aprende a tu ritmo <i></i><span>◉</span> Un espacio para todos</div>
     </div>
@@ -2193,8 +2194,36 @@ body{padding:26px;background:#e9edf2}
 .print{border:0;border-radius:9px;padding:12px 22px;background:#07172b;color:#fff;font-weight:700;letter-spacing:.2px;cursor:pointer;box-shadow:0 5px 16px rgba(7,23,43,.18)}
 .print:hover{background:#123653}
 @media(max-width:760px){body{padding:12px}.certificate{aspect-ratio:auto;min-height:760px;grid-template-columns:1fr}.rail{min-height:190px;padding:20px}.rail:after{inset:8px}.logo-wrap{width:70px;height:70px}.brand{font-size:15px}.rail-rule,.rail-caption,.rail-bottom{display:none}.main{padding:28px 20px}.footer{margin-top:25px}}
+
+/* Certificado NEXORA · composición horizontal optimizada para impresión */
+.certificate{grid-template-columns:1fr;grid-template-rows:30mm 1fr;width:min(100%,1180px);aspect-ratio:297/210;border:2px solid #c5a96f;background:radial-gradient(circle at 50% 40%,#fffdf7 0,#f8f5ed 68%,#f1eadb 100%)}
+.certificate:before{inset:5mm;border:1px solid rgba(181,145,83,.72)}
+.rail{min-height:0;flex-direction:row;justify-content:space-between;align-items:center;padding:4mm 14mm;background:linear-gradient(100deg,#061326,#123653 52%,#07182d)}
+.rail:after{inset:2mm 4mm;border-color:rgba(215,185,121,.48)}
+.rail>div:first-child{display:flex;align-items:center;gap:4mm}
+.logo-wrap{width:19mm;height:19mm;padding:2mm}
+.brand{margin:0;font-size:17pt;letter-spacing:4px}
+.brand-sub{margin:0;font-size:6pt;max-width:32mm;text-align:left}
+.rail-rule{display:none}
+.rail-caption{max-width:62mm;margin:0;font-size:11pt;text-align:right}
+.rail-bottom{font-size:6pt;text-align:right}
+.main{padding:7mm 22mm 5mm;justify-content:center}
+.heading{font-size:31pt;margin:2mm 0}
+.intro{font-size:11pt;margin:1mm 0}
+.person{font-size:34pt;margin:2mm 0;padding-bottom:2mm;min-width:70mm}
+.copy{font-size:11pt;margin:2mm auto}
+.subject{margin-top:3mm;padding:2mm 7mm;font-size:9pt}
+.level{font-size:16pt;margin:3mm 0 1mm}
+.skill{font-size:8pt}
+.result{font-size:9pt;margin-top:3mm;padding:2mm 5mm}
+.footer{max-width:165mm;margin:5mm auto 0;padding-top:3mm;gap:20mm}
+.footer-block{font-size:8pt}
+.footer-block strong{font-size:9pt}
+.disclaimer{font-size:6pt;margin-top:3mm}
+@media(max-width:760px){.certificate{grid-template-rows:auto 1fr;min-height:760px}.rail{flex-wrap:wrap;gap:10px;padding:16px 20px}.rail>div:first-child{gap:9px}.rail-caption{display:none}.rail-bottom{display:none}.main{padding:26px 20px}.footer{margin-top:22px}}
+
 @page{size:A4 landscape;margin:0}
-@media print{html,body{width:297mm;height:210mm;margin:0;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.certificate{width:297mm;height:210mm;max-width:none;aspect-ratio:auto;margin:0;box-shadow:none;break-inside:avoid;page-break-inside:avoid}.rail{padding:8mm 6mm}.logo-wrap{width:25mm;height:25mm}.brand{font-size:13pt}.brand-sub{font-size:6pt}.rail-caption{font-size:11pt}.rail-bottom{font-size:6pt}.main{padding:8mm 13mm 6mm}.kicker{font-size:7pt}.heading{font-size:25pt;margin:3mm 0 1mm}.intro{font-size:10pt}.person{font-size:27pt;margin:1mm 0 2mm}.copy{font-size:9pt;margin:1mm auto}.subject{font-size:8pt;margin-top:3mm;padding:2mm 5mm}.level{font-size:13pt;margin:2mm 0 1mm}.skill{font-size:7pt}.result{font-size:8pt;margin-top:2mm;padding:2mm 4mm}.footer{margin-top:auto;padding-top:4mm;gap:12mm}.footer-block{font-size:7pt;padding-top:2mm}.footer-block strong{font-size:8pt}.disclaimer{font-size:5.5pt;margin-top:2mm}.actions{display:none}}
+@media print{.certificate{grid-template-columns:1fr;grid-template-rows:30mm 1fr}.rail{flex-direction:row;min-height:0;padding:4mm 14mm}.rail>div:first-child{display:flex;align-items:center;gap:4mm}.rail-caption{display:block}.rail-rule{display:none}.main{padding:7mm 22mm 5mm}.logo-wrap{width:19mm;height:19mm}.brand{margin:0;font-size:17pt}.brand-sub{font-size:6pt}.heading{font-size:31pt}.person{font-size:34pt}.copy{font-size:11pt}.subject{font-size:9pt}.level{font-size:16pt}.skill{font-size:8pt}.footer{max-width:165mm;margin:5mm auto 0}.footer-block{font-size:8pt}.disclaimer{font-size:6pt}html,body{width:297mm;height:210mm;margin:0;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.certificate{width:297mm;height:210mm;max-width:none;aspect-ratio:auto;margin:0;box-shadow:none;break-inside:avoid;page-break-inside:avoid}.rail{padding:8mm 6mm}.logo-wrap{width:25mm;height:25mm}.brand{font-size:13pt}.brand-sub{font-size:6pt}.rail-caption{font-size:11pt}.rail-bottom{font-size:6pt}.main{padding:8mm 13mm 6mm}.kicker{font-size:7pt}.heading{font-size:25pt;margin:3mm 0 1mm}.intro{font-size:10pt}.person{font-size:27pt;margin:1mm 0 2mm}.copy{font-size:9pt;margin:1mm auto}.subject{font-size:8pt;margin-top:3mm;padding:2mm 5mm}.level{font-size:13pt;margin:2mm 0 1mm}.skill{font-size:7pt}.result{font-size:8pt;margin-top:2mm;padding:2mm 4mm}.footer{margin-top:auto;padding-top:4mm;gap:12mm}.footer-block{font-size:7pt;padding-top:2mm}.footer-block strong{font-size:8pt}.disclaimer{font-size:5.5pt;margin-top:2mm}.actions{display:none}}
 </style></head><body><main class="certificate ${tierClass}">
 <aside class="rail"><div><div class="logo-wrap"><img class="logo" src="${esc(logoUrl)}" alt="Logotipo NEXORA"></div><div class="brand">NEX<span>O</span>RA</div><div class="brand-sub">Conocimiento que abre caminos</div><div class="rail-rule"></div><div class="rail-caption">Conectando conocimiento,<br>creando oportunidades.</div></div><div class="rail-bottom">Plataforma educativa<br>Formación · Innovación · Inclusión</div></aside>
 <section class="main"><div class="kicker">${labels[tier]} · NEXORA</div><h1 class="heading">${title}</h1><p class="intro">Se concede el presente reconocimiento a</p><div class="person">${safeName}</div><p class="copy">${copy}</p><div class="subject">${safeSubject}</div><div class="level">${safeLevel}</div><p class="skill">${safeSubtitle ? safeSubtitle+" · " : ""}${safeSkill}</p><div class="result"><span class="result-mark">✓</span> APROBADO · ${percent}% DE DESEMPEÑO</div><div class="footer"><div class="footer-block"><strong>${esc(date)}</strong>Fecha de emisión</div><div class="footer-block"><strong>NEXORA</strong>Conectando conocimiento, creando oportunidades.</div></div><p class="disclaimer">Reconocimiento educativo generado por la plataforma NEXORA. No equivale a un título oficial, certificación profesional ni acreditación emitida por una institución autorizada.</p></section></main><div class="actions"><button class="print" onclick="window.print()">Imprimir o guardar como PDF</button></div>
