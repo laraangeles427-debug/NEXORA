@@ -155,7 +155,7 @@
 
 **Alcance de la verificación:** la cobertura y el banco de preguntas están implementados en el sitio y en el servicio de evaluaciones. La revisión documental de fuentes no equivale a un dictamen jurídico, una certificación contable ni una validación pedagógica institucional. Las reglas tributarias deben comprobarse nuevamente para cada ejercicio y operación. La revisión docente y las pruebas de accesibilidad con personas usuarias reales siguen pendientes.
 
-## 10. Puertas de calidad antes de publicar un nivel
+## 10. Puertas de calidad para la validación docente y las revisiones futuras
 
 Un nivel no debe marcarse como disponible hasta cumplir todos estos puntos:
 
