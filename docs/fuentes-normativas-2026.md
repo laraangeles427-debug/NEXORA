@@ -8,7 +8,7 @@ Este registro documenta las fuentes consultadas para diseñar las clases de Educ
 ## 1. Educación financiera
 
 - **Ley Orgánica de Educación Financiera**, Cuarto Suplemento del Registro Oficial N.º 298, 4 de junio de 2026. Establece el marco para educación financiera formal y no formal, inclusión, ahorro, inversión responsable, prevención del sobreendeudamiento y fraude.  
-  Fuente: [Registro Oficial — Cuarto Suplemento N.º 298](https://www.registroficial.gob.ec/cuarto-suplemento-no-298/).
+  Fuente: [Registro Oficial — Cuarto Suplemento N.º 298](https://www.registroficial.gob.ec/cuarto-suplemento-no-298/) · [Texto oficial completo de la Ley (PDF)](https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZDE1YTYwYTItNjNjZS00ZWJkLTgzZTEtNmUyNzMyOTg2NDA0LnBkZiJ9).
 - **Código de Derechos del Usuario Financiero**, Superintendencia de Bancos. Se utiliza como referencia de derechos de información y educación financiera; se debe comprobar la versión y aplicabilidad antes de citar un artículo concreto.  
   Fuente: [Superintendencia de Bancos](https://www.superbancos.gob.ec/bancos/codigo-de-derechos-del-usuario-financiero/).
 
@@ -33,13 +33,15 @@ Este registro documenta las fuentes consultadas para diseñar las clases de Educ
   Fuente: [SRI — Boletín NAC-COM-26-022](https://www.sri.gob.ec/o/sri-portlet-biblioteca-alfresco-internet/descargar/7455677c-6238-450a-953f-4ff7356861bd/BOLETI%CC%81N%20022%20-%20DECLARACI%C3%93N%20Y%20PAGO%20DEL%20IVA%20SE%20REALIZAR%C3%81N%20EN%20UN%20SOLO%20PASO%20DESDE%20JUNIO%20DE%202026.pdf).
 - **RIMPE**. Se debe comprobar el régimen asignado en el RUC y la información actual del SRI; no inferir obligaciones únicamente por el nivel de ingresos o por el nombre comercial.  
   Fuente: [SRI — Régimen RIMPE](https://www.sri.gob.ec/web/intersri/rimpe).
+- **Obtención y recuperación de claves del SRI**. La Resolución NAC-DGERCGC26-00000036, publicada en el Tercer Suplemento del Registro Oficial N.º 372, 18 de septiembre de 2026, establece los requisitos y mecanismos de obtención y recuperación de la clave de usuario.  
+  Fuente: [SRI — Claves](https://www.sri.gob.ec/web/intersri/claves1) · [Registro Oficial — Tercer Suplemento N.º 372](https://www.registroficial.gob.ec/tercer-suplemento-no-372/).
 - **Reformas de 2026**. Se incorpora como alerta de actualización la Ley Orgánica Reformatoria al Código Tributario, publicada en el Noveno Suplemento del Registro Oficial N.º 392, 19 de octubre de 2026, y la Resolución NAC-DGERCGC26-00000040, publicada el 1 de diciembre de 2026, sobre mecanismos de control de trazabilidad. Para explicar su alcance se debe leer el texto íntegro y verificar su vigencia y disposiciones aplicables.  
-  Fuente de consulta: [Registro Oficial](https://www.registroficial.gob.ec/) y [SRI — Normativa Tributaria](https://www.sri.gob.ec/normativa-tributaria-legislacion-nacional).
+  Fuente: [Registro Oficial — Tercer Suplemento N.º 420, 1 de diciembre de 2026](https://www.registroficial.gob.ec/tercer-suplemento-no-420/) y [SRI — Normativa Tributaria](https://www.sri.gob.ec/normativa-tributaria-legislacion-nacional).
 
 ## 4. Tecnología educativa, ciberseguridad y datos personales
 
 - **Ley Orgánica para el Fortalecimiento de la Ciberseguridad**, Quinto Suplemento del Registro Oficial N.º 290, 22 de mayo de 2026. Se utiliza como marco ecuatoriano para conceptos de ciberseguridad; no se presenta como una guía exhaustiva de obligaciones para cualquier usuario.  
-  Fuente: [Registro Oficial — Quinto Suplemento N.º 290](https://www.registroficial.gob.ec/quinto-suplemento-no-290/).
+  Fuente: [Registro Oficial — Quinto Suplemento N.º 290](https://www.registroficial.gob.ec/quinto-suplemento-no-290/) · [Asamblea Nacional — leyes aprobadas](https://www.asambleanacional.gob.ec/es/leyes-aprobadas?fecha=&leyes-aprobadas=All&leyesaprobadas=485&page=1&title=ley+organica).
 - **Ley Orgánica de Protección de Datos Personales** y **Reglamento General**. La SPDP mantiene el marco normativo y las disposiciones secundarias que deben revisarse según el tratamiento concreto.  
   Fuente: [SPDP — Marco normativo](https://www.spdp.gob.ec/marco-normativo/) y [SPDP — Resoluciones](https://www.spdp.gob.ec/resoluciones/).
 - Las resoluciones SPDP emitidas durante 2026 incluyen normas sobre transferencias de datos, tratamiento a gran escala y garantías de protección de datos en el uso de sistemas de inteligencia artificial. Antes de enseñar una obligación específica, consultar el texto vigente y el ámbito de aplicación.
@@ -47,7 +49,7 @@ Este registro documenta las fuentes consultadas para diseñar las clases de Educ
 ## 5. Inclusión y accesibilidad digital
 
 - **Reglamento para el Acceso a la Información y Comunicación de las Personas con Discapacidad**, Resolución CDPIC-PLE-2026-0003-R, publicada en el Registro Oficial N.º 321, 8 de julio de 2026.  
-  Fuente: [CONADIS — información del Reglamento 2026](https://www.consejodiscapacidades.gob.ec/conadis-recibe-el-reglamento-para-el-acceso-a-la-informacion-y-comunicacion-de-las-personas-con-discapacidad/).
+  Fuente: [Registro Oficial N.º 321 — texto del sumario](https://www.registroficial.gob.ec/registro-oficial-no-321-21/) · [CONADIS — información del Reglamento 2026](https://www.consejodiscapacidades.gob.ec/conadis-recibe-el-reglamento-para-el-acceso-a-la-informacion-y-comunicacion-de-las-personas-con-discapacidad/).
 - **RTE INEN 288** y referencia a la norma NTE INEN-ISO/IEC 40500 vigente. El reglamento técnico citado recoge criterios de accesibilidad web y nivel AA; el estado y texto consolidado deben confirmarse en el organismo de normalización antes de una declaración formal de cumplimiento.  
   Fuente: [INEN — RTE INEN 288](https://www.normalizacion.gob.ec/buzon/reglamentos/RTE-288.pdf).
 - **WCAG 2.2**, W3C Recommendation de 12 de diciembre de 2024, se usa como referencia técnica internacional actual para diseñar y revisar contenido perceptible, operable, comprensible y robusto. Es una referencia técnica, no una afirmación automática de conformidad legal de NEXORA.  
