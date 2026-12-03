@@ -378,7 +378,7 @@ body{background:var(--nx-black)}
 <a href="#inicio" class="brand" aria-label="NEXORA, inicio"><img src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png?v=2" alt="Logotipo oficial de NEXORA" class="brand-logo"></a>
 <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks">☰ Menú</button>
 <nav class="navlinks" id="navlinks" aria-label="Menú principal">
-<button class="active" data-view="inicio">Inicio</button><button data-view="explorar">Explorar áreas</button><button data-view="nexora">Guía NEXORA</button><button data-view="aprender">Aulas virtuales</button><button data-view="laboratorio">Laboratorios</button><button data-view="comunidad">Comunidad</button><button data-view="accesibilidad">Accesibilidad</button><button data-view="perfil">Mi perfil</button><button data-view="asesoria">Herramientas</button><button data-view="simulacros">Evaluaciones</button>
+<button class="active" data-view="inicio">Inicio</button><button data-view="explorar">Explorar áreas</button><button data-view="nexora">Conocer NEXORA</button><button data-view="aprender">Aulas virtuales</button><button data-view="laboratorio">Laboratorios</button><button data-view="comunidad">Comunidad</button><button data-view="accesibilidad">Accesibilidad</button><button data-view="perfil">Mi perfil</button><button data-view="asesoria">Herramientas</button><button data-view="simulacros">Evaluaciones</button>
 </nav></div></header>
 <main id="main" tabindex="-1">
 <section class="view active" id="view-inicio">
@@ -392,6 +392,7 @@ body{background:var(--nx-black)}
       <div class="hero-ctas">
         <button class="btn hero-primary" data-go="explorar">Explorar NEXORA <span aria-hidden="true">↗</span></button>
         <button class="btn hero-secondary" data-go="cuenta">Iniciar sesión o registrarme</button>
+        <button class="btn hero-secondary" data-view="nexora">Conocer la historia de NEXORA</button>
       </div>
       <div class="hero-trust"><span>✦</span> Aprende a tu ritmo <i></i><span>◉</span> Un espacio para todos</div>
     </div>
@@ -545,7 +546,7 @@ body{background:var(--nx-black)}
 <button class="text-button" id="backToLearningSubjects" type="button">← Volver a las cinco áreas</button>
 <h3 id="learningLevelsTitle">Elige tu nivel</h3>
 <p class="muted">Cada materia es una aventura progresiva. Aprueba la evaluación con al menos 70 % para avanzar; puedes repetir las clases cuando quieras.</p>
-<div class="grid">
+<div class="grid" id="learningLevelCards">
 <article class="card"><span class="eyebrow">Nivel 1</span><h3>Básico</h3><p>Conceptos esenciales, explicaciones guiadas y ejemplos sencillos.</p><button class="text-button" data-level="basico">Comenzar nivel básico →</button></article>
 <article class="card"><span class="eyebrow">Nivel 2</span><h3>Intermedio</h3><p>Aplicación de conceptos en situaciones y ejercicios prácticos.</p><button class="text-button" data-level="intermedio">Comenzar nivel intermedio →</button></article>
 <article class="card"><span class="eyebrow">Nivel 3</span><h3>Avanzado</h3><p>Análisis de casos, toma de decisiones y retos de mayor dificultad.</p><button class="text-button" data-level="avanzado">Comenzar nivel avanzado →</button></article>
@@ -1363,6 +1364,32 @@ function renderConceptMap(selected,level){
  mount.appendChild(section);
 }
 
+
+/* Conecta el currículo extendido con las aulas y sus evaluaciones. */
+(function connectExtendedCurriculum(){
+ const bank=window.NEXORA_CURRICULA_2026||{};
+ const labels=["","Básico","Intermedio","Avanzado","Práctica guiada","Resolución de casos","Integración","Planificación","Evaluación aplicada","Pensamiento crítico","Gestión","Estrategia","Análisis avanzado","Proyecto aplicado","Dominio integral","NEXORA Master"];
+ const areas={finanzas:"Educación financiera",contabilidad:"Contabilidad",tributacion:"Tributación",tecnologia:"Tecnología Educativa",inclusion:"Inclusión Digital"};
+ Object.entries(areas).forEach(([area,areaName])=>{
+  if(!learningLessons[area])learningLessons[area]={};
+  (bank[area]||[]).forEach((unit,index)=>{
+   const number=index+4,key="nivel_"+String(number).padStart(2,"0");
+   const [title,concept,procedure,caseStudy,objective,worked]=unit;
+   const safe=(v)=>String(v||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+   learningLessons[area][key]={
+    title:title,
+    html:"<section class='lesson-extra'><span class='eyebrow'>NIVEL "+number+" · "+safe(areaName)+"</span><h4>Comprende el concepto</h4><p>"+safe(concept)+"</p><h4>Cómo aplicarlo</h4><p>"+safe(procedure)+"</p><h4>Caso práctico</h4><p>"+safe(caseStudy)+"</p><h4>Objetivo de aprendizaje</h4><p>"+safe(objective)+"</p><div class='notice'><strong>Ejemplo desarrollado:</strong> "+safe(worked)+"</div></section>",
+    questions:[
+     {q:"¿Cuál es la idea central de «"+title+"»?",o:[concept,"Ignorar los datos y decidir por intuición","Aplicar una regla sin revisar el contexto"],a:0,why:"El concepto central es: "+concept},
+     {q:"¿Qué procedimiento ayuda a aplicar este aprendizaje?",o:[procedure,"Omitir la revisión de la información","Cambiar los datos para obtener el resultado esperado"],a:0,why:procedure},
+     {q:"En el caso práctico, ¿qué enfoque es el más adecuado?",o:[objective,"Actuar sin comprobar los supuestos","Evitar documentar la decisión"],a:0,why:worked}
+    ]
+   };
+  });
+ });
+ window.NEXORA_LEVEL_LABELS=labels;
+})();
+
 const learningGuideCopy={
  finanzas:{title:"Educación financiera",face:"🦊",start:"Vamos a entender tu dinero paso a paso. Primero identifica cuánto entra, cuánto sale y qué puedes planificar. No necesitas saberlo todo para comenzar.",basico:"Empieza por distinguir ingresos y gastos. Después practicaremos cómo organizar un presupuesto sencillo con ejemplos cotidianos.",intermedio:"Ahora compara opciones: revisa tus gastos, prioriza necesidades y crea una meta de ahorro realista.",avanzado:"Analiza escenarios y justifica tus decisiones. Una buena planificación considera prioridades, riesgos y cambios inesperados."},
  contabilidad:{title:"Contabilidad",face:"🦉",start:"¡Entramos en Contabilidad! Observa cada operación con calma: identifica qué tiene el negocio, qué debe y qué pertenece a sus propietarios. Luego comprueba los datos.",basico:"Primero reconoce activos, pasivos y patrimonio. Usa el ejemplo de una tienda y pregúntate: ¿qué tiene?, ¿qué debe?, ¿qué queda como patrimonio?",intermedio:"Relaciona cada operación con las cuentas que cambian. Explica qué aumenta, qué disminuye y verifica que los importes tengan sentido.",avanzado:"Trabaja como analista: revisa el documento de respaldo, identifica las cuentas afectadas, justifica el registro y comprueba la ecuación contable."},
@@ -1389,22 +1416,33 @@ document.getElementById("learningNexoSpeak")?.addEventListener("click",()=>{
 
 function refreshLearningLevelLocks(selected){
  const saved=readLearningProgress();
- const passed=id=>{
-  const entry=saved[id]||{};
-  const examHistory=Array.isArray(entry.history)&&entry.history.some(item=>item&&item.type==="exam"&&Number(item.percent)>=70);
-  return entry.examPassed===true||Number(entry.examPercent)>=70||examHistory;
- };
- const basic=passed(selected+"-basico");
- const intermediate=passed(selected+"-intermedio");
- const unlocked={basico:true,intermedio:basic,avanzado:basic&&intermediate};
- document.querySelectorAll("[data-level]").forEach(btn=>{
-  const lev=btn.dataset.level,open=!!unlocked[lev],done=open&&passed(selected+"-"+lev);
-  btn.disabled=!open;
-  btn.textContent=done?"✓ Nivel "+({basico:"básico",intermedio:"intermedio",avanzado:"avanzado"}[lev])+" concluido · Ver certificado":open?(lev==="basico"?"Comenzar nivel básico →":lev==="intermedio"?"Comenzar nivel intermedio →":"Comenzar nivel avanzado →"):(lev==="intermedio"?"🔒 Completa y aprueba el nivel 1":"🔒 Completa y aprueba el nivel 2");
-  btn.title=done?"Nivel aprobado. Consulta tu certificado y continúa.":open?"Nivel disponible":lev==="intermedio"?"Aprueba el nivel 1 con al menos 70 % para desbloquearlo":"Aprueba primero los niveles 1 y 2 con al menos 70 % cada uno";
-  btn.setAttribute("aria-label",done?"Nivel "+lev+" concluido: ver certificado":open?"Abrir "+lev:"Bloqueado: "+btn.title);
-  btn.classList.toggle("level-locked",!open);btn.classList.toggle("level-completed",done);
- });
+ const passed=id=>{const entry=saved[id]||{};const history=Array.isArray(entry.history)&&entry.history.some(item=>item&&item.type==="exam"&&Number(item.percent)>=70);return entry.examPassed===true||Number(entry.examPercent)>=70||history;};
+ const keys=["basico","intermedio","avanzado",...Array.from({length:12},(_,i)=>"nivel_"+String(i+4).padStart(2,"0"))];
+ const unlocked={basico:true};
+ keys.forEach((level,index)=>{if(index===0)return;const previous=keys[index-1];if(level==="nivel_04")unlocked[level]=passed(selected+"-integrador");else unlocked[level]=!!unlocked[previous]&&passed(selected+"-"+previous);});
+ const labels=window.NEXORA_LEVEL_LABELS||[];
+ const cards=document.getElementById("learningLevelCards");
+ if(cards&&learningLessons[selected]){
+  cards.replaceChildren();
+  keys.forEach((level,index)=>{
+   const number=index+1,material=learningLessons[selected][level];if(!material)return;
+   const article=document.createElement("article");article.className="card";
+   const eyebrow=document.createElement("span");eyebrow.className="eyebrow";eyebrow.textContent="NIVEL "+String(number).padStart(2,"0");
+   const heading=document.createElement("h3");heading.textContent=labels[number]||({basico:"Básico",intermedio:"Intermedio",avanzado:"Avanzado"}[level]||"Especialización");
+   const desc=document.createElement("p");desc.textContent=material.title+" · Clase, práctica, reto aplicado y evaluación.";
+   const button=document.createElement("button");button.type="button";button.className="text-button";button.dataset.level=level;
+   const done=passed(selected+"-"+level),open=!!unlocked[level];
+   button.disabled=!open;button.textContent=done?"✓ Nivel "+number+" aprobado · Ver avance":open?"Entrar al aula →":"🔒 Completa el nivel anterior";
+   button.title=done?"Nivel aprobado":open?"Nivel disponible":"Aprueba el nivel anterior con al menos 70 %";
+   button.classList.toggle("level-locked",!open);button.classList.toggle("level-completed",done);
+   article.append(eyebrow,heading,desc,button);cards.appendChild(article);
+  });
+ }else{
+  document.querySelectorAll("[data-level]").forEach(btn=>{
+   const level=btn.dataset.level,open=!!unlocked[level],done=open&&passed(selected+"-"+level);
+   btn.disabled=!open;btn.classList.toggle("level-locked",!open);btn.classList.toggle("level-completed",done);
+  });
+ }
  return unlocked;
 }
 function openLearningLesson(selected,level){
@@ -1417,12 +1455,14 @@ function openLearningLesson(selected,level){
  nexoraExamMode="level";document.getElementById("nextLevelCTA").hidden=true;document.getElementById("learningFlowSteps").hidden=false;
  ["completeLessonStep","lessonPractice","readLesson"].forEach(id=>{document.getElementById(id).hidden=false;});
  const names={basico:"Básico",intermedio:"Intermedio",avanzado:"Avanzado"};
+ const levelNumber=level==="basico"?1:level==="intermedio"?2:level==="avanzado"?3:Number(String(level).replace("nivel_",""));
+ const levelLabel=(window.NEXORA_LEVEL_LABELS||[])[levelNumber]||("Nivel "+levelNumber);
  const material=learningLessons[selected][level];
  document.getElementById("learningLevels").hidden=true;
  document.getElementById("lessonPanel").hidden=false;
- document.getElementById("lessonTitle").textContent=material.title+" · "+names[level];
- document.getElementById("lessonEyebrow").textContent="Aula virtual · "+lessons[selected].title+" · Nivel "+names[level];
- document.getElementById("lessonIntro").textContent=level==="basico"?"Aprende los conceptos esenciales paso a paso.":level==="intermedio"?"Aplica lo aprendido en situaciones prácticas y compara diferentes opciones.":"Analiza casos, comprueba la información y justifica tus decisiones.";
+ document.getElementById("lessonTitle").textContent=material.title+" · "+levelLabel;
+ document.getElementById("lessonEyebrow").textContent="Aula virtual · "+lessons[selected].title+" · Nivel "+levelNumber;
+ document.getElementById("lessonIntro").textContent=levelNumber<=1?"Aprende los conceptos esenciales paso a paso.":levelNumber<=3?"Aplica lo aprendido, analiza situaciones y justifica tus decisiones.":"Avanza con una clase especializada, práctica, reto aplicado y evaluación de dominio.";
  const classroomExtras={
  contabilidad:{
   basico:"<section class='lesson-extra'><h4>Objetivo de la clase</h4><p>Al terminar, podrás reconocer recursos, deudas y patrimonio en un negocio sencillo.</p><h4>Ejemplo resuelto</h4><p>Una tienda tiene $150 en efectivo y estanterías valoradas en $250. Sus activos suman $400. Si debe $90 a un proveedor, el patrimonio es $310: $400 − $90.</p><h4>Actividad guiada</h4><p>Piensa en una panadería: anota un ejemplo de activo, uno de pasivo y explica por qué no significan lo mismo.</p><p><strong>Recuerda:</strong> clasifica según la naturaleza de cada elemento y los documentos que lo respaldan.</p></section>",
@@ -1465,26 +1505,36 @@ document.getElementById("lessonContent").innerHTML=material.html+(subjectClassHT
  requestAnimationFrame(()=>{document.getElementById("lessonTitle").focus({preventScroll:true});window.scrollTo({top:0,behavior:"auto"});});
 }
 function showCompletedLearningLevel(selected,level,record){
- const names={basico:"Básico",intermedio:"Intermedio",avanzado:"Avanzado"},areaName=lessons[selected].title,percent=Math.max(Number(record.bestPercent)||0,Number(record.examPercent)||0);
+ const keys=["basico","intermedio","avanzado",...Array.from({length:12},(_,i)=>"nivel_"+String(i+4).padStart(2,"0"))];
+ const number=keys.indexOf(level)+1,labels=window.NEXORA_LEVEL_LABELS||[];
+ const label=labels[number]||({basico:"Básico",intermedio:"Intermedio",avanzado:"Avanzado"}[level]||"Nivel "+number);
+ const areaName=lessons[selected].title,percent=Math.max(Number(record.bestPercent)||0,Number(record.examPercent)||0);
  document.getElementById("lessonPanel").hidden=false;document.getElementById("learningLevels").hidden=true;
  document.getElementById("lessonEyebrow").textContent="Tu avance · "+areaName;
- document.getElementById("lessonTitle").textContent="¡Nivel "+names[level]+" concluido!";
- document.getElementById("lessonIntro").textContent="Este nivel ya está aprobado y guardado. No necesitas repetir sus clases ni su evaluación.";
+ document.getElementById("lessonTitle").textContent="¡Nivel "+number+" · "+label+" concluido!";
+ document.getElementById("lessonIntro").textContent="Este nivel está aprobado y guardado. Tu recorrido continúa: cada aula suma una nueva competencia.";
  document.getElementById("learningFlowSteps").hidden=true;
- document.getElementById("lessonContent").innerHTML="<section class='lesson-complete-card'><div class='lesson-complete-mark'>✓</div><span class='eyebrow'>NIVEL APROBADO</span><h3>"+names[level]+"</h3><p>"+areaName+" · Resultado registrado: <strong>"+percent+"%</strong></p><p>Tu aprendizaje queda concluido. Puedes consultar tu certificado y continuar.</p></section>";
+ document.getElementById("lessonContent").innerHTML="<section class='lesson-complete-card'><div class='lesson-complete-mark'>✓</div><span class='eyebrow'>NIVEL APROBADO</span><h3>"+label+"</h3><p>"+areaName+" · Resultado registrado: <strong>"+percent+"%</strong></p><p>Descarga tu constancia y continúa con la siguiente experiencia.</p></section>";
  ["conceptMapMount","practicalChallengeMount","inlineLessonQuiz","inlineLessonResult","levelExamPanel"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});
  ["completeLessonStep","lessonPractice","readLesson","startLevelExam"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});
- const next=document.getElementById("nextLevelCTA");next.hidden=false;
  const actions=document.createElement("div");actions.className="lesson-actions";
  const cert=document.createElement("button");cert.type="button";cert.className="btn secondary";cert.textContent="↓ Descargar certificado del nivel";
  cert.addEventListener("click",()=>{window.NEXORA_PLAY_SOUND?.("success");window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE?.({topic:selected,level,percent,skills:record.lastExamSkills||[]});});actions.appendChild(cert);
  document.getElementById("lessonContent").appendChild(actions);
+ const next=document.getElementById("nextLevelCTA");next.hidden=false;
  if(level==="avanzado"){
   const integrated=readLearningProgress()[selected+"-integrador"]||{};
-  if(integrated.examPassed===true){next.textContent="✓ Examen integrador aprobado · Descargar certificado";next.onclick=()=>window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE?.({topic:selected,level:"integrador",percent:integrated.bestPercent||integrated.examPercent||100,skills:integrated.lastExamSkills||[]});}
-  else{next.textContent="📝 Presentar examen integrador de los tres niveles →";next.onclick=()=>startIntegrativeAssessment(selected);}
- }else{const nextName=level==="basico"?"intermedio":"avanzado";next.textContent="Pasar al nivel "+nextName+" →";next.onclick=()=>openLearningLesson(selected,nextName);}
- showView("aprender");requestAnimationFrame(()=>document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"}));
+  if(integrated.examPassed===true){next.textContent="Continuar · Abrir nivel 4 →";next.onclick=()=>openLearningLesson(selected,"nivel_04");}
+  else{next.textContent="Presentar examen integrador de la fase inicial →";next.onclick=()=>startIntegrativeAssessment(selected);}
+ }else if(number>=4&&number<15){
+  const nextLevel="nivel_"+String(number+1).padStart(2,"0");next.textContent="Continuar · Abrir nivel "+(number+1)+" →";next.onclick=()=>openLearningLesson(selected,nextLevel);
+ }else if(number===15){
+  next.textContent="✓ Ruta de 15 niveles completada · Ver mis certificados";next.onclick=()=>{showView("perfil");document.getElementById("certificateCenterTitle")?.scrollIntoView({behavior:"smooth",block:"center"});};
+ }else{
+  const nextLevel=number===1?"intermedio":"avanzado";next.textContent="Continuar · Abrir nivel "+(number+1)+" →";next.onclick=()=>openLearningLesson(selected,nextLevel);
+ }
+ refreshLearningLevelLocks(selected);showView("aprender");
+ requestAnimationFrame(()=>document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"}));
 }
 let nexoraExamMode="level";
 function startIntegrativeAssessment(selected){
@@ -2144,8 +2194,36 @@ body{padding:26px;background:#e9edf2}
 .print{border:0;border-radius:9px;padding:12px 22px;background:#07172b;color:#fff;font-weight:700;letter-spacing:.2px;cursor:pointer;box-shadow:0 5px 16px rgba(7,23,43,.18)}
 .print:hover{background:#123653}
 @media(max-width:760px){body{padding:12px}.certificate{aspect-ratio:auto;min-height:760px;grid-template-columns:1fr}.rail{min-height:190px;padding:20px}.rail:after{inset:8px}.logo-wrap{width:70px;height:70px}.brand{font-size:15px}.rail-rule,.rail-caption,.rail-bottom{display:none}.main{padding:28px 20px}.footer{margin-top:25px}}
+
+/* Certificado NEXORA · composición horizontal optimizada para impresión */
+.certificate{grid-template-columns:1fr;grid-template-rows:30mm 1fr;width:min(100%,1180px);aspect-ratio:297/210;border:2px solid #c5a96f;background:radial-gradient(circle at 50% 40%,#fffdf7 0,#f8f5ed 68%,#f1eadb 100%)}
+.certificate:before{inset:5mm;border:1px solid rgba(181,145,83,.72)}
+.rail{min-height:0;flex-direction:row;justify-content:space-between;align-items:center;padding:4mm 14mm;background:linear-gradient(100deg,#061326,#123653 52%,#07182d)}
+.rail:after{inset:2mm 4mm;border-color:rgba(215,185,121,.48)}
+.rail>div:first-child{display:flex;align-items:center;gap:4mm}
+.logo-wrap{width:19mm;height:19mm;padding:2mm}
+.brand{margin:0;font-size:17pt;letter-spacing:4px}
+.brand-sub{margin:0;font-size:6pt;max-width:32mm;text-align:left}
+.rail-rule{display:none}
+.rail-caption{max-width:62mm;margin:0;font-size:11pt;text-align:right}
+.rail-bottom{font-size:6pt;text-align:right}
+.main{padding:7mm 22mm 5mm;justify-content:center}
+.heading{font-size:31pt;margin:2mm 0}
+.intro{font-size:11pt;margin:1mm 0}
+.person{font-size:34pt;margin:2mm 0;padding-bottom:2mm;min-width:70mm}
+.copy{font-size:11pt;margin:2mm auto}
+.subject{margin-top:3mm;padding:2mm 7mm;font-size:9pt}
+.level{font-size:16pt;margin:3mm 0 1mm}
+.skill{font-size:8pt}
+.result{font-size:9pt;margin-top:3mm;padding:2mm 5mm}
+.footer{max-width:165mm;margin:5mm auto 0;padding-top:3mm;gap:20mm}
+.footer-block{font-size:8pt}
+.footer-block strong{font-size:9pt}
+.disclaimer{font-size:6pt;margin-top:3mm}
+@media(max-width:760px){.certificate{grid-template-rows:auto 1fr;min-height:760px}.rail{flex-wrap:wrap;gap:10px;padding:16px 20px}.rail>div:first-child{gap:9px}.rail-caption{display:none}.rail-bottom{display:none}.main{padding:26px 20px}.footer{margin-top:22px}}
+
 @page{size:A4 landscape;margin:0}
-@media print{html,body{width:297mm;height:210mm;margin:0;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.certificate{width:297mm;height:210mm;max-width:none;aspect-ratio:auto;margin:0;box-shadow:none;break-inside:avoid;page-break-inside:avoid}.rail{padding:8mm 6mm}.logo-wrap{width:25mm;height:25mm}.brand{font-size:13pt}.brand-sub{font-size:6pt}.rail-caption{font-size:11pt}.rail-bottom{font-size:6pt}.main{padding:8mm 13mm 6mm}.kicker{font-size:7pt}.heading{font-size:25pt;margin:3mm 0 1mm}.intro{font-size:10pt}.person{font-size:27pt;margin:1mm 0 2mm}.copy{font-size:9pt;margin:1mm auto}.subject{font-size:8pt;margin-top:3mm;padding:2mm 5mm}.level{font-size:13pt;margin:2mm 0 1mm}.skill{font-size:7pt}.result{font-size:8pt;margin-top:2mm;padding:2mm 4mm}.footer{margin-top:auto;padding-top:4mm;gap:12mm}.footer-block{font-size:7pt;padding-top:2mm}.footer-block strong{font-size:8pt}.disclaimer{font-size:5.5pt;margin-top:2mm}.actions{display:none}}
+@media print{.certificate{grid-template-columns:1fr;grid-template-rows:30mm 1fr}.rail{flex-direction:row;min-height:0;padding:4mm 14mm}.rail>div:first-child{display:flex;align-items:center;gap:4mm}.rail-caption{display:block}.rail-rule{display:none}.main{padding:7mm 22mm 5mm}.logo-wrap{width:19mm;height:19mm}.brand{margin:0;font-size:17pt}.brand-sub{font-size:6pt}.heading{font-size:31pt}.person{font-size:34pt}.copy{font-size:11pt}.subject{font-size:9pt}.level{font-size:16pt}.skill{font-size:8pt}.footer{max-width:165mm;margin:5mm auto 0}.footer-block{font-size:8pt}.disclaimer{font-size:6pt}html,body{width:297mm;height:210mm;margin:0;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.certificate{width:297mm;height:210mm;max-width:none;aspect-ratio:auto;margin:0;box-shadow:none;break-inside:avoid;page-break-inside:avoid}.rail{padding:8mm 6mm}.logo-wrap{width:25mm;height:25mm}.brand{font-size:13pt}.brand-sub{font-size:6pt}.rail-caption{font-size:11pt}.rail-bottom{font-size:6pt}.main{padding:8mm 13mm 6mm}.kicker{font-size:7pt}.heading{font-size:25pt;margin:3mm 0 1mm}.intro{font-size:10pt}.person{font-size:27pt;margin:1mm 0 2mm}.copy{font-size:9pt;margin:1mm auto}.subject{font-size:8pt;margin-top:3mm;padding:2mm 5mm}.level{font-size:13pt;margin:2mm 0 1mm}.skill{font-size:7pt}.result{font-size:8pt;margin-top:2mm;padding:2mm 4mm}.footer{margin-top:auto;padding-top:4mm;gap:12mm}.footer-block{font-size:7pt;padding-top:2mm}.footer-block strong{font-size:8pt}.disclaimer{font-size:5.5pt;margin-top:2mm}.actions{display:none}}
 </style></head><body><main class="certificate ${tierClass}">
 <aside class="rail"><div><div class="logo-wrap"><img class="logo" src="${esc(logoUrl)}" alt="Logotipo NEXORA"></div><div class="brand">NEX<span>O</span>RA</div><div class="brand-sub">Conocimiento que abre caminos</div><div class="rail-rule"></div><div class="rail-caption">Conectando conocimiento,<br>creando oportunidades.</div></div><div class="rail-bottom">Plataforma educativa<br>Formación · Innovación · Inclusión</div></aside>
 <section class="main"><div class="kicker">${labels[tier]} · NEXORA</div><h1 class="heading">${title}</h1><p class="intro">Se concede el presente reconocimiento a</p><div class="person">${safeName}</div><p class="copy">${copy}</p><div class="subject">${safeSubject}</div><div class="level">${safeLevel}</div><p class="skill">${safeSubtitle ? safeSubtitle+" · " : ""}${safeSkill}</p><div class="result"><span class="result-mark">✓</span> APROBADO · ${percent}% DE DESEMPEÑO</div><div class="footer"><div class="footer-block"><strong>${esc(date)}</strong>Fecha de emisión</div><div class="footer-block"><strong>NEXORA</strong>Conectando conocimiento, creando oportunidades.</div></div><p class="disclaimer">Reconocimiento educativo generado por la plataforma NEXORA. No equivale a un título oficial, certificación profesional ni acreditación emitida por una institución autorizada.</p></section></main><div class="actions"><button class="print" onclick="window.print()">Imprimir o guardar como PDF</button></div>
