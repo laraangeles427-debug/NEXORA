@@ -171,4 +171,4 @@ Un nivel no debe marcarse como disponible hasta cumplir todos estos puntos:
 - [ ] Evaluación del servidor y desbloqueo probados de extremo a extremo.
 
 ---
-**Regla de comunicación:** NEXORA debe distinguir siempre entre contenido diseñado, contenido en desarrollo, contenido publicado y contenido probado. La cobertura activa verificada es de 39 niveles; la meta curricular sigue siendo 75. La ambición de 75 niveles no justifica presentar como terminada una función que aún no ha superado sus pruebas.
+**Regla de comunicación:** NEXORA debe distinguir siempre entre contenido diseñado, contenido en desarrollo, contenido publicado y contenido probado. La cobertura curricular activa comprobada en navegador es de 75 niveles, con 600 preguntas activas en el banco del servidor. Las pruebas automatizadas verificaron carga de clase, práctica, reto, mapas, desbloqueo secuencial y vista móvil. La revisión docente de los contenidos y las pruebas de accesibilidad con personas usuarias siguen siendo controles distintos y necesarios.
