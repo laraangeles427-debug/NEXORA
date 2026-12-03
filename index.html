@@ -2357,6 +2357,11 @@ body{padding:26px;background:#e9edf2}
  Object.entries(initialPracticeExtras).forEach(([area,levels])=>Object.entries(levels).forEach(([level,q])=>{
   const material=learningLessons[area]?.[level];if(material&&material.questions.length<4)material.questions.push({q:q[0],o:q[1],a:q[2],why:q[3]});
  }));
+ Object.keys(curricula).forEach(area=>{
+  if(!Array.isArray(lessons[area].questions)||!lessons[area].questions.length){
+   lessons[area].questions=Object.values(learningLessons[area]).flatMap(material=>(material.questions||[]).map(q=>[q.q,q.o,q.a,q.why]));
+  }
+ });
  function renderNewAreaLevels(area){
   const root=document.getElementById("learningLevels");if(!root)return;
   let grid=root.querySelector(":scope > .grid");
