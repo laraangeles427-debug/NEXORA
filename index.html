@@ -504,7 +504,7 @@ body{background:var(--nx-black)}
  <div class="reward-level-card"><div class="reward-level-top"><div><span class="reward-kicker">NIVEL GENERAL</span><h4 id="rewardGeneralLevel">🌱 Nivel 1 · Explorador</h4></div><span class="reward-next" id="rewardNextText">Comienza tu recorrido</span></div><div class="reward-track"><div id="rewardGeneralFill" class="reward-fill"></div></div><div class="reward-track-meta"><span id="rewardCurrentXP">0 XP</span><span id="rewardTargetXP">60 XP para nivel 2</span></div></div>
  <div class="reward-section-title"><div><span class="eyebrow">TUS TRES CAMINOS</span><h4>Progreso independiente por área</h4></div><span class="reward-chip">20 niveles por ruta</span></div>
  <div id="rewardAreaLevels" class="reward-area-grid"></div>
- <div class="reward-section-title"><div><span class="eyebrow">TU MAPA DE PROGRESO</span><h4>Los 15 niveles NEXORA</h4></div><span class="reward-chip" id="rewardLevelCount">Nivel 1 de 15</span></div>
+ <div class="reward-section-title"><div><span class="eyebrow">TU MAPA DE PROGRESO</span><h4>Rangos de experiencia NEXORA</h4></div><span class="reward-chip" id="rewardLevelCount">Nivel 1 de 15</span></div>
  <div id="rewardLevelRoad" class="reward-level-road"></div>
  <div class="reward-section-title"><div><span class="eyebrow">RECONOCIMIENTOS</span><h4>Medallas y desafíos especiales</h4></div><span class="reward-chip" id="rewardMedalCount">0 medallas</span></div>
  <div id="rewardMedals" class="reward-medal-grid"></div>
@@ -940,8 +940,12 @@ document.getElementById("levelExamFinish").addEventListener("click",async()=>{
     next.onclick=()=>showCompletedLearningLevel(topic,"avanzado",progress[id]);
    }else{
     const routeIndex=routeKeys.indexOf(learningLevel),nextId=routeKeys[routeIndex+1];
-    next.hidden=!(passed&&nextId);
-    if(nextId){next.textContent="¡Evaluación aprobada! Desbloquear nivel "+(routeIndex+2)+" →";next.onclick=()=>openLearningLesson(topic,nextId);}
+    if(routeIndex===routeKeys.length-1&&passed){
+     next.hidden=false;next.textContent="¡Especialización completada! Abrir laboratorios →";next.onclick=()=>showView("laboratorio");
+    }else{
+     next.hidden=!(passed&&nextId);
+     if(nextId){next.textContent="¡Evaluación aprobada! Desbloquear nivel "+(routeIndex+2)+" →";next.onclick=()=>openLearningLesson(topic,nextId);}
+    }
    }
   }else if(next){const nextName=learningLevel==="basico"?"intermedio":learningLevel==="intermedio"?"avanzado":null;next.hidden=!(progress[id].examPassed&&nextName);next.textContent=nextName?"¡Evaluación aprobada! Desbloquear nivel "+nextName+" →":"¡Nivel avanzado aprobado! Abre el nivel para presentar el examen integrador";next.onclick=()=>{if(nextName)openLearningLesson(topic,nextName);else showCompletedLearningLevel(topic,"avanzado",progress[id]);};}
   document.getElementById("levelExamProgressFill").style.width="100%";report.scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -1275,7 +1279,7 @@ function renderLearningProgress(){
  states.forEach(area=>{
   const card=document.createElement("article");card.className="progress-subject";
   const h=document.createElement("h4");h.textContent=area.label;card.appendChild(h);
-  const p=document.createElement("div");p.className="progress-meta";p.innerHTML="<span>"+area.passedLevels.length+" de 15 niveles aprobados</span><strong>"+Math.round(area.passedLevels.length/20*100)+"%</strong>";card.appendChild(p);
+  const p=document.createElement("div");p.className="progress-meta";p.innerHTML="<span>"+area.passedLevels.length+" de 20 niveles aprobados</span><strong>"+Math.round(area.passedLevels.length/20*100)+"%</strong>";card.appendChild(p);
   const track=document.createElement("div");track.className="progress-track";track.setAttribute("role","progressbar");track.setAttribute("aria-label","Niveles aprobados de "+area.label);track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","15");track.setAttribute("aria-valuenow",String(area.passedLevels.length));
   const barFill=document.createElement("div");barFill.className="progress-fill";track.appendChild(barFill);card.appendChild(track);
   const score=document.createElement("p");score.className="muted";score.textContent=area.attemptedLevels.length?area.status+" "+area.attemptedLevels.length+" niveles iniciados.":"0 intentos registrados. "+area.status;card.appendChild(score);
