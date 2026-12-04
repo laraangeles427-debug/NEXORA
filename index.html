@@ -397,10 +397,10 @@ body{background:var(--nx-black)}
 </aside>
 <header class="topbar"><div class="container nav">
 <a href="#inicio" class="brand" aria-label="NEXORA, inicio"><img src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png?v=2" alt="Logotipo oficial de NEXORA" class="brand-logo"></a>
-<nav class="primary-nav" aria-label="Navegación principal"><button class="active" data-view="inicio">Inicio</button><button data-view="explorar">Explorar NEXORA</button><button data-view="historia">Conocer NEXORA</button><button data-view="nexora">Guía NEXORA</button></nav>
+<nav class="primary-nav" aria-label="Navegación principal"><button class="active" data-view="inicio">Inicio</button><button data-view="explorar">Explorar NEXORA</button><button data-view="historia">Conocer NEXORA</button><button data-view="nexora">Guía NEXORA</button><button data-view="planes">Planes</button></nav>
 <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú de más funciones" title="Más funciones">☰</button>
 <nav class="navlinks" id="navlinks" aria-label="Más funciones">
-<button data-view="aprender">Aulas virtuales</button><button data-view="laboratorio">Laboratorios</button><button data-view="comunidad">Comunidad</button><button data-view="accesibilidad">Accesibilidad</button><button data-view="perfil">Mi perfil</button><button data-view="asesoria">Herramientas</button><button data-view="simulacros">Evaluaciones</button>
+<button data-view="aprender">Aulas virtuales</button><button data-view="laboratorio">Laboratorios</button><button data-view="comunidad">Comunidad</button><button data-view="accesibilidad">Accesibilidad</button><button data-view="perfil">Mi perfil</button><button data-view="planes">Planes</button><button data-view="asesoria">Herramientas</button><button data-view="simulacros">Evaluaciones</button>
 </nav></div></header>
 <main id="main" tabindex="-1">
 <section class="view active" id="view-inicio">
@@ -785,6 +785,53 @@ body{background:var(--nx-black)}
 </div></section>
 <section class="view" id="view-accesibilidad"><div class="container page"><span class="nx-kicker">ESPACIO DE EXPERIENCIA · ACCESS</span><h2 class="page-title">NEXORA <span class="accent">Access.</span></h2><p class="intro">Personaliza la forma en que interactúas con la plataforma. Este espacio reúne ajustes de accesibilidad y preferencias de lectura; no sustituye el área formativa de Inclusión Digital.</p><div class="grid two">
 <article class="card"><div class="card-icon">♫</div><h3>Modo de accesibilidad por voz</h3><p>Guarda tu preferencia para que NEXORA intente darte la bienvenida hablada cada vez que abras la plataforma. El navegador puede exigir un toque para permitir el sonido.</p><button class="text-button" id="openVoiceFromAccess">Abrir acceso por voz →</button><button class="text-button" id="voiceModeToggle" aria-pressed="false">Activar modo de voz</button><p class="small muted" id="voiceModeStatus" role="status">Modo de voz desactivado.</p></article><article class="card"><div class="card-icon">A+</div><h3>Tamaño de texto</h3><p>Ajusta el tamaño de los textos.</p><button class="text-button" id="increaseText">Aumentar texto</button> <button class="text-button" id="decreaseText">Reducir texto</button></article><article class="card"><div class="card-icon">◐</div><h3>Alto contraste</h3><p>Activa alto contraste.</p><button class="text-button" id="contrastToggle">Cambiar contraste</button></article><article class="card"><div class="card-icon">▤</div><h3>Alternativas visuales</h3><p>Las instrucciones habladas se acompañan de texto.</p></article></div><p class="notice">El reconocimiento de voz depende del navegador. Algunas funciones requieren conexión a internet.</p></div></section>
+
+<section class="view" id="view-planes">
+ <div class="container page">
+  <span class="eyebrow">NEXORA · MODALIDADES DE ACCESO</span>
+  <h1 class="page-title">Planes pensados para aprender, enseñar y crecer.</h1>
+  <p class="intro">Conoce las modalidades que NEXORA está estructurando para estudiantes, docentes, empresas y personas que buscan herramientas de aprendizaje ampliadas.</p>
+  <div class="notice"><strong>Estado transparente:</strong> NEXORA se encuentra en etapa de prototipo. Actualmente está habilitado el acceso gratuito de estudiante. Los planes Profesor, Empresa y Premium están en preparación o validación; todavía no hay suscripciones, cobros ni pagos habilitados desde esta página.</div>
+  <div class="grid two" style="margin-top:22px">
+   <article class="card plan-card">
+    <span class="eyebrow">01 · ACCESO INDIVIDUAL</span>
+    <h3>Plan Estudiante</h3>
+    <p><strong class="accent" style="font-size:1.55rem">Gratis</strong></p>
+    <p>Para quienes desean aprender a su ritmo y utilizar los recursos educativos disponibles en el prototipo.</p>
+    <ul><li>Acceso a las aulas y contenidos actualmente habilitados.</li><li>Actividades prácticas y evaluaciones disponibles.</li><li>Perfil personal y seguimiento del progreso.</li><li>Herramientas y opciones esenciales de accesibilidad.</li></ul>
+    <div class="notice"><strong>Disponible:</strong> acceso gratuito del prototipo.</div>
+    <button class="btn secondary" type="button" data-go="cuenta">Crear una cuenta</button>
+   </article>
+   <article class="card plan-card">
+    <span class="eyebrow">02 · COMUNIDAD EDUCATIVA</span>
+    <h3>Plan Profesor</h3>
+    <p><strong class="accent">En preparación</strong></p>
+    <p>Modalidad proyectada para docentes que necesitan acompañar el aprendizaje de sus estudiantes.</p>
+    <ul><li>Organización de aulas y grupos.</li><li>Asignación de rutas y actividades.</li><li>Seguimiento de avances y resultados.</li><li>Reportes de desempeño para apoyar la enseñanza.</li></ul>
+    <div class="notice">El panel docente, la gestión de grupos y los reportes todavía deben implementarse y probarse.</div>
+   </article>
+   <article class="card plan-card">
+    <span class="eyebrow">03 · FORMACIÓN DE EQUIPOS</span>
+    <h3>Plan Empresa</h3>
+    <p><strong class="accent">En preparación</strong></p>
+    <p>Modalidad proyectada para emprendimientos y organizaciones que desean fortalecer conocimientos de sus equipos.</p>
+    <ul><li>Rutas de aprendizaje en finanzas, contabilidad y tributación.</li><li>Capacitación digital aplicada al entorno laboral.</li><li>Seguimiento de participación por equipo.</li><li>Reportes y alcance ajustados al tamaño de la organización.</li></ul>
+    <div class="notice">La administración empresarial, las licencias por usuario y la cotización todavía no están habilitadas.</div>
+   </article>
+   <article class="card plan-card">
+    <span class="eyebrow">04 · EXPERIENCIA AMPLIADA</span>
+    <h3>Plan Premium</h3>
+    <p><strong class="accent">En validación</strong></p>
+    <p>Propuesta de acceso individual ampliado para quienes necesiten recursos y herramientas de aprendizaje adicionales.</p>
+    <ul><li>Posibles herramientas avanzadas y simuladores ampliados.</li><li>Casos prácticos y rutas de profundización.</li><li>Recursos adicionales de acompañamiento y análisis.</li></ul>
+    <div class="notice">El alcance, el precio y la fecha de lanzamiento están pendientes de validación. No se puede contratar todavía.</div>
+   </article>
+  </div>
+  <div class="notice"><strong>Importante:</strong> el reconocimiento educativo «NEXORA Integral» que aparece en el apartado de logros no es una suscripción ni equivale al Plan Premium. Las constancias del prototipo tampoco son títulos oficiales.</div>
+  <div class="lesson-actions"><button class="btn ghost" type="button" data-view="inicio">← Volver al inicio</button></div>
+ </div>
+</section>
+
 </main>
 
 <button type="button" id="voiceToggle" class="voice-toggle" aria-controls="voicePanel" aria-expanded="false" aria-label="Abrir NEXO y las herramientas de accesibilidad">✦ Habla con NEXO</button>
@@ -798,7 +845,7 @@ body{background:var(--nx-black)}
 <footer class="footer"><div class="container footer-inner"><span><strong class="accent">NEXORA</strong> · Conectando conocimiento, creando oportunidades.</span><span>Prototipo educativo en desarrollo · <button class="text-button" type="button" data-view="privacidad">Privacidad y datos</button></span></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const viewNames=["inicio","explorar","tecnologia","inclusion","nexora","cuenta","perfil","aprender","asesoria","simulacros","laboratorio","play","comunidad","accesibilidad","privacidad"];
+const viewNames=["inicio","explorar","historia","planes","tecnologia","inclusion","nexora","cuenta","perfil","aprender","asesoria","simulacros","laboratorio","play","comunidad","accesibilidad","privacidad"];
 const views=[...document.querySelectorAll(".view")],navButtons=[...document.querySelectorAll("[data-view]")],navlinks=document.getElementById("navlinks"),menuToggle=document.getElementById("menuToggle");
 window.NEXORA_PENDING_VIEW=null;
 function showView(name,historyUpdate=true){if(!viewNames.includes(name))name="inicio";if(["explorar","historia","nexora"].includes(name)&&!window.NEXORA_AUTH_STATE?.user?.id){window.NEXORA_PENDING_VIEW=name;name="cuenta";const status=document.getElementById("accountStatusText");if(status)status.textContent="Para continuar, crea tu cuenta o inicia sesión. Al entrar volverás a la sección que elegiste.";const login=document.getElementById("loginMessage");if(login){login.hidden=false;login.textContent="Primero crea tu cuenta o inicia sesión para acceder a esta sección.";}requestAnimationFrame(()=>{const register=document.getElementById("nexoraRegister");register?.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("displayName")?.focus({preventScroll:true});});}if(name==="aprender"&&!window.NEXORA_ACTIVE_LEARNING_AREA)name="explorar";if(name!=="aprender")window.NEXORA_ACTIVE_LEARNING_AREA=null;if(name==="simulacros"){name="aprender";window.NEXORA_NAV_NOTICE="Las evaluaciones se habilitan desde cada aula, después de completar la clase, la práctica y el reto aplicado.";}if(name==="aprender"&&!(window.NEXORA_AUTH_STATE?.user?.id)){name="cuenta";const status=document.getElementById("accountStatusText");if(status)status.textContent="Para comenzar a aprender, primero crea tu cuenta o inicia sesión. Así podremos guardar tu progreso y tus logros.";const login=document.getElementById("loginMessage");if(login){login.hidden=false;login.textContent="Inicia sesión o crea tu cuenta para acceder a los módulos de aprendizaje.";}}if(name==="perfil")renderProfile();views.forEach(v=>{const active=v.id==="view-"+name;v.classList.toggle("active",active);v.setAttribute("aria-hidden",String(!active));});navButtons.forEach(b=>{const active=b.dataset.view===name;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});navlinks.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰";menuToggle.setAttribute("aria-label","Abrir menú de más funciones");if(historyUpdate&&location.hash!=="#"+name)history.pushState({view:name},"","#"+name);window.scrollTo({top:0,behavior:"auto"});if(window.NEXORA_NAV_NOTICE){const intro=document.getElementById("learningIntro");if(intro){intro.hidden=false;intro.textContent=window.NEXORA_NAV_NOTICE;}window.NEXORA_NAV_NOTICE="";}if(typeof window.speechSynthesis!=="undefined")window.speechSynthesis.cancel();}
