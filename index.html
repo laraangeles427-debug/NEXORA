@@ -504,7 +504,7 @@ body{background:var(--nx-black)}
  <div class="reward-level-card"><div class="reward-level-top"><div><span class="reward-kicker">NIVEL GENERAL</span><h4 id="rewardGeneralLevel">🌱 Nivel 1 · Explorador</h4></div><span class="reward-next" id="rewardNextText">Comienza tu recorrido</span></div><div class="reward-track"><div id="rewardGeneralFill" class="reward-fill"></div></div><div class="reward-track-meta"><span id="rewardCurrentXP">0 XP</span><span id="rewardTargetXP">60 XP para nivel 2</span></div></div>
  <div class="reward-section-title"><div><span class="eyebrow">TUS TRES CAMINOS</span><h4>Progreso independiente por área</h4></div><span class="reward-chip">20 niveles por ruta</span></div>
  <div id="rewardAreaLevels" class="reward-area-grid"></div>
- <div class="reward-section-title"><div><span class="eyebrow">TU MAPA DE PROGRESO</span><h4>Los 15 niveles NEXORA</h4></div><span class="reward-chip" id="rewardLevelCount">Nivel 1 de 20</span></div>
+ <div class="reward-section-title"><div><span class="eyebrow">TU MAPA DE PROGRESO</span><h4>Los 15 niveles NEXORA</h4></div><span class="reward-chip" id="rewardLevelCount">Nivel 1 de 15</span></div>
  <div id="rewardLevelRoad" class="reward-level-road"></div>
  <div class="reward-section-title"><div><span class="eyebrow">RECONOCIMIENTOS</span><h4>Medallas y desafíos especiales</h4></div><span class="reward-chip" id="rewardMedalCount">0 medallas</span></div>
  <div id="rewardMedals" class="reward-medal-grid"></div>
@@ -1275,7 +1275,7 @@ function renderLearningProgress(){
  states.forEach(area=>{
   const card=document.createElement("article");card.className="progress-subject";
   const h=document.createElement("h4");h.textContent=area.label;card.appendChild(h);
-  const p=document.createElement("div");p.className="progress-meta";p.innerHTML="<span>"+area.passedLevels.length+" de 15 niveles aprobados</span><strong>"+Math.round(area.passedLevels.length/15*100)+"%</strong>";card.appendChild(p);
+  const p=document.createElement("div");p.className="progress-meta";p.innerHTML="<span>"+area.passedLevels.length+" de 15 niveles aprobados</span><strong>"+Math.round(area.passedLevels.length/20*100)+"%</strong>";card.appendChild(p);
   const track=document.createElement("div");track.className="progress-track";track.setAttribute("role","progressbar");track.setAttribute("aria-label","Niveles aprobados de "+area.label);track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","15");track.setAttribute("aria-valuenow",String(area.passedLevels.length));
   const barFill=document.createElement("div");barFill.className="progress-fill";track.appendChild(barFill);card.appendChild(track);
   const score=document.createElement("p");score.className="muted";score.textContent=area.attemptedLevels.length?area.status+" "+area.attemptedLevels.length+" niveles iniciados.":"0 intentos registrados. "+area.status;card.appendChild(score);
@@ -2238,7 +2238,7 @@ body{padding:24px;background:#e9eef5}
    subjects.forEach(subject=>{
     const earned=areaComplete(progress,subject);
     const el=card("Distinción · "+subject.name,"Reconoce la culminación de los 20 niveles de aprendizaje de esta área.",earned?"✓ Distinción disponible":"🔒 Aprueba los 20 niveles de esta área",earned,"distinction");
-    if(earned)el.appendChild(makeButton("Ver / imprimir distinción",()=>certificateDocument({name:getName(profile),subject:subject.name,level:"Ruta completa del área · 15 niveles",score:100,skill:"Trayectoria secuencial de aprendizaje",tier:"distinction",subtitle:"Se verificó el progreso registrado en la plataforma."})));
+    if(earned)el.appendChild(makeButton("Ver / imprimir distinción",()=>certificateDocument({name:getName(profile),subject:subject.name,level:"Ruta completa del área · 20 niveles",score:100,skill:"Trayectoria secuencial de aprendizaje",tier:"distinction",subtitle:"Se verificó el progreso registrado en la plataforma."})));
     awards.push(el);
    });
    const premiumEarned=allCurrentLevelsComplete(progress);
@@ -2527,17 +2527,17 @@ body{padding:24px;background:#e9eef5}
   if(title)title.textContent=level==="start"?"¡Vamos con "+areaNames[subject]+"!":(item?.[0]||material?.title||"Aprendizaje")+" · Nivel "+(def?.number||1);
   if(message)message.textContent=level==="start"?"Esta ruta tiene 20 niveles: 15 de formación inicial y 5 de especialización aplicada. Avanza paso a paso: comprende, practica, resuelve retos y demuestra lo aprendido.":item?item[1]+" "+item[2]:"Revisa la clase, identifica las ideas principales y completa la práctica antes de pasar al reto.";
   if(face)face.textContent=subject==="finanzas"?"◈":subject==="contabilidad"?"▤":subject==="tributacion"?"§":subject==="tecnologia"?"💻":"🌐";
-  if(step)step.textContent=level==="start"?"15 niveles para aprender con autonomía.":"Consejo de NEXO · Aprende a tu ritmo.";
+  if(step)step.textContent=level==="start"?"20 niveles para aprender con autonomía.":"Consejo de NEXO · Aprende a tu ritmo.";
  };
  const areasRoot=document.getElementById("learningAreas");
  if(areasRoot){
-  areasRoot.insertAdjacentHTML("beforeend",'<article class="card"><div class="card-icon">⌘</div><h3>Tecnología Educativa</h3><p>Herramientas, información, colaboración y seguridad digital.</p><button class="text-button" type="button" data-nexora-route="tecnologia">Estudiar · 15 niveles →</button></article><article class="card"><div class="card-icon">◎</div><h3>Inclusión Digital</h3><p>Accesibilidad, autonomía y participación sin barreras.</p><button class="text-button" type="button" data-nexora-route="inclusion">Estudiar · 15 niveles →</button></article>');
+  areasRoot.insertAdjacentHTML("beforeend",'<article class="card"><div class="card-icon">⌘</div><h3>Tecnología Educativa</h3><p>Herramientas, información, colaboración y seguridad digital.</p><button class="text-button" type="button" data-nexora-route="tecnologia">Estudiar · 20 niveles →</button></article><article class="card"><div class="card-icon">◎</div><h3>Inclusión Digital</h3><p>Accesibilidad, autonomía y participación sin barreras.</p><button class="text-button" type="button" data-nexora-route="inclusion">Estudiar · 20 niveles →</button></article>');
   areasRoot.querySelectorAll("[data-nexora-route]").forEach(b=>b.addEventListener("click",()=>openLearningArea(b.dataset.nexoraRoute)));
  }
  [["view-tecnologia","tecnologia"],["view-inclusion","inclusion"]].forEach(([view,area])=>{
   const root=document.getElementById(view)?.querySelector(".container.page");if(!root)return;
   const panel=document.createElement("section");panel.className="panel";panel.style.marginTop="22px";
-  panel.innerHTML="<span class='eyebrow'>RUTA FORMATIVA COMPLETA</span><h3>15 niveles · "+areaNames[area]+"</h3><p class='muted'>Clases, prácticas, retos aplicados, evaluaciones y certificados por nivel. Aprueba los tres primeros niveles y el examen integrador para desbloquear la fase 2.</p><button class='btn secondary' type='button'>Abrir mi ruta de aprendizaje →</button>";
+  panel.innerHTML="<span class='eyebrow'>RUTA FORMATIVA COMPLETA</span><h3>20 niveles · "+areaNames[area]+"</h3><p class='muted'>Clases, prácticas, retos aplicados, evaluaciones y certificados por nivel. Aprueba los tres primeros niveles y el examen integrador para desbloquear la fase 2.</p><button class='btn secondary' type='button'>Abrir mi ruta de aprendizaje →</button>";
   panel.querySelector("button").addEventListener("click",()=>openLearningArea(area));root.appendChild(panel);
  });
  const examFinishPatchMarker="NEXORA_15_PHASE_BUTTON";
