@@ -2232,7 +2232,7 @@ body{padding:24px;background:#e9eef5}
     const title=document.createElement("p");title.textContent="Nivel "+level.number+" · "+level.name;
     const status=document.createElement("div");status.className="certificate-status "+(earned?"ready":"");status.textContent=earned?"✓ Disponible · Mejor resultado: "+score+"%":(index>0&&!levels.slice(0,index).every(previous=>passed(progress,subject,previous))?"🔒 Completa primero los niveles anteriores":"🔒 Aprueba la evaluación con al menos 70 %");
     el.append(heading,title,status);
-    if(earned){const curriculumItem=level.number>=4?window.NEXORA_CURRICULA_2026?.[subject.id]?.[level.number-4]:null;const skill=subject.skills[index]||(Array.isArray(curriculumItem)?curriculumItem[0]:"Competencias desarrolladas en "+subject.name);el.appendChild(makeButton("↓ Descargar certificado",()=>certificateDocument({name:getName(profile),subject:subject.name,level:"Nivel "+level.number+" · "+level.name,score:score,skill,tier:"basic"})));}
+    if(earned){const curriculumItem=level.number>=16?window.NEXORA_PROFESSIONAL_CURRICULA_2026?.[subject.id]?.[level.number-16]:level.number>=4?window.NEXORA_CURRICULA_2026?.[subject.id]?.[level.number-4]:null;const skill=subject.skills[index]||(Array.isArray(curriculumItem)?curriculumItem[0]:"Competencias desarrolladas en "+subject.name);el.appendChild(makeButton("↓ Descargar certificado",()=>certificateDocument({name:getName(profile),subject:subject.name,level:"Nivel "+level.number+" · "+level.name,score:score,skill,tier:"basic"})));}
     cards.push(el);
    });
   });
