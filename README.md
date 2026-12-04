@@ -10,8 +10,8 @@ NEXORA es un prototipo de plataforma web educativa que integra educación financ
 
 - **Currículo:** 75 contenidos de formación base (15 por cada una de las cinco áreas) y 25 contenidos de especialización aplicada (cinco por área). En conjunto, el diseño curricular contempla 100 niveles.
 - **Banco de evaluaciones:** 800 preguntas activas en Supabase, ocho por cada combinación de cinco áreas y veinte niveles.
-- **Aulas interactivas actualmente integradas:** tres niveles por área (básico, intermedio y avanzado), con 15 paquetes de clase en total.
-- **Pendiente de integración:** los niveles 4 al 20 cuentan con contenidos curriculares y preguntas en la base de datos, pero todavía no están conectados a un recorrido completo de clase, práctica, reto y evaluación en la interfaz. Además, los retos aplicados del flujo de aula están integrados actualmente en Educación Financiera, Contabilidad y Tributación; Tecnología Educativa e Inclusión Digital requieren completar esa etapa.
+- **Aulas interactivas:** el recorrido completo de clase, práctica, reto y evaluación está integrado en Educación Financiera, Contabilidad y Tributación para los niveles básico, intermedio y avanzado (nueve paquetes de clase). Tecnología Educativa e Inclusión Digital tienen páginas propias, pero aún no están conectadas a este mismo recorrido secuencial.
+- **Pendiente de integración:** los niveles 4 al 20 cuentan con contenidos curriculares y preguntas en la base de datos, pero todavía no están conectados a un recorrido completo de clase, práctica, reto y evaluación en la interfaz. También falta integrar Tecnología Educativa e Inclusión Digital en la ruta secuencial.
 - **NEXORA Juega:** cinco modalidades de refuerzo: reto relámpago, clasificación, decisiones cotidianas, memoria de conceptos y misión Portal NEXORA.
 - **Herramientas personales:** presupuesto, registro de movimientos y seguimiento del progreso.
 - **Motivación:** perfil, experiencia, insignias y constancias educativas imprimibles.
