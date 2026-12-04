@@ -989,8 +989,8 @@ document.getElementById("levelExamFinish").addEventListener("click",async()=>{
   if(next&&nexoraExamMode==="integrative"){
    next.hidden=!passed;
    if(passed&&["finanzas","contabilidad","tributacion","tecnologia","inclusion"].includes(topic)){
-    next.textContent="¡Has pasado a la siguiente fase! · Abrir nivel 4 →";
-    next.onclick=()=>window.openLearningLesson(topic,"nivel_04");
+    next.textContent="¡Ruta base completada! · Explorar laboratorios →";
+    next.onclick=()=>{window.NEXORA_NAV_NOTICE="Has completado la ruta inicial. Los niveles siguientes están en integración; puedes continuar practicando en los laboratorios.";showView("laboratorio");};
    }else{
     next.textContent=passed?"✓ Evaluación integradora aprobada · Descargar certificado":"Vuelve a intentarlo cuando estés preparado";
     next.onclick=()=>window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE?.({topic,level:"integrador",percent,skills});
@@ -1309,11 +1309,11 @@ function renderLearningProgress(){
  const progress=readLearningProgress(),summary=document.getElementById("learningProgressSummary"),details=document.getElementById("learningProgressDetails");
  if(!summary||!details)return;
  const areas=[
-  {key:"finanzas",label:"Educación Financiera",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Ruta publicada de 20 niveles, con avance progresivo y evaluaciones por área."},
-  {key:"contabilidad",label:"Contabilidad",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Ruta publicada de 20 niveles, con avance progresivo y evaluaciones por área."},
-  {key:"tributacion",label:"Tributación",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Ruta publicada de 20 niveles, con avance progresivo y evaluaciones por área."},
-  {key:"tecnologia",label:"Tecnología Educativa",destination:"tecnologia",legacy:["basico","intermedio","avanzado"],status:"Ruta funcional de 20 niveles disponible."},
-  {key:"inclusion",label:"Inclusión Digital",destination:"inclusion",legacy:["basico","intermedio","avanzado"],status:"Ruta funcional de 20 niveles disponible."}
+  {key:"finanzas",label:"Educación Financiera",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Recorrido inicial integrado: básico, intermedio y avanzado. Los niveles 4–20 están en preparación."},
+  {key:"contabilidad",label:"Contabilidad",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Recorrido inicial integrado: básico, intermedio y avanzado. Los niveles 4–20 están en preparación."},
+  {key:"tributacion",label:"Tributación",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Recorrido inicial integrado: básico, intermedio y avanzado. Los niveles 4–20 están en preparación."},
+  {key:"tecnologia",label:"Tecnología Educativa",destination:"tecnologia",legacy:["basico","intermedio","avanzado"],status:"Página complementaria disponible; la ruta secuencial de niveles y evaluaciones está en preparación."},
+  {key:"inclusion",label:"Inclusión Digital",destination:"inclusion",legacy:["basico","intermedio","avanzado"],status:"Página complementaria disponible; la ruta secuencial de niveles y evaluaciones está en preparación."}
  ];
  const states=areas.map(area=>{
   const passedLevels=[],attemptedLevels=[];
@@ -1343,13 +1343,13 @@ function renderLearningProgress(){
   const card=document.createElement("article");card.className="progress-subject";
   const h=document.createElement("h4");h.textContent=area.label;card.appendChild(h);
   const p=document.createElement("div");p.className="progress-meta";p.innerHTML="<span>"+area.passedLevels.length+" de 20 niveles aprobados</span><strong>"+Math.round(area.passedLevels.length/20*100)+"%</strong>";card.appendChild(p);
-  const track=document.createElement("div");track.className="progress-track";track.setAttribute("role","progressbar");track.setAttribute("aria-label","Niveles aprobados de "+area.label);track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","15");track.setAttribute("aria-valuenow",String(area.passedLevels.length));
+  const track=document.createElement("div");track.className="progress-track";track.setAttribute("role","progressbar");track.setAttribute("aria-label","Niveles aprobados de "+area.label);track.setAttribute("aria-valuemin","0");track.setAttribute("aria-valuemax","20");track.setAttribute("aria-valuenow",String(area.passedLevels.length));
   const barFill=document.createElement("div");barFill.className="progress-fill";track.appendChild(barFill);card.appendChild(track);
   const score=document.createElement("p");score.className="muted";score.textContent=area.attemptedLevels.length?area.status+" "+area.attemptedLevels.length+" niveles iniciados.":"0 intentos registrados. "+area.status;card.appendChild(score);
   const button=document.createElement("button");button.type="button";button.className="text-button progress-open";button.textContent=area.destination==="aprender"?(area.attemptedLevels.length?"Seguir aprendiendo →":"Explorar área →"):"Ver área →";
   button.addEventListener("click",()=>{if(area.destination==="aprender"){const target=document.querySelector('[data-topic="'+area.key+'"]');if(target)target.click();}else showView(area.destination);});card.appendChild(button);
   details.appendChild(card);
-  requestAnimationFrame(()=>{barFill.style.width=(area.passedLevels.length/15*100)+"%";});
+  requestAnimationFrame(()=>{barFill.style.width=(area.passedLevels.length/20*100)+"%";});
  });
 }
 document.getElementById("clearLearningProgress").addEventListener("click",()=>{
@@ -2316,9 +2316,9 @@ body{padding:24px;background:#e9eef5}
   }
   if(roadmapRoot){
    const items=roadmapNames.map((name,index)=>{
-    const number=index+1,el=document.createElement("div");el.className="roadmap-level active";
+    const number=index+1,el=document.createElement("div");el.className="roadmap-level "+(number<=3?"active":"pending");
     const title=document.createElement("strong");title.textContent="Nivel "+number;
-    const label=document.createElement("span");label.textContent=name+" · Ruta publicada en las cinco áreas";
+    const label=document.createElement("span");label.textContent=name+(number<=3?" · Recorrido inicial integrado en tres áreas":" · Currículo y preguntas disponibles; recorrido de aula en preparación");
     el.append(title,label);return el;
    });
    roadmapRoot.replaceChildren(...items);
