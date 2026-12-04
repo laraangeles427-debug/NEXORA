@@ -6,17 +6,18 @@ NEXORA es un prototipo de plataforma web educativa que integra educación financ
 
 > **Estado:** prototipo educativo en desarrollo. La publicación en GitHub Pages no equivale a una certificación de seguridad, una validación pedagógica completa ni una autorización para prestar asesoría profesional.
 
-## Qué incluye actualmente
+## Estado funcional del prototipo
 
-- **Aula virtual:** 75 niveles activos: quince en cada una de las cinco áreas. Cada nivel integra clase, ejemplo aplicado, práctica, reto y evaluación.
-- **Práctica y diagnóstico:** preguntas, retroalimentación, resultados por habilidades y desbloqueo progresivo según el desempeño.
-- **Laboratorio práctico:** simulador de emprendimiento, clasificación de cuentas y registro guiado de operaciones contables.
-- **NEXORA Juega:** cinco modalidades independientes: reto relámpago, clasificación, decisiones cotidianas, memoria de conceptos y misión Portal NEXORA.
+- **Currículo:** 75 contenidos de formación base (15 por cada una de las cinco áreas) y 25 contenidos de especialización aplicada (cinco por área). En conjunto, el diseño curricular contempla 100 niveles.
+- **Banco de evaluaciones:** 800 preguntas activas en Supabase, ocho por cada combinación de cinco áreas y veinte niveles.
+- **Aulas interactivas actualmente integradas:** tres niveles por área (básico, intermedio y avanzado), con 15 paquetes de clase en total.
+- **Pendiente de integración:** los niveles 4 al 20 cuentan con contenidos curriculares y preguntas en la base de datos, pero todavía no están conectados a un recorrido completo de clase, práctica, reto y evaluación en la interfaz. Además, los retos aplicados del flujo de aula están integrados actualmente en Educación Financiera, Contabilidad y Tributación; Tecnología Educativa e Inclusión Digital requieren completar esa etapa.
+- **NEXORA Juega:** cinco modalidades de refuerzo: reto relámpago, clasificación, decisiones cotidianas, memoria de conceptos y misión Portal NEXORA.
 - **Herramientas personales:** presupuesto, registro de movimientos y seguimiento del progreso.
-- **Motivación:** perfil, niveles, experiencia, insignias y constancias educativas imprimibles.
-- **Evaluaciones:** 600 preguntas activas distribuidas en ocho preguntas por cada uno de los 75 niveles implementados; el servicio de evaluaciones valida respuestas y resultados en servidor.
-- **Accesibilidad:** controles de tamaño de texto y contraste, lectura por voz y funciones de conversación por voz cuando el navegador las admite.
+- **Motivación:** perfil, experiencia, insignias y constancias educativas imprimibles.
+- **Accesibilidad:** controles de tamaño de texto y contraste, lectura por voz y conversación por voz cuando el navegador y el servicio están disponibles.
 - **Cuenta y sincronización:** autenticación y almacenamiento personal mediante Supabase, sujetos a la configuración de sus políticas de seguridad.
+- **Planes:** la modalidad Estudiante es gratuita en el prototipo. Profesor y Empresa están en preparación; Premium está en validación. La web todavía no procesa pagos ni activa suscripciones.
 - **Aplicación web progresiva:** manifiesto y service worker para instalación y disponibilidad limitada sin conexión.
 
 ## Música y efectos de interfaz
@@ -40,14 +41,19 @@ La cobertura curricular publicada es de 75 niveles (cinco áreas por quince), co
 
 ## Límites conocidos y tareas antes de abrir al público
 
-1. **Privacidad:** completar una política formal, canal de contacto, conservación de datos y proceso de acceso/eliminación de cuentas y datos.
-2. **Seguridad del asistente:** añadir límites de uso del endpoint y monitorización para evitar abuso y gastos inesperados; verificar la configuración de producción.
-3. **Constancias:** actualmente son constancias educativas del prototipo, basadas en el progreso disponible en el navegador. No son títulos oficiales y no tienen verificación pública de autenticidad.
-4. **Cuenta y sincronización:** por indicación de la coordinadora, la configuración actual se mantiene sin cambios. La usuaria confirma que al registrarse aparece su cuenta. No se creó una cuenta de prueba ni se modificó la sincronización entre dispositivos.
-5. **Supabase:** revisar las políticas RLS de cada tabla, probar registro, inicio de sesión, recuperación de sesión, sincronización y aislamiento entre cuentas. Activar la protección contra contraseñas filtradas cuando corresponda en la configuración de Auth.
-6. **Accesibilidad:** realizar pruebas con teclado, lector de pantalla, ampliación, contraste, subtítulos/texto equivalente y dispositivos móviles reales.
-7. **Calidad pedagógica:** revisar todas las respuestas, ejercicios y criterios de evaluación con docentes. En tributación, las cifras y reglas se fechan por ejercicio fiscal y se contrastan con las fuentes oficiales registradas en `docs/fuentes-normativas-2026.md`. La revisión docente y la comprobación periódica de cambios normativos siguen siendo necesarias.
-8. **Pruebas:** ejecutar una prueba completa de extremo a extremo en navegadores y teléfonos reales. El despliegue exitoso confirma publicación, no que cada función esté validada.
+1. **Ruta de aprendizaje:** completar la integración de los niveles 4–20 en la interfaz y añadir retos aplicados para Tecnología Educativa e Inclusión Digital. La base curricular y las preguntas ya existen, pero no basta con que estén almacenadas: deben poder cursarse de principio a fin.
+2. **Validación del recorrido:** el desbloqueo de niveles y los requisitos previos se comprueban actualmente en buena parte desde el navegador. Deben reforzarse en el servidor para impedir que una solicitud directa permita saltarse la secuencia.
+3. **Privacidad:** completar una política formal, canal de contacto, conservación de datos y proceso de acceso/eliminación de cuentas y datos.
+4. **Seguridad de cuentas:** la protección contra contraseñas filtradas está desactivada en la configuración actual de Supabase y debe revisarse antes de una apertura pública.
+5. **Seguridad del asistente:** el servidor de chat tiene un límite de 30 consultas por IP cada 15 minutos para controlar abuso y costos. El servicio requiere despliegue y monitorización independientes de GitHub Pages; no debe prometerse disponibilidad ilimitada.
+6. **Evaluaciones:** la función de evaluaciones está desplegada y valida la sesión del usuario en servidor. Se deben mantener pruebas de inicio, envío, expiración, recuperación del historial y aislamiento entre cuentas.
+7. **Constancias:** son constancias educativas del prototipo, basadas en el progreso disponible. No son títulos oficiales ni cuentan todavía con verificación pública de autenticidad.
+8. **Sincronización:** la cuenta y el progreso utilizan Supabase; se debe probar el registro, inicio de sesión, recuperación de sesión y sincronización entre dispositivos con cuentas de prueba autorizadas.
+9. **Calidad pedagógica:** revisar todas las respuestas, ejercicios y criterios con docentes. En tributación, las cifras y reglas deben fecharse por ejercicio fiscal y contrastarse con las fuentes oficiales registradas en `docs/fuentes-normativas-2026.md`.
+10. **Historial de base de datos:** Supabase registra cinco migraciones aplicadas, mientras que el repositorio contiene actualmente solo el archivo de migración más reciente. Hay que sincronizar el historial para que el proyecto pueda reconstruirse de forma reproducible.
+11. **Pruebas:** no hay todavía una suite automatizada de extremo a extremo. Se requiere probar las rutas, los formularios y los flujos completos en navegadores y teléfonos reales. Una publicación exitosa no demuestra por sí sola que todas las funciones estén validadas.
+
+NEXORA debe presentarse como un **prototipo educativo en evolución**, no como una plataforma financiera profesional ni como un emisor de certificaciones oficiales.
 
 ## Ejecutar localmente
 
