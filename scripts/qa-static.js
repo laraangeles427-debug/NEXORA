@@ -19,6 +19,10 @@ const certificateMigration = read("supabase/migrations/202612050007_nexora_verif
 const verifyFunction = read("supabase/functions/nexora-verify-certificate/index.ts");
 const baseCurriculum = read("curriculum-2026.js");
 const manifest = read("manifest.webmanifest");
+const denyMigration = read("supabase/migrations/202612050009_nexora_explicit_client_denials_and_index_cleanup.sql");
+const professionalCurriculum = read("curriculum-profesional-2026.js");
+const aiDocumentation = read("docs/configuracion-asistente-ia.md");
+const auditDocumentation = read("docs/auditoria-tecnica-y-accesibilidad.md");
 
 const checks = [];
 const check = (name, ok, detail = "") => checks.push({ name, ok: Boolean(ok), detail });
@@ -36,6 +40,15 @@ for (let i = 0; i < scripts.length; i++) {
   }
 }
 if (scriptsValid) check("Sintaxis de scripts incrustados", true, scripts.length + " scripts");
+for (const [name, source] of [["voice-conversation.js", voice], ["sw.js", sw], ["curriculum-2026.js", baseCurriculum], ["curriculum-profesional-2026.js", professionalCurriculum]]) {
+  try { new vm.Script(source, { filename: name }); check("Sintaxis " + name, true); }
+  catch (error) { check("Sintaxis " + name, false, error.message); }
+}
+const verifierScripts = [...verifier.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).filter(Boolean);
+let verifierValid = true;
+for (const source of verifierScripts) { try { new vm.Script(source, { filename: "verificar.html" }); } catch (_) { verifierValid = false; } }
+check("Sintaxis del verificador público", verifierValid && verifierScripts.length > 0);
+try { JSON.parse(manifest); check("Manifiesto PWA válido", true); } catch (error) { check("Manifiesto PWA válido", false, error.message); }
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((m) => m[1]);
 const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
@@ -75,6 +88,10 @@ check("Asistente IA con autenticación y consentimiento", server.includes("requi
 check("Cliente IA envía token de sesión", html.includes('Authorization":"Bearer "+accessToken'));
 check("Políticas RLS de datos propios", rlsMigration.includes("auth.uid() = user_id") && rlsMigration.includes("nexora_leaderboard_select_opted_in"));
 check("Tablas de evaluaciones no expuestas al navegador", !/create policy .*nexora_assessment_(questions|sessions|attempts)/i.test(rlsMigration));
+check("Denegación explícita de tablas internas al navegador", denyMigration.includes("using (false) with check (false)") && denyMigration.includes("nexora_certificates_client_deny"));
+check("Configuración del asistente documentada", aiDocumentation.includes("SUPABASE_SERVICE_ROLE_KEY") && aiDocumentation.includes("12 solicitudes por usuario"));
+check("Estado de auditoría y WCAG documentado", auditDocumentation.includes("WCAG 2.2 AA") && auditDocumentation.includes("prototipo avanzado en validación"));
+check("La página pública no contiene clave de servicio", !verifier.includes("SUPABASE_SERVICE_ROLE_KEY"));
 check("PWA con verificador en caché y orientación flexible", sw.includes("./verificar.html") && manifest.includes('"orientation": "any"'));
 check("Acceso rápido para teclado", html.includes('class="skip-link"') && html.includes('href="#main"'));
 
