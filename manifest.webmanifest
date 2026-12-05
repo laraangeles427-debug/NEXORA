@@ -11,9 +11,9 @@
   "theme_color": "#061225",
   "icons": [
     {
-      "src": "./nexora-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
