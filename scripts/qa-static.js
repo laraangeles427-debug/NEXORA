@@ -49,7 +49,9 @@ check("Control de versión del banco", assessment.includes("bank_version: bankVe
 check("Eliminación de cuenta autenticada", accountDelete.includes("auth.getUser(token)") && accountDelete.includes("deleteUser(user.id)"));
 check("Consentimiento y aviso de privacidad", html.includes('id="privacyConsent"') && html.includes("nexora_privacy_consents"));
 check("Certificado verificado por servidor", html.includes("window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE=async") && html.includes("window.NEXORA_DOWNLOAD_ROUTE_CERTIFICATE=async") && html.includes('action:"progress"'));
-check("Diseño móvil incluido", html.includes('id="nexora-mobile-quality"'));
+check("Sin emisión de certificados basada solo en almacenamiento local", html.split("certificateDocument({").length - 1 === 3);
+check("Diseño móvil incluido", html.includes('id="nexora-mobile-quality"') && html.includes(".toolbar button{width:44px;height:44px}"));
+check("Sin mensajes de ruta en preparación", !html.includes("recorrido de aula en preparación"));
 check("Documentación curricular actual", curriculum.includes("100 niveles") && !/75 niveles|600 preguntas/i.test(curriculum));
 check("README sin cifras curriculares antiguas", !/75 niveles|600 preguntas|arquitectura-curricular-75/i.test(readme));
 check("Service worker con caché versionada", /nexora-shell-v[0-9]+/.test(sw));
