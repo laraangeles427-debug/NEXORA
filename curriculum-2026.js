@@ -197,103 +197,103 @@ window.NEXORA_CURRICULA_2026 = {
     ]
   ],
   "tributacion": [
-    [
-      "Comprobantes de venta",
-      "Los comprobantes documentan transferencias de bienes, prestación de servicios y otras operaciones reconocidas por la normativa tributaria.",
-      "Identifica tipo de comprobante, emisor, adquirente cuando corresponda, fecha, detalle, valores, autorización y estado.",
-      "Recibes una factura electrónica y verificas emisor, fecha, descripción, valores y autorización en los canales del SRI.",
-      "Usar documentos válidos como respaldo y detectar datos que requieren corrección autorizada.",
-      "No edites un comprobante recibido. Solicita al emisor que aplique el procedimiento autorizado de anulación o corrección."
+      [
+        "Comprobantes de venta y electrónicos",
+        "Los comprobantes respaldan operaciones como ventas y prestación de servicios. En Ecuador existen comprobantes autorizados por el SRI, entre ellos facturas, notas de crédito y comprobantes de retención. El tipo depende de la operación y de la obligación del emisor.",
+        "Antes de registrar una operación, identifica el comprobante, revisa emisor, fecha, detalle, valores, autorización y estado. No confundas una factura con un comprobante de retención.",
+        "Una tienda recibe una factura electrónica. Verifica que corresponda a la compra, que los datos sean coherentes y que pueda consultarse en los servicios oficiales del SRI.",
+        "Reconocer comprobantes válidos y conservar respaldo documental sin alterar documentos recibidos.",
+        "Fuente de consulta: SRI, Facturación electrónica y comprobantes: https://www.sri.gob.ec/facturacion-electronica. Revisión: 05-12-2026. Los requisitos específicos dependen del tipo de contribuyente y la norma vigente."
+      ],
+      [
+        "IVA: objeto, tarifas y cálculo",
+        "El IVA grava las transferencias de bienes y la prestación de servicios definidos en la ley. La tarifa aplicable depende de la clasificación de la operación y de la norma vigente en la fecha correspondiente.",
+        "Primero determina si la operación está gravada, tiene tarifa 0% o se encuentra en una tarifa especial. Solo después calcula el impuesto sobre la base que corresponda.",
+        "Ejemplo didáctico: si una operación está sujeta a la tarifa general publicada del 13% y su base es USD 100, el IVA ilustrativo es USD 13 y el total USD 113.",
+        "Calcular un caso sencillo y explicar por qué no se debe aplicar la misma tarifa a todas las operaciones.",
+        "El SRI publica tarifas de 0%, 13% y 5% para materiales de construcción. Pueden existir tratamientos específicos y cambios temporales. Fuente: https://www.sri.gob.ec/impuesto-al-valor-agregado-iva. Revisión: 05-12-2026."
+      ],
+      [
+        "IVA en compras, ventas y crédito tributario",
+        "El IVA cobrado en ventas y el IVA pagado en compras deben analizarse según el tipo de operación. El IVA de una compra no se convierte automáticamente en crédito tributario: la ley establece condiciones y límites.",
+        "Separa ventas, compras, devoluciones y notas de crédito. Comprueba el uso de la adquisición, el tipo de operación y los requisitos legales antes de calcular un saldo.",
+        "Una papelería compra mercadería y vende productos con distintos tratamientos. Clasifica cada comprobante y determina qué información falta antes de preparar su registro de IVA.",
+        "Organizar operaciones de IVA y reconocer cuándo hace falta verificar una condición legal antes de calcular.",
+        "Fuente normativa: LRTI y ficha oficial del SRI sobre IVA: https://www.sri.gob.ec/impuesto-al-valor-agregado-iva. No todo IVA pagado es crédito tributario."
+      ],
+      [
+        "Impuesto a la renta: ingresos y base imponible",
+        "El impuesto a la renta considera los ingresos gravados y las reglas de deducciones, exenciones y cálculo que correspondan al contribuyente. La tabla y los valores aplicables dependen del ejercicio fiscal.",
+        "Identifica el tipo de contribuyente, el año fiscal y los ingresos del caso. Distingue ingresos, costos, gastos deducibles y base imponible; consulta la tabla del ejercicio correspondiente.",
+        "Una persona compara sus ingresos de dos años distintos. Antes de estimar el impuesto, confirma el ejercicio fiscal y la tabla oficial que corresponde a cada año.",
+        "Comprender la diferencia entre ingresos y base imponible y evitar usar tablas de otro ejercicio.",
+        "Consulta la tabla oficial del SRI para el ejercicio fiscal correspondiente: https://www.sri.gob.ec/impuesto-a-la-renta. Revisión: 05-12-2026. Este material no reemplaza el cálculo de una declaración real."
+      ],
+      [
+        "Retenciones en la fuente: concepto y revisión 2026",
+        "La retención en la fuente es un mecanismo de recaudación anticipada. Solo corresponde cuando la normativa identifica al pagador como agente de retención y la operación está sujeta a retención.",
+        "Verifica quién paga, quién recibe, qué concepto se paga, la fecha y el porcentaje previsto para esa operación. No uses un porcentaje general para todos los servicios o compras.",
+        "Un negocio paga un servicio profesional. Antes de calcular una retención, revisa si tiene calidad de agente y consulta el porcentaje aplicable al concepto y fecha.",
+        "Identificar los datos necesarios para revisar una retención sin inventar porcentajes.",
+        "El SRI informó que los nuevos porcentajes de retención de renta de la Resolución NAC-DGERCGC26-00000009 se aplican desde el 01-03-2026. Fuente oficial: https://www.sri.gob.ec/detalle-noticias?idnoticia=1273&marquesina=1. Revisión: 05-12-2026."
+      ],
+      [
+        "Declaraciones y anexos: para qué sirven",
+        "Las declaraciones informan al SRI sobre operaciones y obligaciones de un período. Los anexos complementan información cuando la normativa los exige. No todos los contribuyentes presentan los mismos formularios ni con la misma periodicidad.",
+        "Confirma el régimen, las obligaciones registradas en el RUC, el período, el formulario y los anexos requeridos. Guarda la constancia de presentación y el comprobante de pago cuando corresponda.",
+        "Una persona prepara información para una declaración de IVA. Primero revisa en SRI en línea si su obligación es mensual o semestral y qué período debe declarar.",
+        "Distinguir declaración, anexo, período y constancia, sin asumir que todas las personas declaran lo mismo.",
+        "Consulta obligaciones y formularios en SRI en línea: https://www.sri.gob.ec/. Los requisitos pueden cambiar por régimen, actividad y período. Revisión: 05-12-2026."
+      ],
+      [
+        "Calendario tributario y vencimientos",
+        "Los vencimientos dependen del impuesto, periodicidad, tipo de contribuyente y reglas oficiales aplicables. En varias obligaciones se utiliza el noveno dígito del RUC, pero no debe suponerse que todos los plazos funcionan igual.",
+        "Consulta el calendario oficial del año y la obligación específica. Comprueba el período, el noveno dígito cuando corresponda, feriados, prórrogas y disposiciones especiales.",
+        "Dos contribuyentes tienen RUC con dígitos finales distintos. No copian la fecha del otro: revisan el calendario oficial de su obligación.",
+        "Localizar el vencimiento correcto y planificar con anticipación, sin memorizar fechas que pueden cambiar.",
+        "Fuente: calendario tributario y servicios del SRI, https://www.sri.gob.ec/. Revisión: 05-12-2026. Verifica cada período antes de presentar."
+      ],
+      [
+        "SRI en línea: consultas y trámites seguros",
+        "El portal SRI en línea permite consultar información tributaria y realizar trámites disponibles para cada contribuyente. Las opciones visibles dependen de la cuenta, el estado del RUC y las obligaciones registradas.",
+        "Entra escribiendo la dirección oficial, comprueba el dominio, utiliza tus propias credenciales y cierra sesión en equipos compartidos. Nunca entregues claves o códigos por mensajes.",
+        "Una persona recibe un enlace que promete devolver impuestos. En lugar de abrirlo, entra al portal oficial del SRI por su cuenta y verifica si existe una notificación real.",
+        "Utilizar servicios digitales oficiales y reconocer señales básicas de suplantación.",
+        "Portal oficial: https://www.sri.gob.ec/. El SRI actualizó en 2026 requisitos para obtención y recuperación de la clave de usuario; revisa la guía vigente antes de realizar el trámite."
+      ],
+      [
+        "Régimen tributario y obligaciones del contribuyente",
+        "El régimen tributario determina parte de las obligaciones aplicables, pero también influyen la actividad económica, los ingresos, exclusiones, calidad de agente y otras condiciones legales.",
+        "Consulta el régimen que consta en el RUC y contrasta la actividad y las condiciones del contribuyente con la normativa. No concluyas que dos negocios tienen las mismas obligaciones solo porque venden productos parecidos.",
+        "Dos emprendimientos tienen ingresos similares, pero uno realiza una actividad excluida de un régimen simplificado. Comparan sus datos oficiales antes de identificar obligaciones.",
+        "Analizar un caso con variables suficientes y reconocer cuándo no es posible emitir una conclusión.",
+        "Fuentes: ficha RUC y regímenes del SRI, https://www.sri.gob.ec/ruc-personas-naturales y https://www.sri.gob.ec/rimpe. Revisión: 05-12-2026."
+      ],
+      [
+        "Conciliación tributaria y control documental",
+        "La conciliación compara registros contables, comprobantes, declaraciones y pagos para detectar diferencias. Una diferencia debe investigarse y documentarse antes de corregir un registro o presentar una declaración.",
+        "Cruza fechas, números de comprobante, bases, tarifas, retenciones y períodos. Clasifica diferencias por causa probable y conserva la evidencia de cada revisión.",
+        "El registro de ventas muestra USD 1.250, pero los comprobantes suman USD 1.200. El equipo revisa anulaciones, notas de crédito, fechas y duplicados antes de ajustar.",
+        "Detectar diferencias y preparar una revisión trazable sin modificar evidencia ni ocultar errores.",
+        "La conciliación es un control interno; no sustituye los procedimientos de corrección del SRI ni autoriza a alterar comprobantes."
+      ],
+      [
+        "Cambios normativos y verificación de fuentes",
+        "Las reglas tributarias pueden cambiar por leyes, reglamentos, resoluciones y disposiciones temporales. Una publicación informativa ayuda a localizar un cambio, pero la aplicación depende del texto vigente y su fecha de aplicación.",
+        "Registra la norma, fecha de publicación, fecha de vigencia, fecha de aplicación y operación afectada. Prioriza el Registro Oficial y los documentos oficiales del SRI.",
+        "Una noticia anuncia un nuevo porcentaje de retención. Antes de aplicarlo, el equipo abre la resolución, revisa su disposición de vigencia y confirma a qué operaciones se refiere.",
+        "Distinguir una noticia de la norma aplicable y documentar la fuente que respalda una decisión.",
+        "Fuentes primarias: SRI, https://www.sri.gob.ec/; Registro Oficial, https://www.registroficial.gob.ec/. No apliques una reforma sin leer su alcance y disposiciones transitorias."
+      ],
+      [
+        "Proyecto integrador: expediente tributario educativo",
+        "Un expediente didáctico reúne información de un contribuyente ficticio, su actividad, régimen, comprobantes, operaciones, obligaciones por verificar y fuentes oficiales. No equivale a una declaración real ni a asesoría profesional.",
+        "Define el caso y el período; consulta el RUC ficticio; identifica régimen y obligaciones; organiza comprobantes; realiza cálculos permitidos por los datos; registra fuentes, supuestos y preguntas pendientes.",
+        "El equipo presenta el expediente de una microempresa ficticia y explica qué comprobó en el SRI, qué cálculos realizó y qué puntos requieren revisión profesional.",
+        "Demostrar un proceso claro, verificable y prudente de análisis tributario.",
+        "Entregable: ficha ficticia, matriz de obligaciones, conciliación, cálculos ilustrativos, calendario consultado, enlaces oficiales y límites del análisis. No se envía ninguna declaración."
+      ]
     ],
-    [
-      "IVA: tarifas y hecho generador 2026",
-      "El IVA grava operaciones definidas en la LRTI. La tarifa depende del bien o servicio y de la normativa vigente en la fecha del hecho generador.",
-      "Consulta la ficha actual del SRI y clasifica la operación antes de calcular; distingue tarifa 0%, tarifa general y tarifa especial aplicable.",
-      "En la consulta del SRI disponible al 3 de diciembre de 2026, la tarifa general publicada es 13%, existen operaciones al 0% y materiales de construcción al 5%.",
-      "Calcular el IVA sin aplicar una tarifa memorizada a operaciones distintas.",
-      "Ejemplo sujeto a clasificación: base $100 a 13% = $13 de IVA; total $113. No uses este cálculo si el bien/servicio tiene otra tarifa o no es objeto del impuesto."
-    ],
-    [
-      "IVA en operaciones y crédito tributario",
-      "El IVA de ventas y compras se determina por operación y puede generar crédito tributario solo en los casos y condiciones previstos por la LRTI.",
-      "Separa ventas, compras, devoluciones y notas de crédito; revisa destino de adquisiciones y requisitos antes de calcular el saldo.",
-      "Una tienda registra ventas gravadas y compra insumos. Clasifica cada comprobante y consulta si el IVA pagado puede ser crédito tributario según su actividad.",
-      "Preparar una conciliación de IVA basada en documentos y reglas aplicables.",
-      "No todo IVA pagado se convierte automáticamente en crédito tributario. Comprueba los artículos aplicables de la LRTI y el uso del bien o servicio."
-    ],
-    [
-      "Impuesto a la renta: tabla 2026",
-      "El impuesto a la renta de personas naturales se calcula sobre la base imponible aplicando la tabla progresiva del ejercicio fiscal correspondiente.",
-      "Identifica contribuyente, ejercicio, base imponible y tabla vigente; aplica fracción básica e impuesto marginal según el tramo.",
-      "La tabla del SRI para 2026 muestra una fracción básica desgravada hasta $12.208 y tramos progresivos superiores. Usas la tabla 2026, no la de 2025.",
-      "Evitar mezclar ejercicios fiscales y comprender que la tarifa marginal se aplica al excedente del tramo.",
-      "La tabla oficial SRI 2026 identifica límites, impuesto a la fracción básica y porcentaje sobre el excedente. El caso debe considerar deducciones y reglas que correspondan."
-    ],
-    [
-      "Retenciones en la fuente 2026",
-      "La retención es un mecanismo de recaudación anticipada que aplica cuando la ley y la resolución designan al pagador como agente y la operación está sujeta.",
-      "Identifica concepto del pago, calidad del agente, beneficiario, base y resolución vigente; consulta la tabla correspondiente a la fecha.",
-      "Un negocio realiza un pago por un servicio. Antes de retener, verifica concepto y porcentajes vigentes en la Resolución NAC-DGERCGC26-00000009 aplicable desde el 1 de marzo de 2026.",
-      "Evitar aplicar porcentajes genéricos sin revisar la naturaleza de la operación.",
-      "La Resolución NAC-DGERCGC26-00000009 actualizó porcentajes de retención del impuesto a la renta desde el 1 de marzo de 2026. Consulta el texto oficial antes de calcular."
-    ],
-    [
-      "Declaraciones y anexos",
-      "Una declaración comunica a la administración tributaria información del periodo; los anexos complementan datos según obligaciones del contribuyente.",
-      "Verifica formulario, periodo, régimen, comprobantes, retenciones, anexos requeridos y vencimiento; conserva constancia de presentación y pago.",
-      "Una persona prepara una declaración de IVA y revisa si su periodicidad es mensual o semestral según su situación y las reglas del SRI.",
-      "Presentar información coherente, dentro del plazo y con respaldo.",
-      "Desde el 1 de junio de 2026, el SRI comunicó que para los contribuyentes obligados la declaración de IVA se considera cumplida con el pago total conjunto, con excepciones previstas en la Resolución NAC-DGERCGC26-00000016."
-    ],
-    [
-      "Calendario tributario y cumplimiento",
-      "Los vencimientos se determinan según obligación, periodicidad, tipo de contribuyente y dígito del RUC; pueden existir reglas especiales y cambios.",
-      "Consulta el calendario oficial para el periodo, confirma el noveno dígito y programa recordatorios con anticipación.",
-      "Un contribuyente tiene RUC terminado en 4. No copia una fecha de otro contribuyente: consulta el calendario de la obligación específica.",
-      "Reducir retrasos y evitar usar fechas de periodos o regímenes diferentes.",
-      "La página del SRI muestra plazos diferenciados por noveno dígito y periodicidad. Comprueba siempre la obligación concreta y cualquier prórroga."
-    ],
-    [
-      "Servicios digitales del SRI",
-      "Los servicios en línea permiten consultar RUC, obligaciones, comprobantes, declaraciones y otros trámites, con credenciales personales.",
-      "Ingresa escribiendo la dirección oficial, revisa el dominio, protege la clave y cierra sesión en equipos compartidos.",
-      "Una persona recibe un enlace para recuperar su clave. No lo abre desde el mensaje: ingresa al portal oficial del SRI por su cuenta.",
-      "Realizar consultas y trámites con seguridad y sin exponer credenciales.",
-      "La Resolución NAC-DGERCGC26-00000036, publicada el 18 de septiembre de 2026, regula requisitos para obtener y recuperar la clave de usuario del SRI."
-    ],
-    [
-      "Obligaciones por actividad y régimen",
-      "Las obligaciones dependen de actividad económica, ingresos, régimen asignado, condición de agente y otras circunstancias previstas en la normativa.",
-      "Revisa el RUC y la información oficial del régimen asignado; no deduzcas obligaciones solo por el nombre o tamaño del negocio.",
-      "Dos negocios con ventas parecidas pueden tener actividades, regímenes o condiciones distintas. Comparas su información del RUC antes de orientar.",
-      "Identificar obligaciones del caso sin generalizar reglas de un contribuyente a otro.",
-      "El SRI informó recategorizaciones RIMPE durante enero de 2026 y mantiene una ficha oficial del régimen. La categoría se comprueba en SRI en línea."
-    ],
-    [
-      "Conciliación y revisión tributaria",
-      "La conciliación compara registros contables, comprobantes, declaraciones y pagos para identificar diferencias antes de corregir o declarar.",
-      "Cruza documentos por fecha, número, base, tarifa, retención y periodo; documenta diferencias y no modifica datos sin soporte.",
-      "El total de ventas del registro difiere de los comprobantes electrónicos. Preparas una lista de diferencias y buscas su causa.",
-      "Detectar inconsistencias y conservar evidencia antes de una declaración o rectificación.",
-      "Una diferencia puede deberse a fecha, devolución, anulación, duplicado o error de registro. No presupongas fraude ni ajustes sin verificar."
-    ],
-    [
-      "Reformas y trazabilidad tributaria 2026",
-      "La normativa tributaria puede reformarse durante el año. La trazabilidad exige relacionar operaciones con documentos y registros verificables según las reglas aplicables.",
-      "Registra fecha de consulta, norma, artículo y operación afectada; revisa reformas en Registro Oficial y resoluciones del SRI.",
-      "Al cierre de 2026 consultas la reforma al Código Tributario publicada el 19 de octubre y la Resolución NAC-DGERCGC26-00000040 publicada el 1 de diciembre, sin atribuirles efectos que no hayas leído.",
-      "Reconocer cambios normativos y actualizar procedimientos con respaldo verificable.",
-      "La Resolución NAC-DGERCGC26-00000040 del SRI regula mecanismos de control de trazabilidad previstos en el Reglamento de la LRTI. Revisa su texto oficial antes de aplicar detalles."
-    ],
-    [
-      "Proyecto de cumplimiento tributario",
-      "Un plan de cumplimiento identifica al contribuyente, actividad, régimen, documentos, obligaciones, calendario, responsables y fuentes vigentes.",
-      "Construye una ficha ficticia, verifica cada obligación en fuentes oficiales y registra fecha, enlace, norma y supuestos; señala los puntos que requieren asesoría.",
-      "Preparas el expediente educativo de una microempresa ficticia para 2026 y separas hechos confirmados de datos que todavía faltan.",
-      "Presentar una ruta de cumplimiento transparente sin reemplazar asesoría tributaria profesional.",
-      "El producto final es una guía didáctica, no una declaración real ni asesoría legal. Las tarifas, plazos y obligaciones deben reconfirmarse al momento de cada periodo."
-    ]
-  ],
   "tecnologia": [
     [
       "Dispositivos digitales",
