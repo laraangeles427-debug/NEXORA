@@ -2,56 +2,73 @@
 
 **Conectando conocimiento, creando oportunidades.**
 
-NEXORA es un prototipo de plataforma web educativa que integra educación financiera, contabilidad, tributación, tecnología educativa e inclusión digital, con aprendizaje progresivo, práctica aplicada y experiencias interactivas.
+NEXORA es un prototipo de plataforma web educativa que reúne Educación Financiera, Contabilidad, Tributación, Tecnología Educativa e Inclusión Digital. Su propuesta combina rutas progresivas, clases, prácticas, retos aplicados, laboratorios y seguimiento del aprendizaje.
 
-> **Estado:** prototipo educativo en desarrollo. La publicación en GitHub Pages no equivale a una certificación de seguridad, una validación pedagógica completa ni una autorización para prestar asesoría profesional.
+> **Estado:** prototipo educativo en evolución. La publicación web y la existencia de contenidos o datos no equivalen a una validación pedagógica integral, certificación de seguridad ni acreditación oficial.
 
-## Estado funcional del prototipo
+## Estado funcional actualizado — 05-12-2026
 
-- **Currículo:** 75 contenidos de formación base (15 por cada una de las cinco áreas) y 25 contenidos de especialización aplicada (cinco por área). En conjunto, el diseño curricular contempla 100 niveles.
-- **Banco de evaluaciones:** 800 preguntas activas en Supabase, ocho por cada combinación de cinco áreas y veinte niveles.
-- **Aulas interactivas:** el recorrido completo de clase, práctica, reto y evaluación está integrado en Educación Financiera, Contabilidad y Tributación para los niveles básico, intermedio y avanzado (nueve paquetes de clase). Tecnología Educativa e Inclusión Digital tienen páginas propias, pero aún no están conectadas a este mismo recorrido secuencial.
-- **Pendiente de integración:** los niveles 4 al 20 cuentan con contenidos curriculares y preguntas en la base de datos, pero todavía no están conectados a un recorrido completo de clase, práctica, reto y evaluación en la interfaz. También falta integrar Tecnología Educativa e Inclusión Digital en la ruta secuencial.
-- **NEXORA Juega:** cinco modalidades de refuerzo: reto relámpago, clasificación, decisiones cotidianas, memoria de conceptos y misión Portal NEXORA.
-- **Herramientas personales:** presupuesto, registro de movimientos y seguimiento del progreso.
-- **Motivación:** perfil, experiencia, insignias y constancias educativas rediseñadas para impresión A4 horizontal, con medidas de página y márgenes definidos. Son documentos de reconocimiento del prototipo, no títulos oficiales.
+- **Currículo:** 100 niveles definidos: 20 por cada una de las cinco áreas. Los niveles 1–15 corresponden a formación inicial y los niveles 16–20 a especialización aplicada.
+- **Banco de evaluaciones:** 800 preguntas activas en Supabase, ocho por combinación de área y nivel.
+- **Evaluaciones:** Edge Function `nexora-assessments` desplegada en versión 12. Admite los 20 niveles y verifica en el servidor que cada estudiante apruebe la fase o nivel previo de la misma área.
+- **Registro de resultados:** la entrega se finaliza mediante una función transaccional de PostgreSQL. La sesión no se marca como enviada si el resultado no se guarda; los reenvíos de la misma entrega recuperan el resultado y no crean intentos duplicados.
+- **Certificados:** la descarga se prepara solo después de consultar un intento aprobado en el servidor. El navegador abre una constancia A4 horizontal que puede imprimirse o guardarse como PDF. No es un título ni una acreditación oficial.
+- **Privacidad:** registro con aceptación de una versión identificada del aviso y confirmación de mayoría de edad o autorización de representante. La aceptación se registra en una tabla con RLS. Se añadió una función autenticada para eliminar la cuenta y los datos asociados.
+- **Experiencia móvil:** se añadieron reglas específicas para navegación, formularios, tarjetas, rutas de aprendizaje, evaluaciones, perfil y clasificación en pantallas pequeñas.
 - **Accesibilidad:** controles de tamaño de texto y contraste, lectura por voz y conversación por voz cuando el navegador y el servicio están disponibles.
-- **Cuenta y sincronización:** autenticación y almacenamiento personal mediante Supabase, sujetos a la configuración de sus políticas de seguridad.
-- **Planes:** la modalidad Estudiante es gratuita en el prototipo. Profesor y Empresa están en preparación; Premium está en validación. La web todavía no procesa pagos ni activa suscripciones.
-- **Aplicación web progresiva:** manifiesto y service worker para instalación y disponibilidad limitada sin conexión.
+- **Herramientas personales:** presupuesto didáctico, registro de movimientos y seguimiento del progreso.
+- **Motivación:** perfil, experiencia, insignias, clasificación voluntaria y seguimiento de avance.
+- **Planes:** la modalidad Estudiante es gratuita en el prototipo. Profesor, Empresa y Premium continúan en preparación/validación; la web no procesa pagos ni activa suscripciones.
+- **Aplicación web progresiva:** manifiesto y service worker para instalación y disponibilidad limitada sin conexión. Las funciones que requieren servidor necesitan internet.
 
-## Música y efectos de interfaz
+## Calidad de las evaluaciones
 
-- La música de fondo es **Virtual Rush (loop)**, de Vitalezzz, publicada en OpenGameArt bajo licencia **CC0 1.0** (dominio público). La pista se reproduce solo cuando la persona activa el control de música; el navegador puede exigir interacción para iniciar el audio.
-- Fuente: https://opengameart.org/content/virtual-rush
-- Los efectos breves de interacción se sintetizan localmente y se activan junto con el modo de música.
+La base de datos se verificó con ocho preguntas activas por área y nivel. La evaluación ordinaria selecciona cuatro preguntas al azar; el integrador inicial selecciona nueve, tres por cada fase inicial. El servidor baraja las opciones, conserva las claves correctas fuera del navegador y calcula el resultado.
 
-## Estado de cobertura
+La revisión estructural detectó que las preguntas de los niveles 1–3 y 16–20 suelen ofrecer tres alternativas, mientras que los niveles 4–15 ofrecen cuatro. En algunos niveles de especialización se repiten estructuras de redacción y distractores genéricos. Por ello, el banco está cargado y operativo, pero requiere revisión docente de pertinencia, dificultad y plausibilidad de cada distractor antes de utilizar sus resultados como evidencia formal.
 
-La cobertura curricular publicada es de 75 niveles (cinco áreas por quince), con 600 preguntas de evaluación en el banco. Consulta `docs/arquitectura-curricular-75-niveles.md` y `docs/fuentes-normativas-2026.md` para el detalle y las fuentes revisadas.
+## Privacidad y seguridad pendientes
+
+- La clasificación es voluntaria y utiliza el alias de la persona, no su correo electrónico.
+- Las tablas personales aplican políticas por propietario; las evaluaciones se consultan y califican desde funciones autenticadas.
+- La eliminación de cuenta requiere sesión activa y confirmación explícita; elimina la cuenta de autenticación y los registros asociados mantenidos por NEXORA.
+- **Acción administrativa pendiente:** la protección de contraseñas filtradas continúa desactivada en la configuración de Supabase Auth. Debe habilitarse desde la configuración de Auth antes de una apertura pública.
+- El aviso de privacidad todavía requiere revisión de la institución y asesoría competente para definir responsable del tratamiento, canal oficial, plazos de conservación y procedimientos de acceso/corrección.
+- Para estudiantes menores de edad, la confirmación de autorización del representante es una declaración en el registro; no constituye por sí sola una verificación documental ni sustituye los procedimientos institucionales.
+
+## Validación que todavía falta
+
+Aunque se actualizaron la función del servidor, el flujo de certificados, el registro de consentimiento y los estilos móviles, no se afirma que el sistema haya superado una validación integral con estudiantes reales. Antes de presentarlo como servicio listo para el público, se debe:
+
+1. Ejecutar el recorrido completo con cuentas de prueba autorizadas en las cinco áreas y en varios niveles, incluidos 4, 15, 16 y 20.
+2. Verificar aprobación, reintento, expiración, recuperación tras pérdida de conexión, sincronización entre dispositivos y emisión de constancias.
+3. Revisar pedagógicamente las 800 preguntas, en especial los distractores de los niveles 16–20.
+4. Probar en teléfonos reales, varios tamaños de pantalla, teclado y lector de pantalla.
+5. Habilitar la protección de contraseñas filtradas y completar la revisión institucional de privacidad.
+6. Incorporar pruebas automatizadas de interfaz y servidor, monitoreo de errores y límites de consumo para el asistente de IA.
 
 ## Arquitectura del prototipo
 
-- `index.html`: aplicación principal, interfaz, contenido y lógica del lado del navegador.
+- `index.html`: aplicación principal, interfaz, contenidos y lógica del navegador.
+- `curriculum-2026.js` y `curriculum-profesional-2026.js`: contenidos curriculares de las rutas 1–15 y 16–20.
+- `supabase/functions/nexora-assessments/index.ts`: inicio, progresión, evaluación y recuperación de resultados.
+- `supabase/functions/nexora-account-delete/index.ts`: eliminación autenticada de cuenta.
+- `supabase/migrations/`: cambios de esquema y funciones transaccionales.
 - `aula.html` y `clase-finanzas.html`: páginas complementarias de aprendizaje.
 - `voice-conversation.js`: interacción de voz continua cuando es compatible.
 - `sw.js` y `manifest.webmanifest`: comportamiento PWA.
 - `server.js`: API del asistente educativo NEXORA.
 - `package.json`: dependencias del servidor.
 
-## Límites conocidos y tareas antes de abrir al público
+## Música y efectos de interfaz
 
-1. **Ruta de aprendizaje:** completar la integración de los niveles 4–20 en la interfaz y añadir retos aplicados para Tecnología Educativa e Inclusión Digital. La base curricular y las preguntas ya existen, pero no basta con que estén almacenadas: deben poder cursarse de principio a fin.
-2. **Validación del recorrido:** la función segura de evaluaciones ahora comprueba en el servidor que se haya aprobado el nivel previo antes de iniciar Intermedio, Avanzado o el Integrador. Los niveles 4–20 se rechazan en el servidor mientras no estén publicados; no se habilitan solo por manipular la interfaz.
-3. **Privacidad:** completar una política formal, canal de contacto, conservación de datos y proceso de acceso/eliminación de cuentas y datos.
-4. **Seguridad de cuentas:** la protección contra contraseñas filtradas está desactivada en la configuración actual de Supabase y debe revisarse antes de una apertura pública.
-5. **Seguridad del asistente:** el servidor de chat tiene un límite de 30 consultas por IP cada 15 minutos para controlar abuso y costos. El servicio requiere despliegue y monitorización independientes de GitHub Pages; no debe prometerse disponibilidad ilimitada.
-6. **Evaluaciones:** la función de evaluaciones está desplegada y valida la sesión del usuario en servidor. Se deben mantener pruebas de inicio, envío, expiración, recuperación del historial y aislamiento entre cuentas.
-7. **Constancias:** el diseño se normalizó para A4 horizontal con una sola regla de impresión, dimensiones fijas de 297 × 210 mm y tipografías estables. Son constancias educativas del prototipo, basadas en el progreso disponible; no son títulos oficiales ni cuentan todavía con verificación pública de autenticidad.
-8. **Sincronización:** la cuenta y el progreso utilizan Supabase; se debe probar el registro, inicio de sesión, recuperación de sesión y sincronización entre dispositivos con cuentas de prueba autorizadas.
-9. **Calidad pedagógica:** revisar todas las respuestas, ejercicios y criterios con docentes. En tributación, las cifras y reglas deben fecharse por ejercicio fiscal y contrastarse con las fuentes oficiales registradas en `docs/fuentes-normativas-2026.md`.
-10. **Historial de base de datos:** Supabase registra cinco migraciones aplicadas, mientras que el repositorio contiene actualmente solo el archivo de migración más reciente. Hay que recuperar y versionar las cuatro migraciones históricas faltantes antes de considerar reproducible una instalación desde cero.
-11. **Pruebas:** no hay todavía una suite automatizada de extremo a extremo. Se requiere probar las rutas, los formularios y los flujos completos en navegadores y teléfonos reales. Una publicación exitosa no demuestra por sí sola que todas las funciones estén validadas.
+- La música de fondo es **Virtual Rush (loop)**, de Vitalezzz, publicada en OpenGameArt bajo licencia **CC0 1.0**. Se reproduce solo cuando la persona activa el control de música; el navegador puede exigir interacción para iniciar el audio.
+- Fuente: https://opengameart.org/content/virtual-rush
+- Los efectos breves de interacción se sintetizan localmente y se activan junto con el modo de música.
+
+## Publicación
+
+La interfaz se publica mediante GitHub Pages desde la rama principal. El servidor del asistente se gestiona por separado y necesita su propio despliegue y comprobaciones de salud.
 
 NEXORA debe presentarse como un **prototipo educativo en evolución**, no como una plataforma financiera profesional ni como un emisor de certificaciones oficiales.
 
@@ -66,9 +83,3 @@ python -m http.server 8000
 Luego abre `http://localhost:8000/`.
 
 Para ejecutar el servidor del asistente, instala las dependencias con `npm install`, configura la variable de entorno `OPENAI_API_KEY` en el entorno del servidor y ejecuta `npm start`. No coloques esa clave en el código del navegador ni en el repositorio. La configuración de CORS del servidor debe coincidir con el dominio de la aplicación publicada.
-
-## Publicación
-
-La interfaz se publica mediante GitHub Pages desde la rama principal. El servidor del asistente se gestiona por separado y necesita su propio despliegue y comprobaciones de salud.
-
-NEXORA debe presentarse como un **prototipo educativo en evolución**, no como una plataforma financiera profesional ni como un emisor de certificaciones oficiales.
