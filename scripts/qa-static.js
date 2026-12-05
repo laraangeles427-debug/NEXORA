@@ -104,6 +104,14 @@ check("Aviso de privacidad v3 con derechos y reglas para adolescentes", html.inc
 
 check("Informe de evaluación protegido contra HTML inyectado", html.includes("report.replaceChildren()") && html.includes("makeReportText") && !html.includes("report.innerHTML="));
 
+
+check("Practice bank uses distinct misconceptions by all five areas", ["finanzas","contabilidad","tributacion","tecnologia","inclusion"].every(area => new RegExp(area + ":\\{idea:").test(html) && new RegExp(area + ":\\{idea:").test(read("index.html"))));
+check("Financial practice includes cost-total and obligation misconceptions", html.includes("revisar el costo total, el plazo y las obligaciones"));
+check("Accounting practice distinguishes balancing from correctness", html.includes("el debe y el haber cuadran, todos los registros necesariamente son correctos"));
+check("Tax practice checks RUC, activity and current SRI rules", html.includes("verificar la operación, el régimen y el período en el SRI") && html.includes("comprobar el RUC, la actividad y la norma vigente"));
+check("Technology and inclusion practices test safe and accessible use", html.includes("comprobar el dominio, el origen y los permisos solicitados") && html.includes("probar distintas formas de acceso y comprensión"));
+check("Progress summary accurately describes five areas and 100 levels", html.includes("20 en cada una de las cinco áreas") && !html.includes("base inicial de aprendizaje en las tres primeras áreas"));
+
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
   console.log((item.ok ? "PASS" : "FAIL") + " · " + item.name + (item.detail ? " — " + item.detail : ""));
