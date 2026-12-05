@@ -2710,7 +2710,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     if(error)throw error;
     const attempts=Array.isArray(data?.attempts)?data.attempts:[];
     const verified=attempts.filter(a=>a.area===topic&&a.level===level&&a.passed===true)
-      .sort((a,b)=>new Date(b.submitted_at)-new Date(a.submitted_at))[0];
+      .sort((a,b)=>Number(b.percent)-Number(a.percent)||new Date(b.submitted_at)-new Date(a.submitted_at))[0];
     if(!verified||Number(verified.percent)<70)throw new Error("El servidor no registra una evaluación aprobada para este nivel. No se generó la constancia.");
     const subject=subjects.find(item=>item.id===topic);
     const levelNames={basico:"Nivel 1 · Fundamentos",intermedio:"Nivel 2 · Aplicación",avanzado:"Nivel 3 · Análisis",integrador:"Examen integrador · Básico, Intermedio y Avanzado",nivel_04:"Nivel 4 · Práctica guiada",nivel_05:"Nivel 5 · Resolución de casos",nivel_06:"Nivel 6 · Integración",nivel_07:"Nivel 7 · Planificación",nivel_08:"Nivel 8 · Evaluación aplicada",nivel_09:"Nivel 9 · Pensamiento crítico",nivel_10:"Nivel 10 · Gestión",nivel_11:"Nivel 11 · Estrategia",nivel_12:"Nivel 12 · Análisis avanzado",nivel_13:"Nivel 13 · Proyecto aplicado",nivel_14:"Nivel 14 · Dominio integral",nivel_15:"Nivel 15 · NEXORA Master",nivel_16:"Nivel 16 · Diagnóstico profesional",nivel_17:"Nivel 17 · Planificación especializada",nivel_18:"Nivel 18 · Análisis estratégico",nivel_19:"Nivel 19 · Control y validación",nivel_20:"Nivel 20 · Proyecto integrador"};
@@ -2734,10 +2734,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     const requiredSubjects=tier==="premium"?subjects.map(item=>item.id):[topic];
     const missing=requiredSubjects.flatMap(area=>routeLevels.filter(level=>!attempts.some(a=>a.area===area&&a.level===level&&a.passed===true)));
     if(missing.length)throw new Error("El servidor todavía no registra todos los niveles aprobados para emitir este reconocimiento.");
+    const approved=requiredSubjects.flatMap(area=>routeLevels.map(level=>attempts
+      .filter(a=>a.area===area&&a.level===level&&a.passed===true)
+      .sort((a,b)=>Number(b.percent)-Number(a.percent)||new Date(b.submitted_at)-new Date(a.submitted_at))[0]));
+    const verifiedAverage=Math.round(approved.reduce((sum,item)=>sum+Number(item.percent||0),0)/approved.length);
     const subject=tier==="premium"?"Educación Financiera · Contabilidad · Tributación · Tecnología Educativa · Inclusión Digital":(subjects.find(item=>item.id===topic)?.name||"Área NEXORA");
     const level=tier==="premium"?"Ruta integral de aprendizaje · 100 niveles":"Ruta completa del área · 20 niveles";
     const skill=tier==="premium"?"Culminación verificada de las 100 evaluaciones de las cinco áreas":"Trayectoria secuencial verificada de 20 niveles";
-    certificateDocument({name:getName(profileData()),subject,level,score:100,skill,tier,subtitle:"Ruta completa verificada mediante resultados registrados en el servidor NEXORA.",windowRef:win});
+    certificateDocument({name:getName(profileData()),subject,level,score:verifiedAverage,skill,tier,subtitle:"Ruta completa verificada mediante resultados registrados en el servidor NEXORA.",windowRef:win});
    }catch(error){win.close();alert(error?.message||"No se pudo verificar la ruta completa.");}
  };
   window.NEXORA_RENDER_CERTIFICATES=render;
