@@ -38,6 +38,78 @@
     restartTimer = setTimeout(startListening, delay);
   }
 
+  function normalizeCommand(value) {
+    return String(value || "").toLocaleLowerCase("es-EC")
+      .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[^a-z0-9 ]/g, " ").replace(/\\s+/g, " ").trim();
+  }
+
+  function readCurrentSection() {
+    const activeView = document.querySelector(".view.active");
+    if (!activeView) return "No encuentro una sección abierta.";
+    const heading = activeView.querySelector("h1,h2");
+    const parts = [...activeView.querySelectorAll("h1,h2,h3,p")]
+      .map(node => node.textContent.trim())
+      .filter(Boolean);
+    const text = (heading ? heading.textContent.trim() + ". " : "") +
+      parts.filter((part, index) => index === 0 || part !== heading?.textContent.trim()).join(". ");
+    return text.slice(0, 1500) || "Esta sección todavía no tiene texto para leer.";
+  }
+
+  function handleVoiceCommand(transcript) {
+    const phrase = normalizeCommand(transcript);
+    const routes = [
+      { view: "inicio", names: ["inicio", "pagina principal", "volver al inicio", "pagina de inicio"] },
+      { view: "explorar", names: ["explorar", "explorar nexora", "areas", "areas de aprendizaje"] },
+      { view: "historia", names: ["conocer nexora", "historia", "nuestra historia"] },
+      { view: "nexora", names: ["guia nexora", "guia"] },
+      { view: "aprender", names: ["aulas", "aulas virtuales", "aprender", "mis clases"] },
+      { view: "laboratorio", names: ["laboratorio", "laboratorios"] },
+      { view: "comunidad", names: ["comunidad"] },
+      { view: "accesibilidad", names: ["accesibilidad", "opciones de accesibilidad"] },
+      { view: "perfil", names: ["perfil", "mi perfil", "mis avances", "mi progreso"] },
+      { view: "planes", names: ["planes", "modalidades"] },
+      { view: "asesoria", names: ["herramientas", "asesoria", "asistente"] },
+      { view: "privacidad", names: ["privacidad", "aviso de privacidad"] }
+    ];
+    const prefix = /^(?:por favor )?(?:abre|abrir|ir a|ve a|muestrame|mostrar|quiero ir a|llevame a) /;
+    const explicitBack = phrase === "volver al inicio" || phrase === "regresar al inicio";
+    const target = prefix.test(phrase) ? phrase.replace(prefix, "") : phrase;
+    const route = routes.find(item => item.names.includes(target) || (explicitBack && item.view === "inicio"));
+    if (route) {
+      const button = document.querySelector('[data-view="' + route.view + '"]');
+      if (!button) {
+        say("Esa sección no está disponible en este momento.", () => scheduleListening(500));
+        return true;
+      }
+      button.click();
+      status.textContent = "Abriendo " + route.names[0] + ".";
+      say("Abriendo " + route.names[0] + ".", () => scheduleListening(450));
+      return true;
+    }
+    if (["leer seccion", "leer esta seccion", "leer pantalla", "lee la pagina"].includes(phrase)) {
+      say(readCurrentSection(), () => scheduleListening(500));
+      return true;
+    }
+    if (["repetir", "repite", "repetir respuesta"].includes(phrase)) {
+      const previous = answer.textContent.trim();
+      say(previous && !/preparando tu respuesta/i.test(previous) ? previous : readCurrentSection(),
+        () => scheduleListening(500));
+      return true;
+    }
+    if (["ayuda", "que puedo decir", "comandos"].includes(phrase)) {
+      say("Puedes decir: abrir inicio, abrir explorar, abrir aulas, abrir laboratorio, abrir perfil, abrir accesibilidad, abrir planes, o leer sección.", () => scheduleListening(500));
+      return true;
+    }
+    if (["detener conversacion", "apagar microfono", "cerrar microfono"].includes(phrase)) {
+      stopListening();
+      status.textContent = "Micrófono apagado.";
+      say("He apagado el micrófono.");
+      return true;
+    }
+    return false;
+  }
+
   function startListening() {
     if (!active || waitingAnswer || listening || !Recognition) return;
     try {
@@ -55,6 +127,7 @@
       recognizer.onresult = event => {
         const transcript = (event.results?.[0]?.[0]?.transcript || "").trim();
         if (!transcript) return;
+        if (handleVoiceCommand(transcript)) return;
         lastQuestion = transcript;
         question.value = transcript;
         waitingAnswer = true;
@@ -147,11 +220,9 @@
   }, true);
 
   /* Cuando la IA termina, leer la respuesta y volver a abrir el micrófono. */
-  const originalAsk = ask.onclick;
   ask.addEventListener("click", () => {
     if (!active) return;
     waitingAnswer = true;
-    const observedQuestion = question.value.trim();
     const before = answer.textContent;
     let attempts = 0;
     const poll = () => {
