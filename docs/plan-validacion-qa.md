@@ -7,7 +7,7 @@
 
 - 800 preguntas activas: ocho por cada combinación de cinco áreas y veinte niveles.
 - Las 200 preguntas de especialización (niveles 16–20) están en banco versión 2 y ofrecen cuatro alternativas.
-- La función `nexora-assessments` v17 admite niveles 1–20, valida la secuencia en servidor, selecciona seis preguntas aleatorias por evaluación ordinaria y registra resultados mediante una operación transaccional.
+- La función `nexora-assessments` v18 admite niveles 1–20, valida la secuencia en servidor, selecciona seis preguntas aleatorias por evaluación ordinaria y registra resultados mediante una operación transaccional.
 - La función `nexora-account-delete` v2 requiere JWT y elimina la cuenta y los datos asociados.
 - Se comprobó la sintaxis de los 13 scripts incrustados, la unicidad de los identificadores HTML y la existencia de destinos de navegación.
 - La prueba transaccional de base de datos verificó cálculo, versión de banco e idempotencia y se ejecutó dentro de una transacción revertida; no alteró resultados de estudiantes.
