@@ -48,8 +48,8 @@
 
   function normalizeCommand(value) {
     return String(value || "").toLocaleLowerCase("es-EC")
-      .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
-      .replace(/[^a-z0-9 ]/g, " ").replace(/\\s+/g, " ").trim();
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
   }
 
   function readCurrentSection() {
