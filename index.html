@@ -1055,8 +1055,8 @@ body{background:var(--nx-black)}
 
 <button type="button" id="voiceToggle" class="voice-toggle" aria-controls="voicePanel" aria-expanded="false" aria-label="Abrir NEXO y las herramientas de accesibilidad">✦ Habla con NEXO</button>
 <aside class="voice" id="voicePanel" aria-label="Guía por Voz NEXORA" hidden><div class="voice-head"><div class="voice-symbol" aria-hidden="true">♫</div><div><strong>NEXO · Compañero inteligente</strong><p id="voiceStatus" role="status" aria-live="polite">Tu asistente de aprendizaje</p></div><button type="button" id="voiceClose" class="voice-close" aria-label="Cerrar guía por voz" title="Cerrar guía">×</button></div>
-<div class="voice-controls"><button type="button" id="voiceWelcome">✦ Reproducir bienvenida</button><button type="button" id="voiceRead">▶ Leer sección</button><button type="button" id="voicePause">Ⅱ Pausar</button><button type="button" id="voiceRepeat">↻ Repetir</button><button type="button" id="voiceStop">■ Detener</button></div>
-<p class="small muted">Primera vez: activa el micrófono y concede permiso desde el navegador. Después puedes decir «abrir educación financiera», «abrir contabilidad», «abrir tributación», «abrir tecnología educativa», «abrir inclusión digital», «abrir perfil», «leer sección» o «ayuda». Puedes apagar el micrófono diciendo «detener conversación».</p>
+<div class="voice-controls"><button type="button" id="voiceModeToggle" aria-pressed="false">Activar modo de voz</button><button type="button" id="voiceWelcome">✦ Reproducir bienvenida</button><button type="button" id="voiceRead">▶ Leer sección</button><button type="button" id="voicePause">Ⅱ Pausar</button><button type="button" id="voiceRepeat">↻ Repetir</button><button type="button" id="voiceStop">■ Detener</button></div>
+<p id="voiceModeStatus" class="voice-help" role="status" aria-live="polite">Modo de voz desactivado. Actívalo para hablar con NEXORA y escuchar sus respuestas.</p><p class="small muted">Primera vez: activa el micrófono y concede permiso desde el navegador. Después puedes decir «abrir educación financiera», «abrir contabilidad», «abrir tributación», «abrir tecnología educativa», «abrir inclusión digital», «abrir perfil», «leer sección» o «ayuda». Puedes apagar el micrófono diciendo «detener conversación».</p>
 <div class="voice-settings"><label for="nexoraQuestion">¿Qué deseas aprender?</label><textarea id="nexoraQuestion" rows="3" maxlength="4000" placeholder="Ej.: ¿Qué es un activo?" aria-label="Escribe tu pregunta para NEXORA"></textarea><button type="button" id="nexoraAsk">✨ Preguntar a NEXORA</button><button type="button" id="nexoraListen">🎙️ Preguntar por voz</button><div id="nexoraAnswer" class="result" role="status" aria-live="polite" hidden></div><button type="button" id="nexoraSpeakAnswer" hidden>🔊 Escuchar respuesta</button></div>
 <div class="voice-settings"><label for="voiceSpeed">Velocidad de lectura</label><select id="voiceSpeed"><option value=".98">Natural</option><option value="1.08">Alegre</option><option value="1.16" selected>Enérgica</option><option value="1.24">Impactante</option></select><label for="voiceChoice">Voz disponible</label><select id="voiceChoice"><option value="">Voz predeterminada</option></select><button type="button" id="voicePreview">▶ Probar esta voz</button></div><p class="voice-help">Ajustamos la lectura para dar más intención a las frases, marcar mejor las preguntas y exclamaciones y dejar pausas cortas entre ideas. Elige Alegre, Enérgica o Impactante y prueba cómo suena. La expresividad final depende de la voz disponible en tu dispositivo.</p></aside>
 <aside id="nexoraOfflineNotice" role="status" aria-live="polite" hidden style="position:fixed;z-index:1200;left:50%;bottom:18px;transform:translateX(-50%);width:min(560px,calc(100vw - 28px));padding:11px 16px;border:1px solid rgba(8,200,245,.45);border-radius:13px;background:#06172b;color:#f5f8ff;box-shadow:0 10px 32px #0008;font-size:.86rem;text-align:center">Estás sin conexión. El contenido guardado de NEXORA sigue disponible; el chat, el inicio de sesión y la sincronización necesitan internet.</aside>
@@ -1986,7 +1986,7 @@ function renderVoiceMode(){
   if(voiceModeButton){voiceModeButton.textContent=enabled?"Desactivar modo de voz":"Activar modo de voz";voiceModeButton.setAttribute("aria-pressed",String(enabled));}
   if(voiceModeStatus)voiceModeStatus.textContent=enabled?"Modo de voz activado. NEXORA intentará darte la bienvenida hablada al entrar. Si el navegador bloquea el audio, toca Leer sección.":"Modo de voz desactivado.";
 }
-if(voiceModeButton){voiceModeButton.addEventListener("click",()=>{try{localStorage.setItem("nexora-voice-mode",voiceModeEnabled()?"off":"on");}catch(e){}renderVoiceMode();if(voiceModeEnabled()){openVoiceGuide();speak("Modo de voz de NEXORA activado. Bienvenida. Puedes escuchar las lecciones y consultar a la inteligencia artificial.");}});renderVoiceMode();}
+if(voiceModeButton)renderVoiceMode();
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;if(installButton){installButton.hidden=false;installButton.disabled=false;installButton.textContent="＋ Instalar NEXORA";}updateInstallHelp("Tu dispositivo permite instalar NEXORA directamente desde este botón.");});
 function updateInstallHelp(message){const help=document.getElementById("installHelp");if(help)help.textContent=message;}
 function installInstructions(){
@@ -2064,22 +2064,7 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   });
 }
 
-// NEXO intenta dar la bienvenida al abrir la página, según los permisos del navegador.
-function nexoraWelcomeOnEntry(){
-  if(!voiceSupported)return;
-  openVoiceGuide();
-  voiceStatus.textContent="NEXO está preparando tu bienvenida…";
-  const greeting="¡Hey, hola! Soy NEXO. ¡Bienvenida a NEXORA! Este es tu espacio para aprender, experimentar y convertir tus conocimientos en oportunidades. Explora nuestras áreas y descubre todo lo que puedes lograr. ¡Vamos con todo!";
-  const play=()=>speak(greeting);
-  if(speechSynthesis.getVoices().length){play();}
-  else{
-    const once=()=>{speechSynthesis.removeEventListener("voiceschanged",once);play();};
-    speechSynthesis.addEventListener("voiceschanged",once,{once:true});
-    setTimeout(()=>{if(voiceStatus.textContent==="NEXO está preparando tu bienvenida…")play();},1100);
-  }
-}
-if(document.readyState==="complete")setTimeout(nexoraWelcomeOnEntry,450);
-else window.addEventListener("load",()=>setTimeout(nexoraWelcomeOnEntry,450),{once:true});
+// La bienvenida por voz se activa mediante un gesto explícito para respetar los permisos del navegador.
 // ASISTENTE IA NEXORA: la clave secreta permanece en el servidor Render.
 const NEXORA_API="https://nexora-ai-server-in49.onrender.com/api/chat";
 const questionBox=document.getElementById("nexoraQuestion"),askButton=document.getElementById("nexoraAsk"),listenButton=document.getElementById("nexoraListen"),answerBox=document.getElementById("nexoraAnswer"),speakAnswerButton=document.getElementById("nexoraSpeakAnswer");let latestNexoraAnswer="";
@@ -2088,220 +2073,7 @@ askButton.addEventListener("click",()=>askNexora(questionBox.value));questionBox
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(SpeechRecognition){listenButton.addEventListener("click",()=>{const recognition=new SpeechRecognition();recognition.lang="es-EC";recognition.interimResults=false;recognition.maxAlternatives=1;listenButton.disabled=true;voiceStatus.textContent="Te estoy escuchando…";recognition.onresult=event=>{const spokenQuestion=event.results[0][0].transcript;questionBox.value=spokenQuestion;askNexora(spokenQuestion);};recognition.onerror=()=>{voiceStatus.textContent="No pude reconocer la voz. Puedes escribir tu pregunta.";listenButton.disabled=false;};recognition.onend=()=>{listenButton.disabled=false;};try{recognition.start();}catch(error){listenButton.disabled=false;voiceStatus.textContent="No se pudo iniciar el micrófono.";}});}else{listenButton.disabled=true;listenButton.textContent="Micrófono no compatible";}
 </script>
 <script src="./voice-conversation.js" defer></script>
-<script>
 
-/* NEXORA — Modo de conversación accesible.
-   Requiere un gesto inicial para activar el micrófono; el navegador puede limitar
-   el reconocimiento continuo. Compatible cuando existe SpeechRecognition. */
-(() => {
-  "use strict";
-  const $ = id => document.getElementById(id);
-  const toggle = $("voiceModeToggle");
-  const listen = $("nexoraListen");
-  const question = $("nexoraQuestion");
-  const ask = $("nexoraAsk");
-  const answer = $("nexoraAnswer");
-  const status = $("voiceStatus");
-  if (!toggle || !listen || !question || !ask || !answer || !status) return;
-
-  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let active = false;
-  let listening = false;
-  let waitingAnswer = false;
-  let recognizer = null;
-  let restartTimer = null;
-  let requestId = 0;
-
-  function savedVoiceMode() {
-    try { return localStorage.getItem("nexora-voice-mode") === "on"; }
-    catch (_) { return false; }
-  }
-  function saveVoiceMode(on) {
-    try { localStorage.setItem("nexora-voice-mode", on ? "on" : "off"); }
-    catch (_) {}
-  }
-  function say(text, onEnd) {
-    if (!("speechSynthesis" in window) || !window.SpeechSynthesisUtterance) {
-      status.textContent = "La voz no está disponible en este navegador.";
-      if (onEnd) onEnd();
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(String(text || ""));
-    utterance.lang = "es-EC";
-    utterance.rate = 1.12;
-    utterance.pitch = 1.02;
-    utterance.onend = () => { if (active && onEnd) onEnd(); };
-    utterance.onerror = () => { if (active && onEnd) onEnd(); };
-    window.speechSynthesis.speak(utterance);
-  }
-  function scheduleListening(ms = 500) {
-    clearTimeout(restartTimer);
-    if (!active || waitingAnswer || !Recognition) return;
-    restartTimer = setTimeout(startListening, ms);
-  }
-  function stopListening() {
-    clearTimeout(restartTimer);
-    active = false;
-    listening = false;
-    waitingAnswer = false;
-    if (recognizer) {
-      try { recognizer.onend = null; recognizer.stop(); } catch (_) {}
-    }
-    recognizer = null;
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    listen.textContent = "🎙️ Iniciar conversación por voz";
-    listen.setAttribute("aria-pressed", "false");
-  }
-  function startListening() {
-    if (!active || waitingAnswer || listening || !Recognition) return;
-    try {
-      recognizer = new Recognition();
-      recognizer.lang = "es-EC";
-      recognizer.continuous = false;
-      recognizer.interimResults = false;
-      recognizer.maxAlternatives = 1;
-      recognizer.onstart = () => {
-        listening = true;
-        status.textContent = "NEXORA te escucha. Puedes hablar.";
-        listen.textContent = "🎙️ Conversación activa";
-        listen.setAttribute("aria-pressed", "true");
-      };
-      recognizer.onresult = event => {
-        const words = (event.results && event.results[0] && event.results[0][0]
-          ? event.results[0][0].transcript : "").trim();
-        if (!words || !active) return;
-        question.value = words;
-        waitingAnswer = true;
-        const thisRequest = ++requestId;
-        status.textContent = "Pregunta escuchada. Preparando la respuesta.";
-        listen.textContent = "Procesando tu pregunta…";
-        askQuestionByVoice(words, thisRequest);
-      };
-      recognizer.onerror = event => {
-        listening = false;
-        if (!active) return;
-        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-          stopListening();
-          status.textContent = "No tengo permiso para usar el micrófono. Autorízalo en el navegador y vuelve a activar la conversación por voz.";
-          say(status.textContent);
-        } else if (event.error !== "aborted" && event.error !== "no-speech") {
-          status.textContent = "No pude reconocer la voz. Volveré a intentarlo.";
-        }
-      };
-      recognizer.onend = () => {
-        listening = false;
-        if (active && !waitingAnswer) scheduleListening(650);
-      };
-      recognizer.start();
-    } catch (_) {
-      listening = false;
-      status.textContent = "No se pudo iniciar el micrófono. Comprueba el permiso del navegador.";
-    }
-  }
-  async function askQuestionByVoice(words, thisRequest) {
-    const original = question.value;
-    const oldAnswer = answer.textContent;
-    const askButton = ask;
-    askButton.disabled = true;
-    listen.disabled = true;
-    answer.hidden = false;
-    answer.textContent = "NEXORA está preparando tu respuesta…";
-    try {
-      const response = await fetch("https://nexora-ai-server-in49.onrender.com/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: words })
-      });
-      let data;
-      try { data = await response.json(); } catch (_) { data = {}; }
-      if (!response.ok) throw new Error(data.error || "No se pudo obtener la respuesta.");
-      const reply = String(data.answer || "No recibí una respuesta.");
-      answer.textContent = reply;
-      status.textContent = "Respuesta recibida. NEXORA te responderá hablando.";
-      if (thisRequest !== requestId || !active) return;
-      say(reply, () => {
-        waitingAnswer = false;
-        listen.disabled = false;
-        askButton.disabled = false;
-        status.textContent = "Puedes continuar hablando. NEXORA te escucha.";
-        scheduleListening(450);
-      });
-      return;
-    } catch (_) {
-      answer.hidden = false;
-      answer.textContent = "No pude conectar con NEXORA. Comprueba tu conexión e inténtalo otra vez.";
-      if (thisRequest === requestId && active) {
-        say("No pude conectar con NEXORA. Comprueba tu conexión a internet.", () => {
-          waitingAnswer = false;
-          listen.disabled = false;
-          askButton.disabled = false;
-          scheduleListening(700);
-        });
-      }
-    } finally {
-      if (thisRequest === requestId) {
-        askButton.disabled = false;
-        listen.disabled = false;
-      }
-    }
-  }
-  function startConversation() {
-    if (!Recognition) {
-      status.textContent = "Este navegador no admite reconocimiento de voz. Prueba una versión actualizada de Chrome o usa el dictado del dispositivo.";
-      say(status.textContent);
-      return;
-    }
-    active = true;
-    waitingAnswer = false;
-    status.textContent = "Activando conversación por voz.";
-    say("Hola, soy NEXORA. Ya puedes hablar después de la bienvenida. Te escucharé, responderé y volveré a escuchar.", () => scheduleListening(400));
-  }
-
-  /* Captura el primer gesto para poder solicitar acceso al micrófono. */
-  toggle.addEventListener("click", event => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    if (savedVoiceMode()) {
-      saveVoiceMode(false);
-      stopListening();
-      toggle.textContent = "Activar modo de voz";
-      toggle.setAttribute("aria-pressed", "false");
-      status.textContent = "Modo de voz desactivado.";
-      say("Modo de voz desactivado.");
-    } else {
-      saveVoiceMode(true);
-      toggle.textContent = "Desactivar modo de voz";
-      toggle.setAttribute("aria-pressed", "true");
-      const panel = $("voicePanel");
-      if (panel) panel.hidden = false;
-      startConversation();
-    }
-  }, true);
-
-  listen.addEventListener("click", event => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    if (active) {
-      stopListening();
-      status.textContent = "Conversación pausada.";
-      say("Conversación pausada.");
-    } else {
-      startConversation();
-    }
-  }, true);
-
-  /* El botón normal de texto sigue funcionando; este modo gestiona la consulta por voz. */
-  if (!Recognition) {
-    listen.textContent = "Micrófono no compatible";
-    status.textContent = "La conversación por voz continua necesita un navegador compatible con reconocimiento de voz.";
-  } else if (savedVoiceMode()) {
-    toggle.textContent = "Desactivar modo de voz";
-    toggle.setAttribute("aria-pressed", "true");
-    status.textContent = "Modo de voz activado anteriormente. Si el navegador no permite escuchar automáticamente, activa la conversación con el botón de voz.";
-  }
-})();
-</script>
 <script>
 /* NEXORA League: ranking opt-in, alias-only, shared through Supabase Auth. */
 (function(){
