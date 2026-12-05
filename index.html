@@ -1339,6 +1339,14 @@ async function nexoraEnsurePrivacyConsent(user){
     if(panel)panel.hidden=true;
     return;
    }
+   // El evento de autenticación y el inicio de sesión pueden intentar registrar a la vez.
+   // Si la otra llamada ya creó la fila única, se considera aceptada.
+   const {data:existingConsent}=await nexoraCloud.from("nexora_privacy_consents").select("user_id").eq("user_id",user.id).maybeSingle();
+   if(existingConsent){
+    window.NEXORA_PRIVACY_REQUIRED=false;
+    if(panel)panel.hidden=true;
+    return;
+   }
    console.warn("NEXORA privacy consent record:",insertError.message);
   }
   showRequired("Antes de continuar, revisa el aviso de privacidad y confirma que tienes autorización para utilizar el prototipo.");
