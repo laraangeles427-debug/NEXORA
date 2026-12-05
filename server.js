@@ -22,7 +22,7 @@ const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 app.get("/", (_req, res) => res.send("NEXORA: servidor educativo activo."));
 app.get("/health", (_req, res) => {
-  res.json({ status: "ok", service: "NEXORA", aiConfigured: Boolean(process.env.OPENAI_API_KEY) });
+  res.json({ status: "ok", service: "NEXORA", aiConfigured: Boolean(process.env.OPENAI_API_KEY), supabaseAuthConfigured: Boolean(SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_SERVICE_ROLE_KEY) });
 });
 
 // La API de IA exige sesión válida y consentimiento registrado. No se confía en CORS
