@@ -10,7 +10,7 @@ NEXORA es un prototipo de plataforma web educativa que reúne Educación Financi
 
 - **Currículo:** 100 niveles definidos: 20 por cada una de las cinco áreas. Los niveles 1–15 corresponden a formación inicial y los niveles 16–20 a especialización aplicada.
 - **Banco de evaluaciones:** 800 preguntas activas en Supabase, ocho por combinación de área y nivel.
-- **Evaluaciones:** Edge Function `nexora-assessments` desplegada en versión 12. Admite los 20 niveles y verifica en el servidor que cada estudiante apruebe la fase o nivel previo de la misma área.
+- **Evaluaciones:** Edge Function `nexora-assessments` desplegada en versión 13. Admite los 20 niveles y verifica en el servidor que cada estudiante apruebe la fase o nivel previo de la misma área.
 - **Registro de resultados:** la entrega se finaliza mediante una función transaccional de PostgreSQL. La sesión no se marca como enviada si el resultado no se guarda; los reenvíos de la misma entrega recuperan el resultado y no crean intentos duplicados.
 - **Certificados:** la descarga se prepara solo después de consultar un intento aprobado en el servidor. El navegador abre una constancia A4 horizontal que puede imprimirse o guardarse como PDF. No es un título ni una acreditación oficial.
 - **Privacidad:** registro con aceptación de una versión identificada del aviso y confirmación de mayoría de edad o autorización de representante. La aceptación se registra en una tabla con RLS. Se añadió una función autenticada para eliminar la cuenta y los datos asociados.
@@ -25,14 +25,14 @@ NEXORA es un prototipo de plataforma web educativa que reúne Educación Financi
 
 La base de datos se verificó con ocho preguntas activas por área y nivel. La evaluación ordinaria selecciona cuatro preguntas al azar; el integrador inicial selecciona nueve, tres por cada fase inicial. El servidor baraja las opciones, conserva las claves correctas fuera del navegador y calcula el resultado.
 
-La revisión estructural detectó que las preguntas de los niveles 1–3 y 16–20 suelen ofrecer tres alternativas, mientras que los niveles 4–15 ofrecen cuatro. En algunos niveles de especialización se repiten estructuras de redacción y distractores genéricos. Por ello, el banco está cargado y operativo, pero requiere revisión docente de pertinencia, dificultad y plausibilidad de cada distractor antes de utilizar sus resultados como evidencia formal.
+La revisión estructural detectó que los niveles 1–3 ofrecen tres alternativas y los niveles 4–20 cuatro. Las 200 preguntas de especialización (niveles 16–20) fueron actualizadas a la versión 2 del banco: se añadieron distractores diferenciados por competencia y área, con cuatro alternativas por pregunta. Aun así, se requiere revisión docente de pertinencia, dificultad y plausibilidad de cada distractor antes de utilizar los resultados como evidencia formal.
 
 ## Privacidad y seguridad pendientes
 
 - La clasificación es voluntaria y utiliza el alias de la persona, no su correo electrónico.
 - Las tablas personales aplican políticas por propietario; las evaluaciones se consultan y califican desde funciones autenticadas.
 - La eliminación de cuenta requiere sesión activa y confirmación explícita; elimina la cuenta de autenticación y los registros asociados mantenidos por NEXORA.
-- **Acción administrativa pendiente:** la protección de contraseñas filtradas continúa desactivada en la configuración de Supabase Auth. Debe habilitarse desde la configuración de Auth antes de una apertura pública.
+- **Acción administrativa pendiente:** Supabase sigue reportando desactivada la protección de contraseñas filtradas. La opción se configura en Authentication → Sign In / Providers → Email y está disponible en planes Pro o superiores; si el proyecto utiliza el plan Free, no se podrá activar sin cambiar de plan. Mantener una longitud mínima de 8 caracteres y requisitos de complejidad es la mitigación disponible en el plan Free.
 - El aviso de privacidad todavía requiere revisión de la institución y asesoría competente para definir responsable del tratamiento, canal oficial, plazos de conservación y procedimientos de acceso/corrección.
 - Para estudiantes menores de edad, la confirmación de autorización del representante es una declaración en el registro; no constituye por sí sola una verificación documental ni sustituye los procedimientos institucionales.
 
