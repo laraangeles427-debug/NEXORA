@@ -10,12 +10,12 @@ NEXORA es un prototipo de plataforma web educativa que reúne Educación Financi
 
 - **Currículo:** 100 niveles definidos: 20 por cada una de las cinco áreas. Los niveles 1–15 corresponden a formación inicial y los niveles 16–20 a especialización aplicada.
 - **Banco de evaluaciones:** 800 preguntas activas en Supabase, ocho por combinación de área y nivel.
-- **Evaluaciones:** Edge Function `nexora-assessments` desplegada en versión 14. Admite los 20 niveles y verifica en el servidor que cada estudiante apruebe la fase o nivel previo de la misma área.
+- **Evaluaciones:** Edge Function `nexora-assessments` desplegada en versión 17. Admite los 20 niveles y verifica en el servidor que cada estudiante apruebe la fase o nivel previo de la misma área.
 - **Registro de resultados:** la entrega se finaliza mediante una función transaccional de PostgreSQL. La sesión no se marca como enviada si el resultado no se guarda; los reenvíos de la misma entrega recuperan el resultado y no crean intentos duplicados.
-- **Certificados:** la descarga se prepara solo después de consultar un intento aprobado en el servidor. El navegador abre una constancia A4 horizontal que puede imprimirse o guardarse como PDF. No es un título ni una acreditación oficial.
+- **Certificados:** la emisión se valida y registra en el servidor, con código único y página pública de verificación que muestra datos limitados. El PDF A4 horizontal incluye el código y el enlace de comprobación. No es un título ni una acreditación oficial.
 - **Privacidad:** registro con aceptación de una versión identificada del aviso y confirmación de mayoría de edad o autorización de representante. La aceptación se registra en una tabla con RLS. Las cuentas antiguas sin registro deben aceptar el aviso al volver a entrar; la interfaz bloquea la navegación y el servidor rechaza evaluaciones hasta registrar la aceptación. Se añadió una función autenticada para eliminar la cuenta y los datos asociados.
 - **Experiencia móvil:** se añadieron reglas específicas para navegación, formularios, tarjetas, rutas de aprendizaje, evaluaciones, perfil y clasificación en pantallas pequeñas.
-- **Accesibilidad:** controles de tamaño de texto y contraste, lectura por voz y conversación por voz cuando el navegador y el servicio están disponibles.
+- **Accesibilidad:** controles de tamaño de texto y contraste, lectura sintetizada, dictado y navegación por voz cuando el navegador lo admite; hay comandos para abrir secciones y leer el contenido visible.
 - **Herramientas personales:** presupuesto didáctico, registro de movimientos y seguimiento del progreso.
 - **Motivación:** perfil, experiencia, insignias, clasificación voluntaria y seguimiento de avance.
 - **Planes:** la modalidad Estudiante es gratuita en el prototipo. Profesor, Empresa y Premium continúan en preparación/validación; la web no procesa pagos ni activa suscripciones.
@@ -23,7 +23,7 @@ NEXORA es un prototipo de plataforma web educativa que reúne Educación Financi
 
 ## Calidad de las evaluaciones
 
-La base de datos se verificó con ocho preguntas activas por área y nivel. La evaluación ordinaria selecciona cuatro preguntas al azar; el integrador inicial selecciona nueve, tres por cada fase inicial. El servidor baraja las opciones, conserva las claves correctas fuera del navegador y calcula el resultado.
+La base de datos se verificó con ocho preguntas activas por área y nivel. La evaluación ordinaria selecciona seis preguntas al azar de un banco de ocho por área/nivel; el integrador inicial selecciona nueve, tres por cada fase inicial. El servidor baraja las opciones, conserva las claves correctas fuera del navegador y calcula el resultado.
 
 La revisión estructural detectó que los niveles 1–3 ofrecen tres alternativas y los niveles 4–20 cuatro. Las 200 preguntas de especialización (niveles 16–20) fueron actualizadas a la versión 2 del banco: se añadieron distractores diferenciados por competencia y área, con cuatro alternativas por pregunta. Aun así, se requiere revisión docente de pertinencia, dificultad y plausibilidad de cada distractor antes de utilizar los resultados como evidencia formal.
 
@@ -49,14 +49,14 @@ Aunque se actualizaron la función del servidor, el flujo de certificados, el re
 
 ## Validación y pruebas
 
-Ejecuta `npm test` para comprobar sintaxis de scripts, destinos de navegación, estructura de niveles, controles de privacidad y documentación curricular. Las pruebas de base de datos y las pruebas manuales de dispositivos se describen en `docs/plan-validacion-qa.md`.
+Ejecuta `npm test` para comprobar sintaxis de scripts, destinos de navegación, estructura curricular, voz, emisión/verificación de constancias, protección del asistente y controles de privacidad. Las pruebas de base de datos y las pruebas manuales de dispositivos se describen en `docs/plan-validacion-qa.md`.
 
 ## Arquitectura del prototipo
 
 - `index.html`: aplicación principal, interfaz, contenidos y lógica del navegador.
 - `curriculum-2026.js` y `curriculum-profesional-2026.js`: contenidos curriculares de las rutas 1–15 y 16–20.
 - `supabase/functions/nexora-assessments/index.ts`: inicio, progresión, evaluación y recuperación de resultados.
-- `supabase/functions/nexora-account-delete/index.ts`: eliminación autenticada de cuenta.
+- `supabase/functions/nexora-account-delete/index.ts`: eliminación autenticada de cuenta.\n- `supabase/functions/nexora-verify-certificate/index.ts` y `verificar.html`: verificación pública de constancias con titular enmascarado.
 - `supabase/migrations/`: cambios de esquema y funciones transaccionales.
 - `aula.html` y `clase-finanzas.html`: páginas complementarias de aprendizaje.
 - `voice-conversation.js`: interacción de voz continua cuando es compatible.
@@ -86,4 +86,4 @@ python -m http.server 8000
 
 Luego abre `http://localhost:8000/`.
 
-Para ejecutar el servidor del asistente, instala las dependencias con `npm install`, configura la variable de entorno `OPENAI_API_KEY` en el entorno del servidor y ejecuta `npm start`. No coloques esa clave en el código del navegador ni en el repositorio. La configuración de CORS del servidor debe coincidir con el dominio de la aplicación publicada.
+Para ejecutar el servidor del asistente, instala las dependencias con `npm install`, configura en el proveedor del servidor `OPENAI_API_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY` y `SUPABASE_SERVICE_ROLE_KEY`. La clave de servicio debe permanecer únicamente en el entorno privado del servidor; nunca la coloques en el navegador ni en el repositorio. El asistente exige una sesión válida y consentimiento registrado, limita las consultas por IP y por usuario y solo permite el origen de GitHub Pages. Consulta `docs/configuracion-asistente-ia.md`.
