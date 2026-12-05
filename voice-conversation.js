@@ -11,6 +11,11 @@
   const answer = $("nexoraAnswer");
   const status = $("voiceStatus");
   const modeStatus = $("voiceModeStatus");
+  const accessModeStatus = $("voiceModeAccessStatus");
+  const updateModeStatus = message => {
+    if (modeStatus) modeStatus.textContent = message;
+    if (accessModeStatus) accessModeStatus.textContent = message;
+  };
   if (!toggle || !listen || !question || !ask || !answer || !status) return;
 
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -132,7 +137,7 @@
     if (["detener conversacion", "apagar microfono", "cerrar microfono"].includes(phrase)) {
       stopListening();
       status.textContent = "Micrófono apagado.";
-      if (modeStatus) modeStatus.textContent = "Modo de voz desactivado. Puedes seguir utilizando NEXORA con teclado, lector de pantalla o texto.";
+      updateModeStatus("Modo de voz desactivado. Puedes seguir utilizando NEXORA con teclado, lector de pantalla o texto.");
       say("He apagado el micrófono.");
       return true;
     }
@@ -204,7 +209,7 @@
     if (!Recognition) {
       active = false;
       status.textContent = "Este navegador no admite reconocimiento de voz. Prueba Chrome actualizado o usa el dictado del dispositivo.";
-      if (modeStatus) modeStatus.textContent = status.textContent;
+      updateModeStatus(status.textContent);
       say(status.textContent);
       return;
     }
@@ -242,7 +247,7 @@
       try { localStorage.setItem("nexora-voice-mode", "on"); } catch (_) {}
       toggle.textContent = "Desactivar modo de voz";
       toggle.setAttribute("aria-pressed", "true");
-      if (modeStatus) modeStatus.textContent = "Modo de voz activado. Habla después de escuchar la bienvenida. NEXORA responderá en voz alta y volverá a escucharte.";
+      updateModeStatus("Modo de voz activado. Habla después de escuchar la bienvenida. NEXORA responderá en voz alta y volverá a escucharte.");
       const panel = $("voicePanel");
       if (panel) panel.hidden = false;
       toggle.setAttribute("aria-expanded", "true");
@@ -289,6 +294,6 @@
     toggle.textContent = "Desactivar modo de voz";
     toggle.setAttribute("aria-pressed", "true");
     status.textContent = "Modo de voz preparado. Pulsa Activar modo de voz para conceder el permiso del micrófono e iniciar la conversación.";
-    if (modeStatus) modeStatus.textContent = "Modo de voz preparado. Para comenzar, pulsa Activar modo de voz y permite el acceso al micrófono.";
+    updateModeStatus("Modo de voz preparado. Para comenzar, pulsa Activar modo de voz y permite el acceso al micrófono.");
   }
 })();
