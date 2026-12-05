@@ -25,13 +25,13 @@ Una comprobación automática aprobada demuestra que una condición de código s
 
 ## Evidencia ya disponible en esta revisión
 
-- GitHub Actions: 53/53 comprobaciones estáticas aprobadas (run 109, commit f750738cb222f2f9ae1d7dcbc0da68c2cfc07d2b).
+- GitHub Actions: 55/55 comprobaciones estáticas aprobadas (run 113, commit 4823df11eb737043f2f86bfb16ae108884bd1888).
 - Currículo de Tributación reorganizado y enlazado a fuentes oficiales del SRI.
 - Aviso de privacidad v3 conectado a la versión exigida por interfaz, backend y evaluaciones.
 - Opciones de examen mezcladas en servidor con la clave correcta reubicada de forma coherente.
 - Informe de evaluación renderizado sin insertar contenido dinámico del servidor mediante `innerHTML`.
 - Prevalidación de disponibilidad del asistente antes de enviar una consulta.
-- Prácticas de clase con distractores específicos por área y corrección del mensaje de progreso de las cinco áreas.
+- Prácticas de clase con distractores específicos por área, corrección del mensaje de progreso y reparación de la referencia residual que interrumpía la generación de retos; se añadieron pruebas de regresión.
 
 ## Lo que no se debe afirmar todavía
 
