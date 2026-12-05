@@ -86,9 +86,16 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 - Se confirmó que el servidor mezcla el orden de las opciones y calcula el índice correcto después de mezclarlas. La distribución histórica de `correct_index` en la base no demuestra por sí sola sesgo visible al estudiante.
 - Se añadió una comprobación de regresión para impedir que se elimine la mezcla de opciones o se desalineen las claves de respuesta.
 
+## Mejora adicional de calidad de prácticas — 05-12-2026
+
+- Se sustituyeron distractores genéricos compartidos por errores frecuentes específicos de cada área: decisiones de costo y obligaciones en Finanzas; diferencias entre cuadre y exactitud en Contabilidad; verificación de RUC, actividad y norma vigente en Tributación; validación de origen y permisos en Tecnología; y alternativas de acceso en Inclusión.
+- Se reformuló una pregunta de análisis para que presente el caso y pida identificar el error que debe evitarse, con retroalimentación explícita.
+- Se corrigió un mensaje de progreso que todavía hablaba de «las tres primeras áreas»; ahora describe las cinco áreas y los 100 niveles.
+- La mejora está comprobada por regresión estática, pero la calidad pedagógica final todavía requiere revisión docente y pruebas con estudiantes.
+
 ## Pruebas automáticas ejecutadas
 
-- GitHub Actions: **47/47 comprobaciones estáticas aprobadas** en el corte del 05-12-2026.
+- GitHub Actions: **53/53 comprobaciones estáticas aprobadas** tras las mejoras del 05-12-2026 (run 109).
 - Se comprobaron sintaxis de los 13 scripts incrustados, scripts externos de voz/PWA/currículo, el verificador público, manifiesto PWA, IDs HTML, navegación, coherencia 5×20, consentimiento v3, emisión/verificación de constancias y seguridad del asistente.
 - También se ejecutó `node --check` sobre `server.js`, `voice-conversation.js` y el script de QA.
 
