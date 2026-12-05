@@ -3268,41 +3268,6 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
 @media(max-width:760px){.nx-idea-universe{min-height:520px}.nx-node-fin{top:4%;left:0}.nx-node-con{top:4%;right:0}.nx-node-tax{bottom:5%;right:0}.nx-node-tech{bottom:5%;left:0}.nx-node-access{top:auto;bottom:42%;right:0;transform:translateX(0)}.nx-node-access:hover{transform:translateY(-5px)}.nx-idea-node{min-width:138px;padding:10px 11px}.nx-idea-node strong{font-size:.78rem}.nx-idea-node small{font-size:.59rem}.nx-idea-core{width:155px}.nx-idea-lines{display:none}.nx-mini-grid{grid-template-columns:1fr}.nx-mini-card summary{min-height:112px}.nx-cosmos-outro i{right:10px;opacity:.5}}
 @media(max-width:420px){.nx-cosmos-top{align-items:flex-start}.nx-cosmos-index{font-size:.57rem}.nx-idea-universe{min-height:475px}.nx-idea-node{min-width:125px;max-width:145px;grid-template-columns:28px 1fr;column-gap:7px}.nx-idea-node>b{width:28px;height:28px}.nx-node-access{right:-5px}.nx-node-tech{left:-5px}.nx-brain-cloud{gap:7px}.nx-brain-cloud span{font-size:.69rem;padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){.nx-cosmos-stars,.nx-idea-core:before,.nx-idea-core:after,.nx-brain-cloud span{animation:none!important}.nx-idea-node{transition:none}}
-</style>
-
-
-<script id="nexora-access-community-tools">
-(function(){
- const $=id=>document.getElementById(id),read=$("nxReadText"),speak=$("nxSpeakText"),stop=$("nxStopSpeech"),speechStatus=$("nxSpeechStatus");
- if(read&&speak&&stop){
-  speak.addEventListener("click",()=>{
-   const text=read.value.trim();if(!text){speechStatus.textContent="Escribe o pega un texto antes de escucharlo.";read.focus();return;}
-   if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){speechStatus.textContent="Este navegador no ofrece lectura de voz. Puedes utilizar la función de lectura de tu dispositivo.";return;}
-   window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang="es-EC";utterance.rate=0.95;
-   utterance.onstart=()=>speechStatus.textContent="Leyendo el texto…";utterance.onend=()=>speechStatus.textContent="Lectura finalizada.";utterance.onerror=()=>speechStatus.textContent="No se pudo iniciar la voz. Revisa las voces disponibles en tu dispositivo.";window.speechSynthesis.speak(utterance);
-  });
-  stop.addEventListener("click",()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel();speechStatus.textContent="Lectura detenida.";});
- }
- function setupToggle(button,key,bodyClass,status,onText,offText,onStatus,offStatus){
-  if(!button)return;let enabled=false;try{enabled=localStorage.getItem(key)==="true";}catch(e){}
-  const apply=()=>{document.body.classList.toggle(bodyClass,enabled);button.setAttribute("aria-pressed",String(enabled));button.textContent=enabled?onText:offText;if(status)status.textContent=enabled?onStatus:offStatus;};
-  apply();button.addEventListener("click",()=>{enabled=!enabled;apply();try{localStorage.setItem(key,String(enabled));}catch(e){}});
- }
- setupToggle($("nxReadingMode"),"nexora_access_reading","nx-reading-mode",$("nxReadingStatus"),"Desactivar modo lectura","Activar modo lectura","Modo lectura activado.","Modo lectura desactivado.");
- setupToggle($("nxMotionMode"),"nexora_access_motion","nx-reduce-motion",$("nxMotionStatus"),"Restaurar movimiento","Reducir movimiento","Movimiento reducido activado.","Movimiento estándar.");
- const topic=$("nxCircleTopic"),draft=$("nxCircleContribution"),status=$("nxCircleStatus");
- if(topic&&draft&&status){
-  const key="nexora_community_draft_v1";try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved){topic.value=saved.topic||topic.value;draft.value=saved.text||"";status.textContent="Borrador recuperado de este dispositivo.";}}catch(e){}
-  $("nxCircleSave")?.addEventListener("click",()=>{try{localStorage.setItem(key,JSON.stringify({topic:topic.value,text:draft.value}));status.textContent="Borrador guardado en este dispositivo. No se ha publicado.";}catch(e){status.textContent="No se pudo guardar. Puedes copiar tu aporte para conservarlo."; }});
-  $("nxCircleCopy")?.addEventListener("click",async()=>{const text="NEXORA · "+topic.value+"\n\n"+draft.value.trim();if(!draft.value.trim()){status.textContent="Escribe tu aporte antes de copiarlo.";draft.focus();return;}try{await navigator.clipboard.writeText(text);status.textContent="Aporte copiado. Puedes compartirlo con tu equipo por un canal autorizado.";}catch(e){draft.focus();draft.select();status.textContent="Selecciona el texto y cópialo con Ctrl+C o el menú de tu dispositivo."; }});
-  $("nxCircleClear")?.addEventListener("click",()=>{draft.value="";try{localStorage.removeItem(key);}catch(e){}status.textContent="Borrador limpiado de este dispositivo.";});
- }
-})();
-</script>
-</body>
-</html>
-
-
 /* NEXORA COMMAND CENTER — panel de mando personal */
 .command-center{isolation:isolate;border-color:rgba(8,200,245,.42);background:radial-gradient(ellipse at 8% 0,rgba(8,200,245,.18),transparent 38%),radial-gradient(ellipse at 100% 100%,rgba(47,91,255,.15),transparent 42%),linear-gradient(135deg,#071a33 0%,#081329 55%,#050d1b 100%);box-shadow:0 22px 65px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.045)}
 .command-center:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.23;pointer-events:none;background-image:linear-gradient(rgba(8,200,245,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(8,200,245,.08) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(120deg,#000,transparent 80%)}
@@ -3336,3 +3301,36 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
 .command-center .experience-step strong{letter-spacing:.045em}
 @media(max-width:600px){.command-overview{align-items:flex-start;gap:13px;padding:14px}.command-orbit{flex-basis:58px;width:58px;height:58px}.command-orbit span{font-size:1.05rem}.command-section-label{align-items:flex-start;flex-direction:column;gap:3px}.command-center .experience-hub-head{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.command-center .experience-action{transition:none}}
+</style>
+
+
+<script id="nexora-access-community-tools">
+(function(){
+ const $=id=>document.getElementById(id),read=$("nxReadText"),speak=$("nxSpeakText"),stop=$("nxStopSpeech"),speechStatus=$("nxSpeechStatus");
+ if(read&&speak&&stop){
+  speak.addEventListener("click",()=>{
+   const text=read.value.trim();if(!text){speechStatus.textContent="Escribe o pega un texto antes de escucharlo.";read.focus();return;}
+   if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){speechStatus.textContent="Este navegador no ofrece lectura de voz. Puedes utilizar la función de lectura de tu dispositivo.";return;}
+   window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang="es-EC";utterance.rate=0.95;
+   utterance.onstart=()=>speechStatus.textContent="Leyendo el texto…";utterance.onend=()=>speechStatus.textContent="Lectura finalizada.";utterance.onerror=()=>speechStatus.textContent="No se pudo iniciar la voz. Revisa las voces disponibles en tu dispositivo.";window.speechSynthesis.speak(utterance);
+  });
+  stop.addEventListener("click",()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel();speechStatus.textContent="Lectura detenida.";});
+ }
+ function setupToggle(button,key,bodyClass,status,onText,offText,onStatus,offStatus){
+  if(!button)return;let enabled=false;try{enabled=localStorage.getItem(key)==="true";}catch(e){}
+  const apply=()=>{document.body.classList.toggle(bodyClass,enabled);button.setAttribute("aria-pressed",String(enabled));button.textContent=enabled?onText:offText;if(status)status.textContent=enabled?onStatus:offStatus;};
+  apply();button.addEventListener("click",()=>{enabled=!enabled;apply();try{localStorage.setItem(key,String(enabled));}catch(e){}});
+ }
+ setupToggle($("nxReadingMode"),"nexora_access_reading","nx-reading-mode",$("nxReadingStatus"),"Desactivar modo lectura","Activar modo lectura","Modo lectura activado.","Modo lectura desactivado.");
+ setupToggle($("nxMotionMode"),"nexora_access_motion","nx-reduce-motion",$("nxMotionStatus"),"Restaurar movimiento","Reducir movimiento","Movimiento reducido activado.","Movimiento estándar.");
+ const topic=$("nxCircleTopic"),draft=$("nxCircleContribution"),status=$("nxCircleStatus");
+ if(topic&&draft&&status){
+  const key="nexora_community_draft_v1";try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved){topic.value=saved.topic||topic.value;draft.value=saved.text||"";status.textContent="Borrador recuperado de este dispositivo.";}}catch(e){}
+  $("nxCircleSave")?.addEventListener("click",()=>{try{localStorage.setItem(key,JSON.stringify({topic:topic.value,text:draft.value}));status.textContent="Borrador guardado en este dispositivo. No se ha publicado.";}catch(e){status.textContent="No se pudo guardar. Puedes copiar tu aporte para conservarlo."; }});
+  $("nxCircleCopy")?.addEventListener("click",async()=>{const text="NEXORA · "+topic.value+"\n\n"+draft.value.trim();if(!draft.value.trim()){status.textContent="Escribe tu aporte antes de copiarlo.";draft.focus();return;}try{await navigator.clipboard.writeText(text);status.textContent="Aporte copiado. Puedes compartirlo con tu equipo por un canal autorizado.";}catch(e){draft.focus();draft.select();status.textContent="Selecciona el texto y cópialo con Ctrl+C o el menú de tu dispositivo."; }});
+  $("nxCircleClear")?.addEventListener("click",()=>{draft.value="";try{localStorage.removeItem(key);}catch(e){}status.textContent="Borrador limpiado de este dispositivo.";});
+ }
+})();
+</script>
+</body>
+</html>
