@@ -61,6 +61,38 @@ Deno.serve(async (req: Request) => {
         !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId)) {
       return json({ error: "Área, nivel o identificador de evaluación no válido." }, 400);
     }
+
+    // Solo se permiten evaluaciones de niveles que tienen recorrido de aula publicado.
+    // Los niveles 4–20 permanecen en preparación hasta integrar sus clases y actividades.
+    const publishedLevels = ["basico", "intermedio", "avanzado"];
+    if (!publishedLevels.includes(level) && level !== "integrador") {
+      return json({ error: "Este nivel todavía está en preparación y no se encuentra habilitado para evaluación." }, 409);
+    }
+
+    // La secuencia se verifica en servidor; no basta con desbloquear botones en el navegador.
+    const requiredPassedLevels: Record<string, string[]> = {
+      intermedio: ["basico"],
+      avanzado: ["basico", "intermedio"],
+      integrador: ["basico", "intermedio", "avanzado"],
+    };
+    const required = requiredPassedLevels[level] || [];
+    if (required.length) {
+      const { data: completed, error: completedError } = await admin
+        .from("nexora_assessment_attempts")
+        .select("level")
+        .eq("user_id", user.id)
+        .eq("area", area)
+        .eq("passed", true)
+        .in("level", required);
+      if (completedError) return json({ error: "No se pudo verificar tu progreso. Inténtalo de nuevo." }, 500);
+      const completedLevels = new Set((completed || []).map((row: { level: string }) => row.level));
+      const missing = required.filter(requiredLevel => !completedLevels.has(requiredLevel));
+      if (missing.length) {
+        const next = missing[0] === "basico" ? "Básico" : missing[0] === "intermedio" ? "Intermedio" : "Avanzado";
+        return json({ error: `Primero debes aprobar el nivel ${next} para continuar.`, required_level: missing[0] }, 403);
+      }
+    }
+
     const { data: existing } = await admin.from("nexora_assessment_sessions")
       .select("id").eq("user_id", user.id).eq("request_id", requestId).maybeSingle();
     if (existing) return json({ error: "Esta evaluación ya fue iniciada. Inicia una nueva." }, 409);
