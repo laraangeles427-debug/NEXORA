@@ -19,6 +19,8 @@
 - [ ] Verificar que se registra una fila propia en `nexora_privacy_consents`.
 - [ ] Con una cuenta anterior sin consentimiento, comprobar que la app muestra el aviso y bloquea navegación y evaluaciones hasta aceptar.
 - [ ] Confirmar que una cuenta no puede leer el consentimiento de otra.
+- [ ] Confirmar que las cuentas con consentimiento v1 quedan bloqueadas hasta aceptar el aviso v2, que informa el envío de texto del asistente a OpenAI.
+- [ ] Confirmar que la API de evaluaciones y el servidor de IA rechazan consentimientos con una versión anterior.
 - [ ] Probar inicio de sesión, cierre de sesión y recuperación de sesión.
 - [ ] Con una cuenta desechable, probar la eliminación de cuenta y comprobar que desaparecen Auth, progreso, intentos, clasificación y consentimiento.
 - [ ] Verificar que la clasificación solo publica un alias cuando la persona activa voluntariamente la opción.
