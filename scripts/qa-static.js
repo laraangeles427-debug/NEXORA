@@ -82,7 +82,7 @@ check("Service worker con caché versionada", /nexora-shell-v[0-9]+/.test(sw));
 check("Consistencia de cinco áreas y 20 niveles", html.includes("TUS CINCO CAMINOS") && html.includes("100 niveles de las cinco áreas") && !/tres áreas|tres caminos|nueve niveles|tres niveles disponibles/i.test(html));
 check("Currículo base sin comentario desactualizado", !/75 niveles/i.test(baseCurriculum) && baseCurriculum.includes("niveles 1–15"));
 check("Evaluación con seis preguntas aleatorias", assessment.includes("slice(0, 6)") && assessment.includes("answers.length < 6"));
-check("Navegación y lectura por voz", voice.includes("handleVoiceCommand") && voice.includes("readCurrentSection") && voice.includes("abrir perfil") && voice.includes("educacion financiera") && voice.includes("tecnologia educativa") && voice.includes("inclusion digital"));
+check("Navegación y lectura por voz", voice.includes("handleVoiceCommand") && voice.includes("readCurrentSection") && voice.includes("abrir perfil") && voice.includes("educacion financiera") && voice.includes("tecnologia educativa") && voice.includes("inclusion digital") && voice.includes("normalize(\"NFD\").replace(/[\\u0300-\\u036f]/g, \"\")"));
 check("Aviso sobre procesamiento de voz", html.includes("puede procesar el audio"));
 check("Asistente IA con autenticación y consentimiento", server.includes("requireNexoraUser") && server.includes("nexora_privacy_consents") && server.includes("userChatLimiter"));
 check("Cliente IA envía token de sesión", html.includes('Authorization":"Bearer "+accessToken'));
