@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061225">
+<meta name="description" content="Verifica la autenticidad de una constancia educativa emitida por NEXORA.">
+<title>Verificación de constancias | NEXORA</title>
+<style>
+:root{color-scheme:dark;--bg:#061225;--panel:#0b1c32;--cyan:#08c8f5;--muted:#b4c3d6;--line:#1b4964}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 0,#12314b 0,transparent 38%),var(--bg);color:#f4f8ff;font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(100%,720px);background:linear-gradient(145deg,#0d2038,#071426);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,44px);box-shadow:0 24px 80px #0005}
+.brand{color:var(--cyan);font-weight:900;letter-spacing:.22em;font-size:1.25rem}.eyebrow{color:var(--cyan);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.12;margin:.45rem 0 1rem}p{color:var(--muted)}form{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+label{display:block;width:100%;font-weight:700}input{flex:1;min-width:210px;background:#061225;border:1px solid #45617a;border-radius:12px;padding:13px;color:#fff;font:inherit;text-transform:uppercase}
+button{border:0;border-radius:12px;padding:13px 20px;background:linear-gradient(100deg,#087dff,#08bde9);color:white;font:inherit;font-weight:800;cursor:pointer;min-height:48px}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#status{padding:14px;border-radius:12px;background:#0a192b;border:1px solid var(--line);color:var(--muted);min-height:52px}
+#result{margin-top:18px;padding:20px;border-radius:16px;background:#071426;border:1px solid var(--line)}#result[hidden]{display:none}
+.state{font-weight:900;letter-spacing:.08em}.valid{color:#56e0b1}.revoked,.invalid{color:#ff9d9d}
+dl{display:grid;grid-template-columns:minmax(120px, .8fr) 1.2fr;gap:8px 18px;margin:18px 0}dt{color:#90a9c2}dd{margin:0;overflow-wrap:anywhere}
+.notice{font-size:.86rem;border-top:1px solid var(--line);padding-top:16px;margin-top:24px}
+a{color:var(--cyan)}@media(max-width:480px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}form button{width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand" aria-label="NEXORA">NEXORA</div>
+  <p class="eyebrow">Registro público de constancias</p>
+  <h1>Verifica una constancia</h1>
+  <p>Introduce el código que aparece en el documento. La consulta muestra únicamente información limitada para comprobar el registro.</p>
+  <form id="verifyForm">
+    <label for="code">Código de verificación</label>
+    <input id="code" name="code" autocomplete="off" spellcheck="false" placeholder="NX-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" maxlength="35" required>
+    <button type="submit" id="submit">Verificar código</button>
+  </form>
+  <div id="status" role="status" aria-live="polite">Escribe el código de la constancia para comenzar.</div>
+  <section id="result" hidden aria-labelledby="resultTitle">
+    <div id="state" class="state"></div>
+    <h2 id="resultTitle">Resultado de verificación</h2>
+    <dl>
+      <dt>Titular</dt><dd id="holder"></dd>
+      <dt>Tipo de constancia</dt><dd id="type"></dd>
+      <dt>Área</dt><dd id="area"></dd>
+      <dt>Nivel</dt><dd id="level"></dd>
+      <dt>Resultado registrado</dt><dd id="score"></dd>
+      <dt>Fecha de emisión</dt><dd id="issued"></dd>
+      <dt>Entidad emisora</dt><dd>NEXORA</dd>
+      <dt>Código</dt><dd id="resultCode"></dd>
+    </dl>
+    <p class="notice" id="notice"></p>
+  </section>
+  <p class="notice">NEXORA es un prototipo educativo. Sus constancias no equivalen a títulos oficiales, certificaciones profesionales ni acreditaciones estatales.</p>
+  <p><a href="./index.html">Volver a NEXORA</a></p>
+</main>
+<script>
+const ENDPOINT="https://hkwvbwtllcwmvppzhckw.supabase.co/functions/v1/nexora-verify-certificate";
+const PUBLIC_KEY="sb_publishable_eAqulp909-RrVmhAynHoTA_s1JKKbJ5";
+const form=document.getElementById("verifyForm"),input=document.getElementById("code"),status=document.getElementById("status"),result=document.getElementById("result"),submit=document.getElementById("submit");
+const set=(id,value)=>document.getElementById(id).textContent=value||"—";
+function typeLabel(type){return ({level:"Constancia de nivel",area:"Distinción de área",integral:"Reconocimiento integral"})[type]||"Constancia educativa";}
+function areaLabel(area){return ({finanzas:"Educación Financiera",contabilidad:"Contabilidad",tributacion:"Tributación",tecnologia:"Tecnología Educativa",inclusion:"Inclusión Digital"})[area]||"Todas las áreas";}
+async function verify(code){
+ result.hidden=true;submit.disabled=true;status.textContent="Consultando el registro seguro de NEXORA…";
+ try{
+  const response=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY},body:JSON.stringify({code})});
+  const data=await response.json();
+  if(!response.ok||!data.certificate)throw new Error(data.error||"No se encontró una constancia con ese código.");
+  const c=data.certificate;
+  set("state",data.valid?"REGISTRO VÁLIDO":"CONSTANCIA REVOCADA");
+  document.getElementById("state").className="state "+(data.valid?"valid":"revoked");
+  set("holder",c.holder);set("type",typeLabel(c.type));set("area",areaLabel(c.area));set("level",c.level||"Ruta completa");
+  set("score",String(c.score)+"%");set("issued",new Intl.DateTimeFormat("es-EC",{dateStyle:"long"}).format(new Date(c.issued_at)));
+  set("resultCode",c.code);set("notice",c.notice);
+  result.hidden=false;status.textContent=data.valid?"Se encontró un registro vigente emitido por NEXORA.":"El registro existe, pero está revocado.";
+ }catch(error){status.textContent=error.message||"No se pudo completar la verificación. Inténtalo nuevamente.";}
+ finally{submit.disabled=false;}
+}
+form.addEventListener("submit",event=>{event.preventDefault();verify(input.value.trim().toUpperCase());});
+const params=new URLSearchParams(location.search),initial=params.get("code");
+if(initial){input.value=initial;verify(initial);}
+</script>
+</body>
+</html>
