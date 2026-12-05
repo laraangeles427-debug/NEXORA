@@ -44,7 +44,7 @@ for (const [name, source] of [["voice-conversation.js", voice], ["sw.js", sw], [
   try { new vm.Script(source, { filename: name }); check("Sintaxis " + name, true); }
   catch (error) { check("Sintaxis " + name, false, error.message); }
 }
-const verifierScripts = [...verifier.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).filter(Boolean);
+const verifierScripts = [...verifier.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(Boolean);
 let verifierValid = true;
 for (const source of verifierScripts) { try { new vm.Script(source, { filename: "verificar.html" }); } catch (_) { verifierValid = false; } }
 check("Sintaxis del verificador público", verifierValid && verifierScripts.length > 0);
