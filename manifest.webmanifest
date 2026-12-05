@@ -11,15 +11,9 @@
   "theme_color": "#061225",
   "icons": [
     {
-      "src": "./nexora-app-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png?v=4",
+      "src": "./WhatsApp%20Image%202026-12-04%20at%2022.15.57.jpeg?v=2",
       "sizes": "1254x1254",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]
