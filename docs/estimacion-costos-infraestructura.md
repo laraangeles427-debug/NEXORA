@@ -9,7 +9,7 @@
 |---|---|---|---|
 | GitHub Pages | Publicación actual | USD 0 para este uso público | Alojar la interfaz estática |
 | Supabase | Free confirmado | Pro: desde USD 25/mes | Protección contra contraseñas filtradas, respaldos diarios y mayor capacidad/retención |
-| Render | Plan del servicio pendiente de comprobar | Web service pequeño: desde USD 7/mes; compute gratuito con limitaciones | Mantener activo el servidor del asistente |
+| Render | Plan del servicio pendiente de comprobar | Free: USD 0 con suspensión tras 15 minutos sin tráfico y arranque en frío; servicio web pequeño siempre activo desde USD 7/mes | Mantener activo el servidor del asistente |
 | OpenAI API | Facturación separada; uso por tokens | Prepago inicial mínimo USD 5; después depende del uso | Generar respuestas del asistente NEXORA |
 | Dominio propio | No incluido en esta estimación | Renovación según registrador | Usar un dominio como Somosnexora.ec |
 
@@ -36,7 +36,7 @@ Configura también un límite duro de gasto y alertas en el proyecto de API. La 
 
 ### Etapa A — Prueba escolar controlada
 - Mantener GitHub Pages y Supabase Free.
-- Usar Render Free mientras se prueba el asistente y se comprueba su disponibilidad.
+- Usar Render Free mientras se prueba el asistente y se comprueba su disponibilidad; recuerda que puede dormir tras 15 minutos sin tráfico y tardar cerca de un minuto en despertar.
 - Cargar solo USD 5 de crédito API, sin recarga automática.
 - Probar con cuentas autorizadas y no utilizar datos reales sensibles.
 
