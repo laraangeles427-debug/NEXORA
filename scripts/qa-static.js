@@ -70,7 +70,7 @@ check("Control de versión del banco", assessment.includes("bank_version: bankVe
 check("Eliminación de cuenta autenticada", accountDelete.includes("auth.getUser(token)") && accountDelete.includes("deleteUser(user.id)"));
 check("Consentimiento y aviso de privacidad", html.includes('id="privacyConsent"') && html.includes("nexora_privacy_consents") && html.includes("existingConsentPanel"));
 check("Consentimiento exigido por el servidor", assessment.includes("nexora_privacy_consents") && assessment.includes("Antes de continuar, debes aceptar"));
-check("Reconsentimiento v2 y aviso de IA", html.includes('NEXORA_PRIVACY_VERSION="2026-12-05-v2"') && html.includes("se envía desde el servidor de NEXORA a OpenAI") && html.includes("meta.privacy_notice_version===NEXORA_PRIVACY_VERSION") && html.includes('onConflict:"user_id"') && assessment.includes('"2026-12-05-v2"') && server.includes("policy_version=eq.2026-12-05-v2"));
+check("Reconsentimiento v3 y aviso de IA", html.includes('NEXORA_PRIVACY_VERSION="2026-12-05-v3"') && html.includes("se envía desde el servidor de NEXORA a OpenAI") && html.includes("meta.privacy_notice_version===NEXORA_PRIVACY_VERSION") && html.includes('onConflict:"user_id"') && assessment.includes('"2026-12-05-v3"') && server.includes("policy_version=eq.2026-12-05-v3"));
 check("Certificados emitidos por servidor", html.includes("window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE=async") && html.includes("window.NEXORA_DOWNLOAD_ROUTE_CERTIFICATE=async") && html.includes('action:"issue_certificate"'));
 check("Código único y verificación pública", html.includes("VERIFICACIÓN DIGITAL") && verifier.includes("nexora-verify-certificate") && verifyFunction.includes("maskName"));
 check("Registros de certificados protegidos", certificateMigration.includes("enable row level security") && certificateMigration.includes("revoke all on public.nexora_certificates from anon, authenticated"));
@@ -95,6 +95,12 @@ check("Estado de auditoría y WCAG documentado", auditDocumentation.includes("WC
 check("La página pública no contiene clave de servicio", !verifier.includes("SUPABASE_SERVICE_ROLE_KEY"));
 check("PWA con verificador en caché y orientación flexible", sw.includes("./verificar.html") && manifest.includes('"orientation": "any"'));
 check("Acceso rápido para teclado", html.includes('class="skip-link"') && html.includes('href="#main"'));
+
+
+check("Fundamentos tributarios iniciales SRI, RUC y RIMPE", html.includes("Conoce al SRI y los impuestos") && html.includes("RUC: identifica y actualiza tu registro") && html.includes("RIMPE: categorías y obligaciones básicas"));
+check("Currículo tributario con fuentes oficiales", baseCurriculum.includes("https://www.sri.gob.ec/rimpe") && baseCurriculum.includes("https://www.sri.gob.ec/impuesto-al-valor-agregado-iva") && baseCurriculum.includes("NAC-DGERCGC26-00000009"));
+check("Opciones aleatorias con clave de respuesta alineada", assessment.includes("shuffle(options.map") && assessment.includes("order.findIndex") && assessment.includes("answerKeys.push(answerIndex)"));
+check("Aviso de privacidad v3 con derechos y reglas para adolescentes", html.includes('NEXORA_PRIVACY_VERSION="2026-12-05-v3"') && html.includes("acceso, rectificación y actualización") && html.includes("desde los 15 años") && html.includes("canal oficial de contacto"));
 
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
