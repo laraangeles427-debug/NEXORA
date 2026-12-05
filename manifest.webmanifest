@@ -8,19 +8,20 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#061225",
-  "theme_color": "#061225",
+  "theme_color": "#030b19",
   "icons": [
+    {
+      "src": "./nexora-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
     {
       "src": "./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png",
       "sizes": "1254x1254",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "./nexora-app-icon.svg",
-      "sizes": "192x192 512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
     }
-  ]
+  ],
+  "prefer_related_applications": false
 }
