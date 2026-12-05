@@ -19,14 +19,14 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 - Banco activo: 800 preguntas, 100 grupos área/nivel y ocho preguntas por grupo.
 - Comprobación SQL: cero opciones vacías, cero índices de respuesta correcta fuera del arreglo y cero preguntas vacías.
 - Las evaluaciones ordinarias seleccionan seis preguntas aleatorias de ocho; el integrador inicial selecciona nueve (tres por cada fase).
-- Edge Function `nexora-assessments` v17: progresión secuencial en servidor, sesión con expiración, respuestas correctas no enviadas al navegador y finalización transaccional.
+- Edge Function `nexora-assessments` v18: progresión secuencial en servidor, sesión con expiración, respuestas correctas no enviadas al navegador y finalización transaccional.
 - Las tablas de preguntas, sesiones e intentos están explícitamente denegadas a roles de navegador; solo las funciones autenticadas utilizan service_role.
 
 ### Privacidad y base de datos
 - Se conservaron las políticas propias existentes para estado de usuario, consentimiento y clasificación voluntaria.
 - Se eliminaron políticas RLS duplicadas y se optimizó la evaluación de `auth.uid()`.
 - La clasificación muestra únicamente registros con participación voluntaria.
-- El consentimiento se verifica también en servidor antes de iniciar evaluaciones y usar el asistente.
+- El consentimiento se verifica también en servidor antes de iniciar evaluaciones y usar el asistente. La versión v2 del aviso informa el procesamiento de texto por OpenAI y exige una nueva aceptación a cuentas con consentimiento anterior.
 - La función de eliminación de cuenta exige autenticación y confirmación.
 - Las tablas de evaluaciones y certificados permanecen inaccesibles a los roles anon/authenticated.
 
