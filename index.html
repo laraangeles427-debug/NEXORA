@@ -1301,6 +1301,54 @@ const nexoraCloud = window.supabase?.createClient
   : null;
 const nexoraStateKeys = ["nexora-profile-v1","nexora-profile-activity-v1","nexora-learning-progress-v1","nexora-daily-money-v1"];
 let nexoraCloudUser = null, nexoraCloudBusy = false, nexoraCloudTimer = null;
+
+async function nexoraEnsurePrivacyConsent(user){
+ if(!nexoraCloud||!user?.id)return;
+ const meta=user.user_metadata||{};
+ if(!meta.privacy_notice_version||!meta.privacy_consent_at||meta.age_authorization_confirmed!==true)return;
+ const {data,error}=await nexoraCloud.from("nexora_privacy_consents").select("user_id").eq("user_id",user.id).maybeSingle();
+ if(error){console.warn("NEXORA privacy consent read:",error.message);return;}
+ if(!data){
+  const {error:insertError}=await nexoraCloud.from("nexora_privacy_consents").insert({
+   user_id:user.id,
+   policy_version:String(meta.privacy_notice_version).slice(0,40),
+   consented_at:meta.privacy_consent_at,
+   age_authorization_confirmed:true
+  });
+  if(insertError)console.warn("NEXORA privacy consent record:",insertError.message);
+ }
+}
+
+window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE = async function({topic,level}={}){
+ const printWindow=window.open("","_blank");
+ if(!printWindow){alert("Permite las ventanas emergentes para preparar tu certificado.");return;}
+ try{
+  if(!nexoraCloud||!nexoraCloudUser?.id)throw new Error("Inicia sesión para verificar tu certificado.");
+  const {data,error}=await nexoraCloud.functions.invoke("nexora-assessments",{body:{action:"progress"}});
+  if(error)throw error;
+  const attempts=Array.isArray(data?.attempts)?data.attempts:[];
+  const verified=attempts.filter(a=>a.area===topic&&a.level===level&&a.passed===true)
+    .sort((a,b)=>new Date(b.submitted_at)-new Date(a.submitted_at))[0];
+  if(!verified)throw new Error("El servidor no registra una evaluación aprobada para este nivel. No se generó el certificado.");
+  const areaNames={finanzas:"Educación Financiera",contabilidad:"Contabilidad",tributacion:"Tributación",tecnologia:"Tecnología Educativa",inclusion:"Inclusión Digital"};
+  const levelNames={basico:"Básico",intermedio:"Intermedio",avanzado:"Avanzado",integrador:"Examen integrador"};
+  const levelLabel=levelNames[level]||("Nivel "+String(level).replace("nivel_",""));
+  const profile=typeof readProfile==="function"?readProfile():{};
+  const safe=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const name=safe(profile.name||"Estudiante NEXORA");
+  const area=safe(areaNames[topic]||topic||"Área de aprendizaje");
+  const date=new Date(verified.submitted_at||Date.now()).toLocaleDateString("es-EC",{year:"numeric",month:"long",day:"numeric"});
+  const logo=new URL("./nexora-app-icon.svg",window.location.href).href;
+  printWindow.document.open();
+  printWindow.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Certificado NEXORA</title><style>
+  @page{size:A4 landscape;margin:0}*{box-sizing:border-box}html,body{margin:0;width:297mm;height:210mm;background:#061225;color:#f7fbff;font-family:Georgia,"Times New Roman",serif}body{padding:11mm}.sheet{height:188mm;border:1.2mm solid #08c8f5;padding:9mm 15mm;position:relative;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(8,200,245,.16),transparent 48%),#061225}.sheet:before{content:"";position:absolute;inset:3mm;border:.25mm solid rgba(8,200,245,.35);pointer-events:none}.brand{display:flex;justify-content:center;align-items:center;gap:4mm;color:#dff9ff;font:700 11pt Arial,sans-serif;letter-spacing:4px}.brand img{width:18mm;height:18mm;object-fit:contain}.eyebrow{margin:4mm 0 1mm;color:#08c8f5;font:700 9pt Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}.title{font-size:28pt;letter-spacing:2px;margin:2mm 0 3mm;color:#fff}.rule{width:35mm;height:1mm;margin:0 auto 6mm;background:#08c8f5}.copy{font-size:13pt;color:#c5d5e7;margin:3mm 0}.student{font-size:28pt;font-style:italic;color:#fff;border-bottom:.3mm solid rgba(8,200,245,.65);display:inline-block;min-width:150mm;padding:0 8mm 3mm;margin:3mm 0}.course{font:700 16pt Arial,sans-serif;color:#08c8f5;margin:3mm 0}.details{display:flex;justify-content:center;gap:18mm;margin:6mm auto 4mm;font:10pt Arial,sans-serif;color:#d8e6f5}.details strong{display:block;color:#fff;font-size:15pt;margin-top:1mm}.foot{position:absolute;left:18mm;right:18mm;bottom:9mm;font:8pt Arial,sans-serif;color:#a9bfd4;line-height:1.5}.signature{position:absolute;bottom:22mm;left:50%;transform:translateX(-50%);width:58mm;border-top:.25mm solid #8ba8c2;padding-top:2mm;font:9pt Arial,sans-serif;color:#dbe9f6}@media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><main class="sheet"><div class="brand"><img src="${logo}" alt="NEXORA"><span>NEXORA</span></div><div class="eyebrow">Conectando conocimiento, creando oportunidades</div><h1 class="title">CERTIFICADO DE APROBACIÓN</h1><div class="rule"></div><p class="copy">Se reconoce que</p><div class="student">${name}</div><p class="copy">ha completado satisfactoriamente la evaluación correspondiente a</p><div class="course">${area}</div><p class="copy">${safe(levelLabel)} · NEXORA</p><div class="details"><div>RESULTADO<strong>${Number(verified.percent)}%</strong></div><div>FECHA DE APROBACIÓN<strong>${safe(date)}</strong></div><div>ESTADO<strong>APROBADO</strong></div></div><div class="signature">NEXORA · Plataforma educativa</div><div class="foot">Constancia educativa basada en un resultado verificado por el servidor NEXORA. Este documento reconoce el aprendizaje dentro del prototipo y no equivale a un título, licencia profesional ni acreditación oficial.</div></main><script>window.addEventListener("load",()=>setTimeout(()=>{window.focus();window.print()},350));<\/script></body></html>`);
+  printWindow.document.close();
+ }catch(error){
+  printWindow.close();
+  alert(error?.message||"No se pudo verificar el certificado.");
+ }
+};
+
  window.NEXORA_AUTH_STATE={get client(){return nexoraCloud;},get user(){return nexoraCloudUser;}};
 function nexoraStatus(message, type="info") {
  const status=document.getElementById("accountStatusText");
@@ -1368,6 +1416,7 @@ const nexoraOriginalRemoveItem=Storage.prototype.removeItem;
 Storage.prototype.removeItem=function(key){nexoraOriginalRemoveItem.call(this,key);if(this===localStorage&&nexoraStateKeys.includes(String(key)))nexoraQueueSync();};
 async function nexoraLoadCloudState(user){
  nexoraCloudUser=user;
+ await nexoraEnsurePrivacyConsent(user);
  const logout=document.getElementById("nexoraLogout");
  if(logout)logout.hidden=!user;
  if(!user){nexoraStatus("No has iniciado sesión. Tus datos siguen guardados solo en este dispositivo hasta que entres en tu cuenta.");return;}
