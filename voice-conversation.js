@@ -32,6 +32,14 @@
     window.speechSynthesis.speak(utterance);
   }
 
+  function speakCommand(text) {
+    waitingAnswer = true;
+    say(text, () => {
+      waitingAnswer = false;
+      scheduleListening(450);
+    });
+  }
+
   function scheduleListening(delay = 500) {
     clearTimeout(restartTimer);
     if (!active || waitingAnswer || !Recognition) return;
@@ -79,26 +87,25 @@
     if (route) {
       const button = document.querySelector('[data-view="' + route.view + '"]');
       if (!button) {
-        say("Esa sección no está disponible en este momento.", () => scheduleListening(500));
+        speakCommand("Esa sección no está disponible en este momento.");
         return true;
       }
       button.click();
       status.textContent = "Abriendo " + route.names[0] + ".";
-      say("Abriendo " + route.names[0] + ".", () => scheduleListening(450));
+      speakCommand("Abriendo " + route.names[0] + ".");
       return true;
     }
     if (["leer seccion", "leer esta seccion", "leer pantalla", "lee la pagina"].includes(phrase)) {
-      say(readCurrentSection(), () => scheduleListening(500));
+      speakCommand(readCurrentSection());
       return true;
     }
     if (["repetir", "repite", "repetir respuesta"].includes(phrase)) {
       const previous = answer.textContent.trim();
-      say(previous && !/preparando tu respuesta/i.test(previous) ? previous : readCurrentSection(),
-        () => scheduleListening(500));
+      speakCommand(previous && !/preparando tu respuesta/i.test(previous) ? previous : readCurrentSection());
       return true;
     }
     if (["ayuda", "que puedo decir", "comandos"].includes(phrase)) {
-      say("Puedes decir: abrir inicio, abrir explorar, abrir aulas, abrir laboratorio, abrir perfil, abrir accesibilidad, abrir planes, o leer sección.", () => scheduleListening(500));
+      speakCommand("Puedes decir: abrir inicio, abrir explorar, abrir aulas, abrir laboratorio, abrir perfil, abrir accesibilidad, abrir planes, o leer sección.");
       return true;
     }
     if (["detener conversacion", "apagar microfono", "cerrar microfono"].includes(phrase)) {
