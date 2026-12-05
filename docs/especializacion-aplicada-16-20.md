@@ -28,7 +28,7 @@ Cada aula mantiene la secuencia de NEXORA: clase explicada, práctica, reto apli
 
 ## Evaluación y límites
 
-- El banco nuevo contiene 8 preguntas por nivel y área; la evaluación selecciona 4 al azar.
+- El banco contiene 8 preguntas por nivel y área; la evaluación selecciona 4 al azar. Las preguntas de especialización (16–20) cuentan con cuatro alternativas por ítem y banco versión 2.
 - Las respuestas correctas permanecen en el servidor; la función mantiene autenticación JWT y calificación del lado del servidor.
 - Los casos son simulados y educativos. No constituyen asesoría financiera, contable, tributaria, auditoría, certificación profesional ni acreditación estatal.
 - En Tributación se exige verificar período y normativa en fuentes oficiales del SRI. En Inclusión Digital, WCAG 2.2 es una referencia técnica y no una declaración de conformidad.
@@ -38,7 +38,7 @@ Cada aula mantiene la secuencia de NEXORA: clase explicada, práctica, reto apli
 
 - curriculum-profesional-2026.js: contenido de los 25 nuevos niveles.
 - index.html: navegación, desbloqueo progresivo, perfil, progreso y certificados para 20 niveles por área.
-- supabase/functions/nexora-assessments/index.ts: validación de niveles 16–20 sin modificar autenticación.
+- supabase/functions/nexora-assessments/index.ts: progresión secuencial de los niveles 1–20, selección del banco versionado y calificación transaccional.
 - public.nexora_assessment_questions: 200 preguntas nuevas.
 - sw.js: caché PWA v29 y precarga del currículo profesional.
 
