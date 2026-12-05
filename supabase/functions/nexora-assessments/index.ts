@@ -126,7 +126,7 @@ Deno.serve(async (req: Request) => {
     const randomBytes = new Uint8Array(16);
     crypto.getRandomValues(randomBytes);
     const certificateCode = "NX-" + [...randomBytes].map(value => value.toString(16).padStart(2, "0")).join("").toUpperCase();
-    const holderName = String(user.user_metadata?.display_name || "Estudiante NEXORA").trim().slice(0, 80) || "Estudiante NEXORA";
+    const holderName = String(body.holder_name || user.user_metadata?.display_name || "Estudiante NEXORA").replace(/[<>]/g, "").trim().slice(0, 80) || "Estudiante NEXORA";
     const { data: issued, error: issueError } = await admin.from("nexora_certificates").insert({
       certificate_code: certificateCode,
       user_id: user.id,
