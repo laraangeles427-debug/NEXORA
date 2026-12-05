@@ -49,7 +49,7 @@ async function requireNexoraUser(req, res, next) {
       return res.status(401).json({ error: "No se pudo validar tu cuenta." });
     }
     const consentResponse = await fetch(
-      `${SUPABASE_URL}/rest/v1/nexora_privacy_consents?select=user_id&user_id=eq.${encodeURIComponent(user.id)}`,
+      `${SUPABASE_URL}/rest/v1/nexora_privacy_consents?select=user_id&user_id=eq.${encodeURIComponent(user.id)}&policy_version=eq.2026-12-05-v2`,
       {
         headers: { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` },
         signal: AbortSignal.timeout(8000)
