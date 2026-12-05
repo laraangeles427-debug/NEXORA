@@ -12,9 +12,9 @@
   "icons": [
     {
       "src": "./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png",
-      "sizes": "1254x1254",
+      "sizes": "any",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
