@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#030b19">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png?v=2" type="image/png">
+<link rel="icon" href="./nexora-icon.svg?v=3" type="image/png">
 <meta name="description" content="NEXORA: aprende, practica y comparte conocimientos financieros, contables y tributarios.">
 <title>NEXORA | Conectando conocimiento</title>
 <style>
@@ -396,7 +396,7 @@ body{background:var(--nx-black)}
   <div class="update-actions"><button type="button" id="updateAppNow">Actualizar</button><button type="button" class="later" id="updateAppLater">Después</button></div>
 </aside>
 <header class="topbar"><div class="container nav">
-<a href="#inicio" class="brand" aria-label="NEXORA, inicio"><img src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png?v=2" alt="Logotipo oficial de NEXORA" class="brand-logo"></a>
+<a href="#inicio" class="brand" aria-label="NEXORA, inicio"><img src="./nexora-icon.svg?v=3" alt="Logotipo oficial de NEXORA" class="brand-logo"></a>
 <nav class="primary-nav" aria-label="Navegación principal"><button class="active" data-view="inicio">Inicio</button><button data-view="explorar">Explorar NEXORA</button><button data-view="historia">Conocer NEXORA</button><button data-view="nexora">Guía NEXORA</button><button data-view="planes">Planes</button></nav>
 <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú de más funciones" title="Más funciones">☰</button>
 <nav class="navlinks" id="navlinks" aria-label="Más funciones">
@@ -407,7 +407,7 @@ body{background:var(--nx-black)}
   <div class="container hero nexora-hero">
     <div class="hero-copy">
       <div class="hero-kicker"><span class="hero-kicker-dot"></span> PLATAFORMA DE APRENDIZAJE · ECUADOR</div>
-      <img class="hero-logo" src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png?v=2" alt="Logotipo oficial de NEXORA">
+      <img class="hero-logo" src="./nexora-icon.svg?v=3" alt="Logotipo oficial de NEXORA">
       <h1>NEX<span>ORA</span></h1>
       <p class="hero-lead">Conectando conocimiento, <span>creando oportunidades.</span></p>
       <p class="hero-welcome" role="status">Un espacio para aprender, practicar y desarrollar habilidades para la vida.</p>
@@ -2176,7 +2176,7 @@ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition
  function card(title,description,status,earned,kind){const el=document.createElement("article");el.className=(kind==="premium"?"certificate-award premium ":"certificate-award ")+(earned?"available":"locked");const h=document.createElement("h4");h.textContent=title;const p=document.createElement("p");p.textContent=description;const st=document.createElement("div");st.className="certificate-status "+(earned?"ready":"");st.textContent=status;el.append(h,p,st);return el}
  function certificateDocument({name,subject,level,score,skill,tier="basic",subtitle=""}){
   const date=new Intl.DateTimeFormat("es-EC",{day:"numeric",month:"long",year:"numeric"}).format(new Date());
-  const logoUrl=new URL("./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png?v=2",window.location.href).href;
+  const logoUrl=new URL("./nexora-icon.svg?v=3",window.location.href).href;
   const win=window.open("","_blank");
   if(!win){alert("Tu navegador bloqueó la ventana del certificado. Permite las ventanas emergentes para este sitio e inténtalo otra vez.");return;}
   const labels={basic:"CONSTANCIA DE APROBACIÓN",distinction:"DISTINCIÓN DE ÁREA",premium:"RECONOCIMIENTO INTEGRAL"};
