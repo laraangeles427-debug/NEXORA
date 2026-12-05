@@ -50,7 +50,7 @@ Deno.serve(async (req: Request) => {
   // elimina exclusivamente las filas del usuario autenticado y vuelve a intentarlo.
   let deletion = await admin.auth.admin.deleteUser(user.id);
   if (deletion.error) {
-    const tables = ["nexora_assessment_sessions", "nexora_assessment_attempts", "nexora_leaderboard", "nexora_user_state"];
+    const tables = ["nexora_assessment_sessions", "nexora_assessment_attempts", "nexora_leaderboard", "nexora_user_state", "nexora_privacy_consents"];
     for (const table of tables) {
       const { error } = await admin.from(table).delete().eq("user_id", user.id);
       if (error) {
