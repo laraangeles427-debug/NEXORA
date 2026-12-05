@@ -116,7 +116,17 @@ app.post("/api/chat", requireNexoraUser, ipChatLimiter, userChatLimiter, async (
     return res.json({ answer: response.output_text || "No pude elaborar una respuesta. Reformula tu pregunta." });
   } catch (error) {
     console.error("NEXORA AI request failed:", error.message);
-    return res.status(500).json({ error: "NEXORA no pudo responder. Inténtalo de nuevo." });
+    const apiStatus = Number(error?.status || error?.statusCode || 0);
+    const apiCode = String(error?.code || "");
+    if (apiStatus === 429 && (apiCode === "insufficient_quota" || /no credits remaining|quota/i.test(error?.message || ""))) {
+      return res.status(503).json({
+        error: "El asistente de NEXORA está temporalmente sin saldo de API. La plataforma sigue disponible; el administrador debe revisar la facturación de OpenAI para reactivar las respuestas."
+      });
+    }
+    if (apiStatus === 401) {
+      return res.status(503).json({ error: "La conexión segura del asistente necesita revisión. El administrador debe verificar la clave de API." });
+    }
+    return res.status(500).json({ error: "NEXORA tuvo un problema al generar la respuesta. Inténtalo nuevamente en unos minutos." });
   }
 });
 
