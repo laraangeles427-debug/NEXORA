@@ -49,7 +49,7 @@ Aunque se actualizaron la función del servidor, el flujo de certificados, el re
 
 ## Validación y pruebas
 
-Ejecuta `npm test` para comprobar sintaxis de scripts, destinos de navegación, estructura curricular, voz, emisión/verificación de constancias, protección del asistente y controles de privacidad. Las pruebas de base de datos y las pruebas manuales de dispositivos se describen en `docs/plan-validacion-qa.md`.
+Ejecuta `npm test` para comprobar sintaxis de scripts, destinos de navegación, estructura curricular, voz, emisión/verificación de constancias, protección del asistente y controles de privacidad. Las pruebas de base de datos y las pruebas manuales de dispositivos se describen en `docs/plan-validacion-qa.md`. La estimación por etapas de OpenAI, Supabase y Render está en `docs/estimacion-costos-infraestructura.md`.
 
 ## Arquitectura del prototipo
 
