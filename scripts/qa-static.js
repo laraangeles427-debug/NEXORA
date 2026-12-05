@@ -112,6 +112,10 @@ check("Tax practice checks RUC, activity and current SRI rules", html.includes("
 check("Technology and inclusion practices test safe and accessible use", html.includes("comprobar el dominio, el origen y los permisos solicitados") && html.includes("probar distintas formas de acceso y comprensión"));
 check("Progress summary accurately describes five areas and 100 levels", html.includes("20 en cada una de las cinco áreas") && !html.includes("base inicial de aprendizaje en las tres primeras áreas"));
 
+
+check("Generated practical challenges use defined area-specific distractors", html.includes("const challengeOptions=[action,wrong.action,wrong.outcome]") && !html.includes("const challengeOptions=[action,weakAction"));
+check("All generated curriculum lessons escape untrusted text", html.includes("escapeHtml(concept)") && html.includes("escapeHtml(action)") && html.includes("escapeHtml(scenario)") && html.includes("escapeHtml(example)") && html.includes("escapeHtml(outcome)"));
+
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
   console.log((item.ok ? "PASS" : "FAIL") + " · " + item.name + (item.detail ? " — " + item.detail : ""));
