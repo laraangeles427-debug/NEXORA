@@ -12,13 +12,13 @@
   "icons": [
     {
       "src": "./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png",
-      "sizes": "any",
+      "sizes": "1254x1254",
       "type": "image/png",
       "purpose": "any"
     },
     {
       "src": "./nexora-app-icon.svg",
-      "sizes": "512x512",
+      "sizes": "192x192 512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
