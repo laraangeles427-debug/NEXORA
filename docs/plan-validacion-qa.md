@@ -17,6 +17,7 @@
 - [ ] Crear una cuenta de prueba con un alias, correo de prueba y contraseña que cumpla los requisitos.
 - [ ] Confirmar que el formulario impide continuar sin aceptar el aviso y declarar autorización de uso.
 - [ ] Verificar que se registra una fila propia en `nexora_privacy_consents`.
+- [ ] Con una cuenta anterior sin consentimiento, comprobar que la app muestra el aviso y bloquea navegación y evaluaciones hasta aceptar.
 - [ ] Confirmar que una cuenta no puede leer el consentimiento de otra.
 - [ ] Probar inicio de sesión, cierre de sesión y recuperación de sesión.
 - [ ] Con una cuenta desechable, probar la eliminación de cuenta y comprobar que desaparecen Auth, progreso, intentos, clasificación y consentimiento.
