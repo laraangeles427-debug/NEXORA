@@ -1,0 +1,43 @@
+name: Generate NEXORA PWA icons
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "nexora-app-icon.svg"
+      - ".github/workflows/generate-pwa-icons.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-icons:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install SVG renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+
+      - name: Render install icons
+        run: |
+          rsvg-convert -w 192 -h 192 nexora-app-icon.svg -o nexora-icon-192.png
+          rsvg-convert -w 512 -h 512 nexora-app-icon.svg -o nexora-icon-512.png
+          file nexora-icon-192.png nexora-icon-512.png
+
+      - name: Commit generated icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nexora-icon-192.png nexora-icon-512.png
+          if git diff --cached --quiet; then
+            echo "Icons are already current."
+            exit 0
+          fi
+          git commit -m "Generate NEXORA PWA PNG icons"
+          git push
