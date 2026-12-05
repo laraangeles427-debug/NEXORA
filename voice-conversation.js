@@ -10,6 +10,7 @@
   const ask = $("nexoraAsk");
   const answer = $("nexoraAnswer");
   const status = $("voiceStatus");
+  const modeStatus = $("voiceModeStatus");
   if (!toggle || !listen || !question || !ask || !answer || !status) return;
 
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -59,9 +60,13 @@
     const parts = [...activeView.querySelectorAll("h1,h2,h3,p")]
       .map(node => node.textContent.trim())
       .filter(Boolean);
-    const text = (heading ? heading.textContent.trim() + ". " : "") +
-      parts.filter((part, index) => index === 0 || part !== heading?.textContent.trim()).join(". ");
-    return text.slice(0, 1500) || "Esta sección todavía no tiene texto para leer.";
+    const controls = [...activeView.querySelectorAll("button,a,[role=button],label")]
+      .filter(node => !node.hidden && node.getAttribute("aria-hidden") !== "true")
+      .map(node => (node.getAttribute("aria-label") || node.textContent || "").trim())
+      .filter(Boolean);
+    const unique = [...new Set([...parts, ...controls])];
+    const text = (heading ? heading.textContent.trim() + ". " : "") + unique.join(". ");
+    return text.slice(0, 2200) || "Esta sección todavía no tiene texto para leer.";
   }
 
   function handleVoiceCommand(transcript) {
@@ -127,6 +132,7 @@
     if (["detener conversacion", "apagar microfono", "cerrar microfono"].includes(phrase)) {
       stopListening();
       status.textContent = "Micrófono apagado.";
+      if (modeStatus) modeStatus.textContent = "Modo de voz desactivado. Puedes seguir utilizando NEXORA con teclado, lector de pantalla o texto.";
       say("He apagado el micrófono.");
       return true;
     }
@@ -198,6 +204,7 @@
     if (!Recognition) {
       active = false;
       status.textContent = "Este navegador no admite reconocimiento de voz. Prueba Chrome actualizado o usa el dictado del dispositivo.";
+      if (modeStatus) modeStatus.textContent = status.textContent;
       say(status.textContent);
       return;
     }
@@ -235,6 +242,7 @@
       try { localStorage.setItem("nexora-voice-mode", "on"); } catch (_) {}
       toggle.textContent = "Desactivar modo de voz";
       toggle.setAttribute("aria-pressed", "true");
+      if (modeStatus) modeStatus.textContent = "Modo de voz activado. Habla después de escuchar la bienvenida. NEXORA responderá en voz alta y volverá a escucharte.";
       const panel = $("voicePanel");
       if (panel) panel.hidden = false;
       toggle.setAttribute("aria-expanded", "true");
@@ -280,6 +288,7 @@
   } else if (storedOn()) {
     toggle.textContent = "Desactivar modo de voz";
     toggle.setAttribute("aria-pressed", "true");
-    status.textContent = "Modo de voz guardado. Si el micrófono no se inicia solo, activa la conversación con el botón de voz.";
+    status.textContent = "Modo de voz preparado. Pulsa Activar modo de voz para conceder el permiso del micrófono e iniciar la conversación.";
+    if (modeStatus) modeStatus.textContent = "Modo de voz preparado. Para comenzar, pulsa Activar modo de voz y permite el acceso al micrófono.";
   }
 })();
