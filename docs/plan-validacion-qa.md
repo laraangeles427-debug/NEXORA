@@ -57,7 +57,7 @@ Probar al menos en anchos de 320, 360, 390, 430 y 768 px, en Android y iOS cuand
 - [ ] Formularios, botones y controles táctiles con tamaño cómodo.
 - [ ] Tarjetas y gráficos legibles; tablas con alternativa de desplazamiento.
 - [ ] Teclado externo, foco visible, lector de pantalla y texto ampliado.
-- [ ] Contraste, subtítulos/transcripciones, lectura sintetizada, dictado, comandos de navegación por voz y movimiento reducido.
+- [ ] Contraste, subtítulos/transcripciones, lectura sintetizada, dictado, comandos de navegación por voz y movimiento reducido.\n- [ ] Con permiso de micrófono concedido tras una acción inicial, probar comandos para abrir las cinco áreas, perfil, aulas y accesibilidad.\n- [ ] Probar «leer sección», «repetir», «ayuda» y «detener conversación»; confirmar que la síntesis no se interrumpe por el reconocimiento.\n- [ ] Confirmar que si el navegador no admite reconocimiento de voz existe alternativa por teclado/dictado y que el aviso de procesamiento de audio es visible.
 - [ ] Instalación PWA, actualización y comportamiento sin conexión limitado.
 
 ## 5. Seguridad y operación
