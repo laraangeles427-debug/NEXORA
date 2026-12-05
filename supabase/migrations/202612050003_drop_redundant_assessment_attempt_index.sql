@@ -1,0 +1,1 @@
+DROP INDEX IF EXISTS public.nexora_assessment_attempts_user_request_unique;
