@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#030b19">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./nexora-icon.svg?v=3" type="image/png">
+<link rel="icon" href="./nexora-icon.svg?v=4" type="image/svg+xml">
 <meta name="description" content="NEXORA: aprende, practica y comparte conocimientos financieros, contables y tributarios.">
 <title>NEXORA | Conectando conocimiento</title>
 <style>
@@ -267,6 +267,15 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .nx-roadmap-status{font-size:.72rem!important;margin:10px 0 0!important;color:#9db0c6!important}
 .nx-roadmap-note{font-size:.78rem;color:var(--muted);margin:16px 2px 0;line-height:1.55}
 @media(max-width:720px){.nx-roadmap-list{grid-template-columns:1fr}.nx-roadmap-panel>summary{padding:17px}.nx-roadmap-content{padding:0 14px 16px}}
+
+/* Identidad de marca alineada con el folleto oficial */
+.brand-wordmark{display:flex;flex-direction:column;gap:4px;line-height:1.05;white-space:nowrap}
+.brand-wordmark .brand-name{font-size:1.42rem;letter-spacing:.025em;color:#0089d1;line-height:1}
+.brand-wordmark .brand-name em{color:#70e3f4;font-style:normal}
+.brand-wordmark .brand-name b:last-child{color:#f8f8f8}
+.brand-wordmark small{font-size:.56rem;line-height:1.25;letter-spacing:.015em;color:#f8f8f8}
+@media(max-width:600px){.brand-wordmark .brand-name{font-size:1.12rem}.brand-wordmark small{font-size:.48rem}.brand{gap:7px}}
+
 </style>
 <style>
 .reward-center{position:relative;overflow:hidden;margin:22px 0;border-color:rgba(8,200,245,.34);background:radial-gradient(circle at 92% 0,rgba(8,200,245,.13),transparent 34%),linear-gradient(145deg,#0b1d35,#061326)}
@@ -396,7 +405,7 @@ body{background:var(--nx-black)}
   <div class="update-actions"><button type="button" id="updateAppNow">Actualizar</button><button type="button" class="later" id="updateAppLater">Después</button></div>
 </aside>
 <header class="topbar"><div class="container nav">
-<a href="#inicio" class="brand" aria-label="NEXORA, inicio"><img src="./nexora-icon.svg?v=3" alt="Logotipo oficial de NEXORA" class="brand-logo"></a>
+<a href="#inicio" class="brand" aria-label="NEXORA, inicio"><img src="./nexora-icon.svg?v=4" alt="Símbolo oficial de NEXORA" class="brand-logo"><span class="brand-wordmark"><span class="brand-name"><b>Nex</b><em>o</em><b>ra</b></span><small>Conectando conocimiento,<br>creando oportunidades.</small></span></a>
 <nav class="primary-nav" aria-label="Navegación principal"><button class="active" data-view="inicio">Inicio</button><button data-view="explorar">Explorar NEXORA</button><button data-view="historia">Conocer NEXORA</button><button data-view="nexora">Guía NEXORA</button><button data-view="planes">Planes</button></nav>
 <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú de más funciones" title="Más funciones">☰</button>
 <nav class="navlinks" id="navlinks" aria-label="Más funciones">
