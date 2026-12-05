@@ -1512,7 +1512,7 @@ if(!nexoraCloud){
    if(data?.error)throw new Error(data.error);
    nexoraCloudUser=null;
    try{await nexoraCloud.auth.signOut();}catch(_){}
-   ["nexora-profile-v1","nexora-profile-activity-v1","nexora-learning-progress-v1","nexora-daily-money-v1"].forEach(k=>{try{localStorage.removeItem(k);}catch(_){}});
+   ["nexora-profile-v1","nexora-profile-activity-v1","nexora-learning-progress-v1","nexora-daily-money-v1","nexora-voice-mode"].forEach(k=>{try{localStorage.removeItem(k);}catch(_){}});
    status.textContent="La cuenta y los datos asociados se eliminaron. Puedes cerrar esta página.";
    button.hidden=true;
    window.dispatchEvent(new Event("nexora:auth-ready"));
