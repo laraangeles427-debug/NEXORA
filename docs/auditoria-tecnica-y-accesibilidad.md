@@ -59,14 +59,14 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 - La clave de servicio se usa únicamente en el backend.
 - Límites configurados: 12 solicitudes por usuario y 30 por IP cada 15 minutos.
 - Límite de entrada 4.000 caracteres y salida 650 tokens; timeout 25 segundos.
-- Modelo: GPT-4.1 mini.
+- Modelo: GPT-5.4 mini.
 - El despliegue de Render y sus variables privadas requieren conexión al panel de Render; no se afirma que estén configurados hasta comprobar el servicio.
 
 ## Hallazgos pendientes en el panel de Supabase
 
 La revisión de seguridad, rendimiento y salud devuelve un único aviso de configuración:
 
-- **Protección contra contraseñas filtradas desactivada.** Activar desde Supabase Auth si el plan lo permite.
+- **Protección contra contraseñas filtradas desactivada.** La organización NEXORA está en el plan Free. La función requiere Supabase Pro o superior; el precio público actual de Pro es USD 25/mes. No se recomienda el upgrade para el prototipo sin decisión de la institución/adulto responsable; mientras tanto, configurar requisitos de longitud y complejidad del lado de Auth. Fuente: https://supabase.com/pricing.
 
 Las políticas de tablas internas de evaluaciones y constancias están explícitamente denegadas a los roles de navegador; por eso su ausencia de acceso directo es intencional. La base de datos no reporta actualmente avisos adicionales de políticas duplicadas ni de evaluación repetida de RLS.
 
