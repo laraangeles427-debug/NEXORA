@@ -102,6 +102,8 @@ check("Currículo tributario con fuentes oficiales", baseCurriculum.includes("ht
 check("Opciones aleatorias con clave de respuesta alineada", assessment.includes("shuffle(options.map") && assessment.includes("order.findIndex") && assessment.includes("answerKeys.push(answerIndex)"));
 check("Aviso de privacidad v3 con derechos y reglas para adolescentes", html.includes('NEXORA_PRIVACY_VERSION="2026-12-05-v3"') && html.includes("acceso, rectificación y actualización") && html.includes("desde los 15 años") && html.includes("canal oficial de contacto"));
 
+check("Informe de evaluación protegido contra HTML inyectado", html.includes("report.replaceChildren()") && html.includes("makeReportText") && !html.includes("report.innerHTML="));
+
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
   console.log((item.ok ? "PASS" : "FAIL") + " · " + item.name + (item.detail ? " — " + item.detail : ""));
