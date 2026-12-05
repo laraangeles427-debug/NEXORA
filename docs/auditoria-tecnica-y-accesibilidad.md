@@ -93,9 +93,16 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 - Se corrigió un mensaje de progreso que todavía hablaba de «las tres primeras áreas»; ahora describe las cinco áreas y los 100 niveles.
 - La mejora está comprobada por regresión estática, pero la calidad pedagógica final todavía requiere revisión docente y pruebas con estudiantes.
 
+## Corrección de generación de retos — 05-12-2026
+
+- La revisión posterior a la mejora de distractores detectó una referencia residual a `weakAction`, una variable que ya no existía. Podía interrumpir la construcción de los retos prácticos al cargar las rutas.
+- Se sustituyó por los distractores específicos del área (`wrong.action` y `wrong.outcome`).
+- Se añadieron dos comprobaciones de regresión: referencias definidas en los retos generados y escape de contenido curricular antes de insertarlo en el HTML.
+- GitHub Actions run 113: **55/55 comprobaciones estáticas aprobadas**. Esto confirma sintaxis y condiciones estáticas; la interacción real de las 100 rutas aún requiere pruebas de navegador.
+
 ## Pruebas automáticas ejecutadas
 
-- GitHub Actions: **53/53 comprobaciones estáticas aprobadas** tras las mejoras del 05-12-2026 (run 109).
+- GitHub Actions: **55/55 comprobaciones estáticas aprobadas** tras las mejoras del 05-12-2026 (run 109).
 - Se comprobaron sintaxis de los 13 scripts incrustados, scripts externos de voz/PWA/currículo, el verificador público, manifiesto PWA, IDs HTML, navegación, coherencia 5×20, consentimiento v3, emisión/verificación de constancias y seguridad del asistente.
 - También se ejecutó `node --check` sobre `server.js`, `voice-conversation.js` y el script de QA.
 
