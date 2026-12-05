@@ -1,4 +1,4 @@
-const CACHE_NAME = "nexora-shell-v38";
+const CACHE_NAME = "nexora-shell-v39";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,8 +6,7 @@ const APP_SHELL = [
   "./curriculum-profesional-2026.js",
   "./manifest.webmanifest",
   "./voice-conversation.js",
-  "./WhatsApp%20Image%202026-12-04%20at%2022.15.57.jpeg",
-  "./WhatsApp%20Image%202026-12-04%20at%2022.15.57.jpeg?v=2",
+  "./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png",
   "./aula.html",
   "./clase-finanzas.html"
 ];
