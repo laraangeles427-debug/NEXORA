@@ -163,7 +163,7 @@
 | Banco de preguntas | 800 preguntas activas; 8 por área/nivel. |
 | Evaluaciones del servidor | Función desplegada v12: admite niveles 1–20, exige progresión por área y conserva las respuestas enviadas para recuperar entregas repetidas. |
 | Registro de resultados | RPC transaccional `finalize_nexora_assessment`; índice único por usuario/solicitud para impedir duplicados. |
-| Calidad de alternativas | La revisión SQL detectó que los niveles 1–3 y 16–20 tienen preguntas con dos opciones; niveles 4–15 tienen cuatro. La calidad y plausibilidad de distractores requiere revisión y ampliación pedagógica antes de usar certificados como evidencia formal. |
+| Calidad de alternativas | La revisión SQL detectó que los niveles 1–3 y 16–20 tienen preguntas con tres opciones; niveles 4–15 tienen cuatro. La calidad y plausibilidad de distractores requiere revisión y ampliación pedagógica antes de usar certificados como evidencia formal. |
 | Privacidad | Registro con aceptación del aviso y confirmación de autorización para menores; función autenticada de eliminación de cuenta. El aviso aún requiere revisión institucional/jurídica y definir responsable y canal oficial. |
 | Experiencia móvil | Se incorporaron reglas específicas para navegación, tarjetas, formularios, evaluación y perfil en pantallas pequeñas. Falta validar en dispositivos y navegadores reales. |
 | Pruebas | No se afirma certificación integral: falta ejecutar el flujo completo con cuentas de prueba, verificar certificados, sincronización entre dispositivos y accesibilidad con teclado/lector de pantalla. |
