@@ -38,7 +38,7 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 - Las constancias siguen siendo reconocimientos educativos del prototipo, no títulos oficiales ni acreditaciones profesionales.
 
 ### Voz y accesibilidad
-- Se añadieron comandos hablados para abrir Inicio, Explorar, Guía, Aulas, Laboratorio, Comunidad, Accesibilidad, Perfil, Planes, Herramientas y Privacidad.
+- Se añadieron comandos hablados para abrir las cinco áreas formativas, Inicio, Explorar, Guía, Aulas, Laboratorio, Comunidad, Accesibilidad, Perfil, Planes, Herramientas y Privacidad.
 - Se puede pedir que NEXORA lea la sección actual y repita la respuesta.
 - Se añadió una explicación de que el reconocimiento de voz del navegador puede procesar el audio para transcribirlo.
 - Se mantiene lectura sintetizada de respuestas cuando el navegador lo admite.
