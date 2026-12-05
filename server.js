@@ -99,7 +99,7 @@ app.post("/api/chat", requireNexoraUser, ipChatLimiter, userChatLimiter, async (
       return res.status(503).json({ error: "El asistente de IA no está configurado en este momento." });
     }
     const response = await openai.responses.create({
-      model: "gpt-4.1-mini",
+      model: "gpt-5.4-mini",
       instructions:
         "Eres NEXORA, un asistente educativo inclusivo. " +
         "Enseñas educación financiera, contabilidad, tributación, tecnología educativa e inclusión digital. " +
