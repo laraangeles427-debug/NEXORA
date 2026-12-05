@@ -56,6 +56,93 @@ Deno.serve(async (req: Request) => {
     return json({ attempts: attempts || [] });
   }
 
+  if (body.action === "issue_certificate") {
+    const certificateType = String(body.certificate_type || "");
+    const area = String(body.area || "");
+    const level = String(body.level || "");
+    const validAreas = ["finanzas", "contabilidad", "tributacion", "tecnologia", "inclusion"];
+    const routeLevels = [
+      "basico", "intermedio", "avanzado",
+      ...Array.from({ length: 17 }, (_, i) => "nivel_" + String(i + 4).padStart(2, "0")),
+    ];
+    let score = 0;
+    let certificateArea: string | null = null;
+    let certificateLevel: string | null = null;
+
+    if (certificateType === "level") {
+      if (!validAreas.includes(area) || ![...routeLevels, "integrador"].includes(level)) {
+        return json({ error: "Área o nivel no válido para la constancia." }, 400);
+      }
+      const { data: bestAttempt, error: attemptError } = await admin.from("nexora_assessment_attempts")
+        .select("percent,passed").eq("user_id", user.id).eq("area", area).eq("level", level)
+        .eq("passed", true).order("percent", { ascending: false }).limit(1).maybeSingle();
+      if (attemptError) return json({ error: "No se pudo verificar la evaluación aprobada." }, 500);
+      if (!bestAttempt || Number(bestAttempt.percent) < 70) {
+        return json({ error: "No existe una evaluación aprobada registrada para emitir esta constancia." }, 403);
+      }
+      score = Number(bestAttempt.percent);
+      certificateArea = area;
+      certificateLevel = level;
+    } else if (certificateType === "area" || certificateType === "integral") {
+      const areas = certificateType === "area" ? [area] : validAreas;
+      if (certificateType === "area" && !validAreas.includes(area)) {
+        return json({ error: "Área no válida para el reconocimiento." }, 400);
+      }
+      const { data: passedAttempts, error: attemptsError } = await admin.from("nexora_assessment_attempts")
+        .select("area,level,percent").eq("user_id", user.id).eq("passed", true)
+        .in("area", areas).in("level", routeLevels);
+      if (attemptsError) return json({ error: "No se pudo verificar la ruta de aprendizaje." }, 500);
+      const bestByLevel = new Map<string, number>();
+      for (const attempt of passedAttempts || []) {
+        const key = attempt.area + "|" + attempt.level;
+        bestByLevel.set(key, Math.max(bestByLevel.get(key) || 0, Number(attempt.percent) || 0));
+      }
+      const expected = areas.flatMap(item => routeLevels.map(itemLevel => item + "|" + itemLevel));
+      const missing = expected.filter(key => !bestByLevel.has(key) || bestByLevel.get(key)! < 70);
+      if (missing.length) {
+        return json({ error: "Aún faltan niveles aprobados en el servidor para emitir este reconocimiento.", missing_count: missing.length }, 403);
+      }
+      score = Math.round(expected.reduce((sum, key) => sum + (bestByLevel.get(key) || 0), 0) / expected.length);
+      certificateArea = certificateType === "area" ? area : null;
+      certificateLevel = null;
+    } else {
+      return json({ error: "Tipo de constancia no válido." }, 400);
+    }
+
+    let existingQuery = admin.from("nexora_certificates")
+      .select("certificate_code,certificate_type,area,level,score,holder_name,issued_at,revoked_at")
+      .eq("user_id", user.id).eq("certificate_type", certificateType);
+    if (certificateType === "level") existingQuery = existingQuery.eq("area", certificateArea).eq("level", certificateLevel);
+    if (certificateType === "area") existingQuery = existingQuery.eq("area", certificateArea);
+    const { data: existingCertificate, error: existingError } = await existingQuery.maybeSingle();
+    if (existingError) return json({ error: "No se pudo consultar el registro de constancias." }, 500);
+    if (existingCertificate) {
+      return json({
+        certificate: existingCertificate,
+        verification_url: "https://laraangeles427-debug.github.io/NEXORA/verificar.html?code=" + existingCertificate.certificate_code
+      });
+    }
+
+    const randomBytes = new Uint8Array(16);
+    crypto.getRandomValues(randomBytes);
+    const certificateCode = "NX-" + [...randomBytes].map(value => value.toString(16).padStart(2, "0")).join("").toUpperCase();
+    const holderName = String(user.user_metadata?.display_name || "Estudiante NEXORA").trim().slice(0, 80) || "Estudiante NEXORA";
+    const { data: issued, error: issueError } = await admin.from("nexora_certificates").insert({
+      certificate_code: certificateCode,
+      user_id: user.id,
+      certificate_type: certificateType,
+      area: certificateArea,
+      level: certificateLevel,
+      score,
+      holder_name: holderName
+    }).select("certificate_code,certificate_type,area,level,score,holder_name,issued_at,revoked_at").single();
+    if (issueError) return json({ error: "No se pudo registrar la emisión de la constancia." }, 500);
+    return json({
+      certificate: issued,
+      verification_url: "https://laraangeles427-debug.github.io/NEXORA/verificar.html?code=" + issued.certificate_code
+    });
+  }
+
   if (body.action === "start") {
     const area = String(body.area || "");
     const level = String(body.level || "");
