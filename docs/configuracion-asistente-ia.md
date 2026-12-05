@@ -43,10 +43,16 @@ Límites actuales: 30 solicitudes por IP y 12 por usuario cada 15 minutos. El li
 
 ## 4. Presupuesto y facturación
 
-La API de OpenAI se factura por uso y es independiente de una suscripción ChatGPT. Antes de habilitar el asistente a toda la comunidad:
+La API de OpenAI se factura por uso y es independiente de una suscripción ChatGPT. La tarifa pública consultada para `gpt-5.4-mini` es **USD 0,75 por millón de tokens de entrada** y **USD 4,50 por millón de tokens de salida** (tarifa estándar; puede cambiar). Fuente: https://developers.openai.com/api/docs/pricing.
+
+Ejemplo orientativo: una respuesta con 1.000 tokens de entrada y 650 de salida costaría aproximadamente USD 0,003675; 1.000 respuestas similares rondarían USD 3,68. El costo real depende de la longitud del contexto, la respuesta y los precios vigentes.
+
+Las cuentas nuevas de API usan facturación prepaga; la compra inicial mínima indicada por OpenAI es USD 5 y la recarga automática aparece activada por defecto durante la configuración. Para una prueba escolar, revisa y desactiva la recarga automática si no la deseas. La compra de créditos no es reembolsable en general y los créditos prepagados tienen fecha de expiración según las condiciones vigentes. Fuente: https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing.
+
+Antes de habilitar el asistente a toda la comunidad:
 
 - Definir un presupuesto mensual pequeño de prueba.
-- Configurar alertas de consumo y revisar el uso diario.
+- Configurar alertas de consumo y un límite duro de gasto a nivel de proyecto, además de revisar el uso diario. La aplicación no debe tratar un límite de gasto como corte instantáneo: la aplicación del límite puede tener retraso.\n- Abrir la facturación API en https://platform.openai.com/settings/organization/billing/overview.
 - Establecer límites de gasto disponibles en el panel de API.
 - Revisar el costo por modelo y los tokens de entrada/salida antes de cambiar de modelo.
 - No asumir que un límite de uso de la aplicación equivale a un límite de facturación de OpenAI.
