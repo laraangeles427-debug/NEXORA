@@ -117,6 +117,8 @@ check("Generated practical challenges use defined area-specific distractors", ht
 check("All generated curriculum lessons escape untrusted text", html.includes("escapeHtml(concept)") && html.includes("escapeHtml(action)") && html.includes("escapeHtml(scenario)") && html.includes("escapeHtml(example)") && html.includes("escapeHtml(outcome)"));
 check("Menú principal organizado por funciones", html.includes("APRENDIZAJE") && html.includes("EXPERIENCIAS") && html.includes("CUENTA Y RECURSOS") && html.includes('aria-haspopup="true"'));
 check("Menú accesible con cierre por teclado y clic exterior", html.includes('event.key==="Escape"') && html.includes("closeNexoraMenu"));
+check("Etiqueta accesible del menú se mantiene actualizada al navegar", html.includes('setAttribute("aria-label","Abrir menú de secciones y herramientas")') && !html.includes('setAttribute("aria-label","Abrir menú de más funciones")'));
+check("Documentación identifica el aviso de privacidad v3", read("README.md").includes("aviso v3 (05-12-2026)"));
 check("NEXORA Lab identifica correctamente la hoja de ruta", html.includes("NEXORA · PRÓXIMAMENTE") && html.includes("El laboratorio seguirá creciendo.") && html.includes("lab-roadmap-grid") && !html.includes("NEXUS · PRÓXIMAMENTE"));
 check("Las experiencias futuras no se presentan como funciones activas", html.includes("Se mostrarán aquí cuando estén listas para utilizarse.") && html.includes("EN DESARROLLO") && html.includes("EN PLANIFICACIÓN"));
 check("El Lab evita duplicar las misiones de presupuesto y tributación", !html.includes("MISIÓN 04 · EDUCACIÓN FINANCIERA</span><h3>Mi presupuesto</h3>") && !html.includes("MISIÓN 05 · TRIBUTACIÓN</span><h3>Desafío tributario</h3>"));
