@@ -41,6 +41,10 @@ Deno.serve(async (req: Request) => {
   if (authError || !user) return json({ error: "La sesión no es válida. Vuelve a iniciar sesión." }, 401);
 
   const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  const { data: privacyConsent, error: privacyConsentError } = await admin.from("nexora_privacy_consents").select("user_id").eq("user_id", user.id).maybeSingle();
+  if (privacyConsentError) return json({ error: "No se pudo verificar la aceptación del aviso de privacidad." }, 503);
+  if (!privacyConsent) return json({ error: "Antes de continuar, debes aceptar el aviso de privacidad y confirmar la autorización de uso." }, 403);
+
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return json({ error: "Solicitud no válida." }, 400); }
 
