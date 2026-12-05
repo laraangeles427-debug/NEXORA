@@ -1,4 +1,4 @@
-const CACHE_NAME = "nexora-shell-v31";
+const CACHE_NAME = "nexora-shell-v32";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,10 +6,10 @@ const APP_SHELL = [
   "./curriculum-profesional-2026.js",
   "./manifest.webmanifest",
   "./voice-conversation.js",
-  "./nexora-icon.svg",
+  "./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png",
   "./aula.html",
   "./clase-finanzas.html",
-  "./nexora-icon.svg?v=3"
+  "./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png"
 ];
 
 self.addEventListener("install", event => {
