@@ -15,6 +15,12 @@
       "sizes": "any",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./nexora-app-icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
