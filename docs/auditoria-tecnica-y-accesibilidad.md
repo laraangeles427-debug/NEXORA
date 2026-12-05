@@ -73,8 +73,9 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 - Se reconstruyeron los tres niveles iniciales: función del SRI, RUC y RIMPE, con ejemplos sencillos y preguntas de comprobación.
 - Se reorganizaron los niveles 4–15 para avanzar desde comprobantes hacia IVA, renta, retenciones, declaraciones, calendario, servicios del SRI, conciliación y proyecto integrador.
 - Se incorporaron enlaces a páginas oficiales del SRI y referencias fechadas. Las tarifas y obligaciones se presentan con advertencias de verificación por período y tipo de contribuyente.
+- Se renovó el banco de preguntas completo de Tributación: **160 preguntas, 20 niveles y 8 por nivel**. Los 160 enunciados son únicos; no se detectaron opciones con formato inválido ni índices de respuesta fuera del arreglo.
+- Las preguntas de niveles 1–15 están en versión 2 y las de especialización 16–20 en versión 3. Se añadieron casos de RUC, RIMPE, comprobantes, IVA, crédito tributario, renta, retenciones, declaraciones, vencimientos, servicios del SRI, conciliación y verificación normativa.
 - La actualización de contenido no equivale todavía a una revisión pedagógica firmada por un docente o especialista tributario.
-
 ### Protección de datos
 - Se publicó aviso v3 con categorías de datos, finalidades, proveedores, derechos reconocidos, reglas generales para adolescentes y límites del prototipo.
 - Se corrigió el texto de edad: distingue a adolescentes desde 15 años y menores de 15, conforme a la orientación normativa consultada.
