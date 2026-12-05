@@ -16,6 +16,7 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 - Se incorporó un enlace de salto al contenido principal.
 
 ### Evaluaciones
+- El informe de resultados construye el contenido dinámico con nodos DOM y `textContent`; ya no concatena preguntas, habilidades y explicaciones devueltas por el servidor dentro de `innerHTML`.
 - Banco activo: 800 preguntas, 100 grupos área/nivel y ocho preguntas por grupo.
 - Comprobación SQL: cero opciones vacías, cero índices de respuesta correcta fuera del arreglo y cero preguntas vacías.
 - Comprobación SQL adicional: cero prompts duplicados dentro de la misma área/nivel y cero preguntas con opciones repetidas.
@@ -57,6 +58,7 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 
 ### Asistente de IA
 - El servidor ahora exige sesión Supabase válida y consentimiento registrado.
+- La interfaz consulta primero `/health` para distinguir un servidor que tarda en activarse de una configuración incompleta; después realiza la consulta autenticada. Si la API no tiene saldo, el servidor devuelve un mensaje específico y no se presenta como una respuesta normal.
 - La clave de servicio se usa únicamente en el backend.
 - Límites configurados: 12 solicitudes por usuario y 30 por IP cada 15 minutos.
 - Límite de entrada 4.000 caracteres y salida 650 tokens; timeout 25 segundos.
@@ -83,7 +85,7 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 - Se añadió una comprobación de regresión para impedir que se elimine la mezcla de opciones o se desalineen las claves de respuesta.
 \n## Pruebas automáticas ejecutadas
 
-- GitHub Actions: **42/42 comprobaciones estáticas aprobadas** en el corte del 05-12-2026.
+- GitHub Actions: **47/47 comprobaciones estáticas aprobadas** en el corte del 05-12-2026.
 - Se comprobaron sintaxis de los 13 scripts incrustados, scripts externos de voz/PWA/currículo, el verificador público, manifiesto PWA, IDs HTML, navegación, coherencia 5×20, consentimiento v3, emisión/verificación de constancias y seguridad del asistente.
 - También se ejecutó `node --check` sobre `server.js`, `voice-conversation.js` y el script de QA.
 
@@ -113,6 +115,11 @@ Las políticas de tablas internas de evaluaciones y constancias están explícit
 | Protección de contraseñas filtradas | Pendiente en configuración de Supabase |
 | Revisión pedagógica | Pendiente con docentes de las cinco áreas |
 | Auditoría de seguridad independiente | Pendiente antes de un lanzamiento público |
+
+
+## Plan de mejora integral: diez prioridades
+
+El registro detallado y el criterio de cierre de las diez prioridades se encuentran en `docs/plan-mejora-integral-10-prioridades.md`. La puntuación anterior de madurez no se convierte automáticamente en 10/10 por incorporar cambios: se recalculará después de pruebas funcionales autenticadas y validaciones independientes.
 
 ## Criterio de liberación
 
