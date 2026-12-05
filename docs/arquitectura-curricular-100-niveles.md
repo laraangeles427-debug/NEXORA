@@ -1,4 +1,4 @@
-# Arquitectura curricular NEXORA: 5 áreas × 15 niveles
+# Arquitectura curricular NEXORA: 5 áreas × 20 niveles
 
 > Documento de diseño curricular interno. Define la ruta curricular de 100 niveles: 20 por cada una de las cinco áreas. Los niveles 1–15 forman la ruta inicial y los niveles 16–20 corresponden a especialización aplicada. La existencia de contenidos y preguntas en el repositorio no equivale por sí sola a validación pedagógica, docente, funcional o de accesibilidad.
 
@@ -143,10 +143,10 @@
 | Componente | Estado en la versión curricular 2026 |
 |---|---|
 | Educación Financiera | 20 niveles con clase, ejemplo, práctica, reto aplicado y banco de evaluación. |
-| Contabilidad | 15 niveles con clase, ejemplo, práctica, reto aplicado y banco de evaluación. |
-| Tributación | 15 niveles con clase, ejemplos y ejercicios. Las tarifas, porcentajes y plazos están fechados y vinculados a fuentes oficiales del SRI; deben reconfirmarse al cambiar el periodo o la normativa. |
-| Tecnología Educativa | 15 niveles con clase, práctica, reto y evaluación; incorpora referencias 2026 de ciberseguridad y protección de datos. |
-| Inclusión Digital | 15 niveles con clase, práctica, reto y evaluación; incorpora referencias ecuatorianas de acceso a información y comunicación y WCAG 2.2 como referencia técnica. |
+| Contabilidad | 20 niveles: 15 de ruta inicial y 5 de especialización aplicada, con banco de evaluación. |
+| Tributación | 20 niveles: 15 de ruta inicial y 5 de especialización aplicada. Las tarifas, porcentajes y plazos están fechados y vinculados a fuentes oficiales del SRI; deben reconfirmarse al cambiar el periodo o la normativa. |
+| Tecnología Educativa | 20 niveles: 15 de ruta inicial y 5 de especialización aplicada; incorpora referencias de ciberseguridad y protección de datos. |
+| Inclusión Digital | 20 niveles: 15 de ruta inicial y 5 de especialización aplicada; incorpora referencias ecuatorianas de acceso a información y comunicación y WCAG 2.2 como referencia técnica. |
 | Cobertura curricular | 100 niveles definidos: 20 por cada una de las cinco áreas (15 de ruta inicial y 5 de especialización). |
 | Banco de evaluaciones | 800 preguntas activas comprobadas en la base de datos: ocho por cada combinación área/nivel de los 100 niveles. |
 | NEXORA Access | Espacio transversal de preferencias y accesibilidad; no es un área curricular. |
