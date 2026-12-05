@@ -26,7 +26,7 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 - Se conservaron las políticas propias existentes para estado de usuario, consentimiento y clasificación voluntaria.
 - Se eliminaron políticas RLS duplicadas y se optimizó la evaluación de `auth.uid()`.
 - La clasificación muestra únicamente registros con participación voluntaria.
-- El consentimiento se verifica también en servidor antes de iniciar evaluaciones y usar el asistente. La versión v2 del aviso informa el procesamiento de texto por OpenAI y exige una nueva aceptación a cuentas con consentimiento anterior.
+- El consentimiento se verifica también en servidor antes de iniciar evaluaciones y usar el asistente. La versión v2 del aviso informa el procesamiento de texto por OpenAI y el reconocimiento de voz del navegador; exige una nueva aceptación a cuentas con consentimiento anterior, verificada tanto por la interfaz como por los servicios. La versión v2 del aviso informa el procesamiento de texto por OpenAI y exige una nueva aceptación a cuentas con consentimiento anterior.
 - La función de eliminación de cuenta exige autenticación y confirmación.
 - Las tablas de evaluaciones y certificados permanecen inaccesibles a los roles anon/authenticated.
 
@@ -76,7 +76,7 @@ Las políticas de tablas internas de evaluaciones y constancias están explícit
 |---|---|
 | Coherencia curricular 5×20 | Corregida en interfaz y documentación; requiere recorrido visual |
 | Banco 800 / 100 grupos / 8 ítems | Verificado estructuralmente por SQL |
-| Selección aleatoria de 6 ítems | Implementada en Edge Function v17; falta prueba autenticada real de extremo a extremo |
+| Selección aleatoria de 6 ítems | Implementada en Edge Function v18; falta prueba autenticada real de extremo a extremo |
 | RLS de datos personales | Políticas propias conservadas; falta prueba con dos cuentas independientes |
 | Emisión y verificación de constancias | Código y funciones desplegados; tabla sin constancias emitidas en el momento de la revisión |
 | Navegación por voz | Comandos implementados; falta prueba con hablantes y navegadores reales |
