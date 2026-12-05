@@ -1330,7 +1330,7 @@ async function nexoraEnsurePrivacyConsent(user){
   return;
  }else{
   const meta=user.user_metadata||{};
-  if(meta.privacy_notice_version&&meta.privacy_consent_at&&meta.age_authorization_confirmed===true){
+  if(meta.privacy_notice_version===NEXORA_PRIVACY_VERSION&&meta.privacy_consent_at&&meta.age_authorization_confirmed===true){
    const {error:insertError}=await nexoraCloud.from("nexora_privacy_consents").insert({
     user_id:user.id,
     policy_version:NEXORA_PRIVACY_VERSION,
