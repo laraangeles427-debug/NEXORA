@@ -6,7 +6,7 @@
 
 | N.º | Prioridad | Trabajo aplicado | Estado real | Evidencia o condición de cierre |
 |---:|---|---|---|---|
-| 1 | Calidad y secuencia de Tributación | Se reescribieron los niveles iniciales sobre SRI, RUC y RIMPE y se reorganizaron los niveles 4–15. Se añadieron fuentes oficiales, ejemplos sencillos y advertencias por período y tipo de contribuyente. También se renovaron las 160 preguntas de Tributación (20 niveles × 8), con 160 enunciados únicos y validación SQL de opciones e índices correctos. | **Implementado en código y base de datos; revisión docente pendiente** | Recorrido de los 15 niveles y validación firmada por docente/especialista tributario. |
+| 1 | Calidad y secuencia de Tributación | Se reescribieron los niveles iniciales sobre SRI, RUC y RIMPE y se reorganizaron los niveles 4–15. Se añadieron fuentes oficiales, ejemplos sencillos y advertencias por período y tipo de contribuyente. También se renovaron las 160 preguntas de Tributación (20 niveles × 8), con 160 enunciados únicos y validación SQL de opciones e índices correctos. En las prácticas de clase se añadieron errores frecuentes diferenciados para Finanzas, Contabilidad, Tributación, Tecnología e Inclusión, evitando reutilizar un mismo distractor genérico para todas las áreas. | **Implementado en código y base de datos; revisión docente pendiente** | Recorrido de los 15 niveles y validación firmada por docente/especialista tributario. |
 | 2 | Protección de datos y estudiantes | Aviso v3: categorías, finalidades, proveedores, derechos, reglas para adolescentes, limitaciones y bloqueos previos a lanzamiento. Se actualizó la versión exigida por la interfaz, API y evaluaciones. | **Mejorado; cierre legal pendiente** | Definir responsable, canal de derechos, conservación, transferencias y respuesta a incidentes; revisión jurídica e institucional. |
 | 3 | Integridad de evaluaciones | Se confirmó la mezcla de opciones en servidor y el ajuste de la clave correcta. Se añadió prueba de regresión para impedir que se pierda esa correspondencia. | **Implementado y comprobado estáticamente** | Pruebas autenticadas de inicio, respuesta, calificación, repetición y progresión con cuentas de prueba. |
 | 4 | Seguridad de contenido dinámico | El informe de evaluación dejó de concatenar prompts, explicaciones y habilidades del servidor dentro de `innerHTML`; ahora utiliza nodos DOM y `textContent`. | **Corrección aplicada** | Revisión de los demás puntos de inserción HTML, pruebas de entradas hostiles y auditoría de seguridad independiente. |
@@ -25,12 +25,13 @@ Una comprobación automática aprobada demuestra que una condición de código s
 
 ## Evidencia ya disponible en esta revisión
 
-- GitHub Actions: 47/47 comprobaciones estáticas aprobadas.
+- GitHub Actions: 53/53 comprobaciones estáticas aprobadas (run 109, commit f750738cb222f2f9ae1d7dcbc0da68c2cfc07d2b).
 - Currículo de Tributación reorganizado y enlazado a fuentes oficiales del SRI.
 - Aviso de privacidad v3 conectado a la versión exigida por interfaz, backend y evaluaciones.
 - Opciones de examen mezcladas en servidor con la clave correcta reubicada de forma coherente.
 - Informe de evaluación renderizado sin insertar contenido dinámico del servidor mediante `innerHTML`.
 - Prevalidación de disponibilidad del asistente antes de enviar una consulta.
+- Prácticas de clase con distractores específicos por área y corrección del mensaje de progreso de las cinco áreas.
 
 ## Lo que no se debe afirmar todavía
 
