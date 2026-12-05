@@ -1,4 +1,4 @@
-/* NEXORA · Currículo de 75 niveles. Revisión normativa: 03-12-2026. */
+/* NEXORA · Currículo base: niveles 1–15 en cinco áreas. Especialización 16–20 en archivo complementario. Revisión: 05-12-2026. */
 window.NEXORA_CURRICULA_2026 = {
   "finanzas": [
     [
