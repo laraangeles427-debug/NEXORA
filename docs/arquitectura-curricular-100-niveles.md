@@ -161,7 +161,7 @@
 |---|---|
 | Ruta curricular | 100 niveles definidos: 20 por área. |
 | Banco de preguntas | 800 preguntas activas; 8 por área/nivel. |
-| Evaluaciones del servidor | Función desplegada v13: admite niveles 1–20, exige progresión por área y conserva las respuestas enviadas para recuperar entregas repetidas. |
+| Evaluaciones del servidor | Función desplegada v14: admite niveles 1–20, exige progresión por área y conserva las respuestas enviadas para recuperar entregas repetidas. |
 | Registro de resultados | RPC transaccional `finalize_nexora_assessment`; índice único por usuario/solicitud para impedir duplicados. |
 | Calidad de alternativas | La revisión SQL detectó que los niveles 1–3 tienen tres opciones y los niveles 4–20 tienen cuatro. Las 200 preguntas de especialización se actualizaron a la versión 2 con distractores diferenciados por área y competencia. Las 200 preguntas de niveles 16–20 ahora ofrecen cuatro alternativas con distractores diferenciados por área y competencia (banco versión 2). La calidad y plausibilidad de distractores requiere revisión docente antes de usar certificados como evidencia formal. |
 | Privacidad | Registro con aceptación del aviso y confirmación de autorización para menores; función autenticada de eliminación de cuenta. El aviso aún requiere revisión institucional/jurídica y definir responsable y canal oficial. |
