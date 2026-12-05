@@ -10,7 +10,7 @@ NEXORA es un prototipo de plataforma web educativa que reúne Educación Financi
 
 - **Currículo:** 100 niveles definidos: 20 por cada una de las cinco áreas. Los niveles 1–15 corresponden a formación inicial y los niveles 16–20 a especialización aplicada.
 - **Banco de evaluaciones:** 800 preguntas activas en Supabase, ocho por combinación de área y nivel.
-- **Evaluaciones:** Edge Function `nexora-assessments` desplegada en versión 13. Admite los 20 niveles y verifica en el servidor que cada estudiante apruebe la fase o nivel previo de la misma área.
+- **Evaluaciones:** Edge Function `nexora-assessments` desplegada en versión 14. Admite los 20 niveles y verifica en el servidor que cada estudiante apruebe la fase o nivel previo de la misma área.
 - **Registro de resultados:** la entrega se finaliza mediante una función transaccional de PostgreSQL. La sesión no se marca como enviada si el resultado no se guarda; los reenvíos de la misma entrega recuperan el resultado y no crean intentos duplicados.
 - **Certificados:** la descarga se prepara solo después de consultar un intento aprobado en el servidor. El navegador abre una constancia A4 horizontal que puede imprimirse o guardarse como PDF. No es un título ni una acreditación oficial.
 - **Privacidad:** registro con aceptación de una versión identificada del aviso y confirmación de mayoría de edad o autorización de representante. La aceptación se registra en una tabla con RLS. Se añadió una función autenticada para eliminar la cuenta y los datos asociados.
