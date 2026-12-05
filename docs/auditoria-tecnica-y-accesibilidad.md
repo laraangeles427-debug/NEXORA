@@ -18,6 +18,7 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 ### Evaluaciones
 - Banco activo: 800 preguntas, 100 grupos área/nivel y ocho preguntas por grupo.
 - Comprobación SQL: cero opciones vacías, cero índices de respuesta correcta fuera del arreglo y cero preguntas vacías.
+- Comprobación SQL adicional: cero prompts duplicados dentro de la misma área/nivel y cero preguntas con opciones repetidas.
 - Las evaluaciones ordinarias seleccionan seis preguntas aleatorias de ocho; el integrador inicial selecciona nueve (tres por cada fase).
 - Edge Function `nexora-assessments` v18: progresión secuencial en servidor, sesión con expiración, respuestas correctas no enviadas al navegador y finalización transaccional.
 - Las tablas de preguntas, sesiones e intentos están explícitamente denegadas a roles de navegador; solo las funciones autenticadas utilizan service_role.
@@ -26,7 +27,7 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 - Se conservaron las políticas propias existentes para estado de usuario, consentimiento y clasificación voluntaria.
 - Se eliminaron políticas RLS duplicadas y se optimizó la evaluación de `auth.uid()`.
 - La clasificación muestra únicamente registros con participación voluntaria.
-- El consentimiento se verifica también en servidor antes de iniciar evaluaciones y usar el asistente. La versión v2 del aviso informa el procesamiento de texto por OpenAI y el reconocimiento de voz del navegador; exige una nueva aceptación a cuentas con consentimiento anterior, verificada tanto por la interfaz como por los servicios. La versión v2 del aviso informa el procesamiento de texto por OpenAI y exige una nueva aceptación a cuentas con consentimiento anterior.
+- El consentimiento se verifica también en servidor antes de iniciar evaluaciones y usar el asistente. La versión v2 del aviso informa el procesamiento de texto por OpenAI y el reconocimiento de voz del navegador; exige una nueva aceptación a cuentas con consentimiento anterior, verificada tanto por la interfaz como por los servicios.
 - La función de eliminación de cuenta exige autenticación y confirmación.
 - Las tablas de evaluaciones y certificados permanecen inaccesibles a los roles anon/authenticated.
 
@@ -61,6 +62,14 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 - Límite de entrada 4.000 caracteres y salida 650 tokens; timeout 25 segundos.
 - Modelo: GPT-5.4 mini.
 - El despliegue de Render y sus variables privadas requieren conexión al panel de Render; no se afirma que estén configurados hasta comprobar el servicio.
+
+## Pruebas automáticas ejecutadas
+
+- GitHub Actions: **42/42 comprobaciones estáticas aprobadas** en el corte del 05-12-2026.
+- Se comprobaron sintaxis de los 13 scripts incrustados, scripts externos de voz/PWA/currículo, el verificador público, manifiesto PWA, IDs HTML, navegación, coherencia 5×20, consentimiento v2, emisión/verificación de constancias y seguridad del asistente.
+- También se ejecutó `node --check` sobre `server.js`, `voice-conversation.js` y el script de QA.
+
+Estas comprobaciones no equivalen a pruebas visuales, pruebas de extremo a extremo autenticadas ni auditoría de accesibilidad manual.
 
 ## Hallazgos pendientes en el panel de Supabase
 
