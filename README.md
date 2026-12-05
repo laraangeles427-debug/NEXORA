@@ -56,7 +56,8 @@ Ejecuta `npm test` para comprobar sintaxis de scripts, destinos de navegación, 
 - `index.html`: aplicación principal, interfaz, contenidos y lógica del navegador.
 - `curriculum-2026.js` y `curriculum-profesional-2026.js`: contenidos curriculares de las rutas 1–15 y 16–20.
 - `supabase/functions/nexora-assessments/index.ts`: inicio, progresión, evaluación y recuperación de resultados.
-- `supabase/functions/nexora-account-delete/index.ts`: eliminación autenticada de cuenta.\n- `supabase/functions/nexora-verify-certificate/index.ts` y `verificar.html`: verificación pública de constancias con titular enmascarado.
+- `supabase/functions/nexora-account-delete/index.ts`: eliminación autenticada de cuenta.
+- `supabase/functions/nexora-verify-certificate/index.ts` y `verificar.html`: verificación pública de constancias con titular enmascarado.
 - `supabase/migrations/`: cambios de esquema y funciones transaccionales.
 - `aula.html` y `clase-finanzas.html`: páginas complementarias de aprendizaje.
 - `voice-conversation.js`: interacción de voz continua cuando es compatible.
