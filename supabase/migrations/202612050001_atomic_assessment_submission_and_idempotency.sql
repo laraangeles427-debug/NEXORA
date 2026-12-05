@@ -1,9 +1,6 @@
 ALTER TABLE public.nexora_assessment_sessions
   ADD COLUMN IF NOT EXISTS submitted_answers smallint[];
 
-CREATE UNIQUE INDEX IF NOT EXISTS nexora_assessment_attempts_user_request_unique
-  ON public.nexora_assessment_attempts (user_id, request_id);
-
 CREATE OR REPLACE FUNCTION public.finalize_nexora_assessment(
   p_session_id uuid,
   p_user_id uuid,
