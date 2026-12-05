@@ -2,7 +2,7 @@
 
 **Corte:** 05-12-2026  
 **Servicio:** `server.js` en Render  
-**Modelo configurado:** `gpt-4.1-mini`
+**Modelo configurado:** `gpt-5.4-mini`
 
 ## 1. Variables privadas requeridas
 
