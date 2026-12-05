@@ -41,7 +41,7 @@ Deno.serve(async (req: Request) => {
   if (authError || !user) return json({ error: "La sesión no es válida. Vuelve a iniciar sesión." }, 401);
 
   const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
-  const { data: privacyConsent, error: privacyConsentError } = await admin.from("nexora_privacy_consents").select("user_id").eq("user_id", user.id).maybeSingle();
+  const { data: privacyConsent, error: privacyConsentError } = await admin.from("nexora_privacy_consents").select("policy_version").eq("user_id", user.id).eq("policy_version", "2026-12-05-v2").maybeSingle();
   if (privacyConsentError) return json({ error: "No se pudo verificar la aceptación del aviso de privacidad." }, 503);
   if (!privacyConsent) return json({ error: "Antes de continuar, debes aceptar el aviso de privacidad y confirmar la autorización de uso." }, 403);
 
