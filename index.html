@@ -597,6 +597,25 @@ body{background:var(--nx-black)}
   .nexora-home-shell *, .view { animation:none !important; transition:none !important; }
 }
 </style>
+<style id="nexora-brand-orbit-system-v6">
+/* Marco orbital: aporta profundidad al símbolo sin modificar el logotipo original */
+.nexora-brand-visual{overflow:visible!important}
+.nexora-brand-visual:before,.nexora-brand-visual:after{content:"";position:absolute;inset:7%;border:1px solid rgba(94,220,255,.25);border-radius:50%;pointer-events:none}
+.nexora-brand-visual:before{inset:1%;border-style:dashed;border-color:rgba(112,151,255,.25);transform:rotate(-18deg)}
+.nexora-brand-visual:after{inset:14%;border-color:rgba(255,255,255,.12);box-shadow:0 0 34px rgba(0,195,255,.09),inset 0 0 30px rgba(0,195,255,.06)}
+.brand-orbit{position:absolute;inset:4% 17%;border:1px solid rgba(74,218,255,.42);border-radius:50%;pointer-events:none}
+.brand-orbit-one{transform:rotate(32deg) scaleX(1.16)}
+.brand-orbit-two{transform:rotate(-32deg) scaleX(1.16);border-color:rgba(147,143,255,.32)}
+.brand-node{position:absolute;z-index:2;width:9px;height:9px;border-radius:50%;background:#9df3ff;box-shadow:0 0 0 5px rgba(8,200,245,.1),0 0 18px rgba(8,200,245,.85)}
+.brand-node-one{top:17%;right:18%}.brand-node-two{bottom:22%;left:13%;width:7px;height:7px;background:#a9a4ff;box-shadow:0 0 0 5px rgba(147,143,255,.1),0 0 16px rgba(147,143,255,.75)}.brand-node-three{bottom:12%;right:29%;width:5px;height:5px}
+.brand-signal{position:absolute;z-index:2;color:#b9f5ff;text-shadow:0 0 16px rgba(8,200,245,.9);font-size:1.15rem;pointer-events:none}
+.brand-signal-one{top:13%;left:25%}.brand-signal-two{right:12%;bottom:34%;font-size:1.55rem;color:#a9a4ff}
+.nexora-brand-visual img{position:relative;z-index:1;filter:drop-shadow(0 18px 34px rgba(0,170,255,.22))}
+.brand-visual-caption{z-index:3;text-shadow:0 2px 10px #020817}
+@media(max-width:520px){.brand-orbit{inset:3% 15%}.brand-node{width:7px;height:7px}.brand-signal{font-size:.95rem}}
+@media(prefers-reduced-motion:no-preference){.brand-orbit-one{animation:brandOrbitPulse 12s ease-in-out infinite}.brand-orbit-two{animation:brandOrbitPulse 15s ease-in-out infinite reverse}@keyframes brandOrbitPulse{0%,100%{opacity:.55}50%{opacity:1}}}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido principal</a>
@@ -629,6 +648,13 @@ body{background:var(--nx-black)}
    </div>
    <div class="nexora-brand-visual" aria-label="Logotipo oficial de NEXORA">
     <div class="brand-visual-glow"></div>
+    <div class="brand-orbit brand-orbit-one" aria-hidden="true"></div>
+    <div class="brand-orbit brand-orbit-two" aria-hidden="true"></div>
+    <span class="brand-node brand-node-one" aria-hidden="true"></span>
+    <span class="brand-node brand-node-two" aria-hidden="true"></span>
+    <span class="brand-node brand-node-three" aria-hidden="true"></span>
+    <span class="brand-signal brand-signal-one" aria-hidden="true">✦</span>
+    <span class="brand-signal brand-signal-two" aria-hidden="true">⌁</span>
     <img src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png" alt="Símbolo oficial de NEXORA">
     <span class="brand-visual-caption">NEXORA · CONECTANDO CONOCIMIENTO</span>
    </div>
@@ -1046,7 +1072,7 @@ body{background:var(--nx-black)}
 <aside id="nexoraOfflineNotice" role="status" aria-live="polite" hidden style="position:fixed;z-index:1200;left:50%;bottom:18px;transform:translateX(-50%);width:min(560px,calc(100vw - 28px));padding:11px 16px;border:1px solid rgba(8,200,245,.45);border-radius:13px;background:#06172b;color:#f5f8ff;box-shadow:0 10px 32px #0008;font-size:.86rem;text-align:center">Estás sin conexión. El contenido guardado de NEXORA sigue disponible; el chat, el inicio de sesión y la sincronización necesitan internet.</aside>
 <div class="toolbar" aria-label="Controles rápidos de accesibilidad"><button id="quickTextDown" aria-label="Reducir texto" title="Reducir texto">A−</button><button id="quickTextUp" aria-label="Aumentar texto" title="Aumentar texto">A+</button><button id="quickContrast" aria-label="Cambiar contraste" title="Cambiar contraste">◐</button></div>
 <section class="view" id="view-privacidad"><div class="container page"><span class="eyebrow">Transparencia</span><h2 class="page-title">Privacidad y <span class="accent">datos</span></h2><p class="intro">Aviso provisional para la etapa de prototipo de NEXORA. Debe revisarse y completarse antes de abrir la plataforma al público general.</p><div class="panel"><h3>Qué datos puede utilizar el prototipo</h3><ul><li><strong>Cuenta:</strong> correo electrónico y los datos que escribas en el registro, como nombre para mostrar y área de interés.</li><li><strong>Progreso:</strong> resultados de aprendizaje, evaluaciones, actividad y preferencias guardados en el navegador y, cuando inicias sesión, sincronizados con la cuenta.</li><li><strong>Herramientas de dinero:</strong> los ingresos, gastos y notas que decidas registrar. Utiliza solo ejemplos ficticios; no introduzcas datos bancarios reales.</li><li><strong>Comunidad:</strong> la participación en la clasificación es opcional; el nombre para mostrar y las estadísticas pueden aparecer en la tabla si activas esa opción.</li></ul><h3>Dónde se guardan</h3><p>Parte de la información se guarda en el almacenamiento local del navegador. Si creas una cuenta, la autenticación y la sincronización utilizan servicios de Supabase configurados para el proyecto. Las políticas de acceso de la base de datos limitan los registros personales a su propietario; la clasificación tiene reglas específicas para los participantes que aceptan aparecer.</p><h3>Cómo usar NEXORA con cuidado</h3><ul><li>No compartas contraseñas, números de identidad, direcciones particulares, datos de tarjetas, claves bancarias ni información tributaria confidencial.</li><li>Si eres menor de edad, utiliza el prototipo con conocimiento de tu representante y las indicaciones de tu institución educativa.</li><li>La plataforma es educativa y no reemplaza asesoría contable, financiera o tributaria profesional.</li></ul><h3>Límites actuales</h3><p>El prototipo todavía no cuenta con una función de eliminación de cuenta ni con un procedimiento completo de solicitudes de acceso o eliminación de datos. Antes de un lanzamiento público, el equipo debe definir un canal de contacto oficial, plazos de conservación, procedimientos de eliminación y una política de privacidad completa.</p><p class="notice">Última revisión: 28 de octubre de 2026. Este aviso informa sobre el prototipo; no constituye una política legal definitiva.</p><button class="btn secondary" type="button" data-view="inicio">Volver al inicio</button></div></div></section>
-<section class="app-install-section"><div class="container app-install-inner"><div><span class="nx-kicker">NEXORA CONTIGO</span><h2>Instala NEXORA en tus dispositivos.</h2><p>Accede desde tu celular, tableta o computadora con una experiencia similar a una aplicación.</p><p class="app-install-help" id="installHelp" role="status">Disponible para instalar cuando tu navegador lo permita. Si no aparece la instalación automática, abre el menú del navegador y selecciona «Instalar aplicación» o «Añadir a pantalla de inicio».</p></div><button class="btn" type="button" id="installApp">＋ Instalar NEXORA</button></div></section>
+<section class="app-install-section"><div class="container app-install-inner"><div><span class="nx-kicker">NEXORA CONTIGO</span><h2>Instala NEXORA en tus dispositivos.</h2><p>Accede desde tu celular, tableta o computadora con una experiencia similar a una aplicación.</p><p class="app-install-help" id="installHelp" role="status">Pulsa «Instalar NEXORA». Cuando el navegador habilite la instalación, aparecerá su ventana de confirmación para elegir «Instalar» o «Cancelar».</p></div><button class="btn" type="button" id="installApp">＋ Instalar NEXORA</button></div></section>
 <footer class="footer"><div class="container footer-inner"><span><strong class="accent">NEXORA</strong> · Conectando conocimiento, creando oportunidades.</span><span>Prototipo educativo en desarrollo · <button class="text-button" type="button" data-view="privacidad">Privacidad y datos</button></span></div></footer>
 <script id="nexora-network-status">(function(){const n=document.getElementById("nexoraOfflineNotice");function sync(){if(n)n.hidden=navigator.onLine;}window.addEventListener("online",sync);window.addEventListener("offline",sync);sync();})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1861,7 +1887,7 @@ function installInstructions(){
 if(installButton){
  installButton.addEventListener("click",async()=>{
   if(window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone){updateInstallHelp("NEXORA ya está instalada en este dispositivo.");return;}
-  if(!deferredInstallPrompt){updateInstallHelp(installInstructions());return;}
+  if(!deferredInstallPrompt){updateInstallHelp("El navegador todavía no ha habilitado la instalación directa. Comprueba que estás usando Chrome o Edge actualizado y que NEXORA se abrió desde su dirección HTTPS. Cuando el navegador habilite la instalación, este botón abrirá la confirmación «Instalar» o «Cancelar».");return;}
   const promptEvent=deferredInstallPrompt;
   deferredInstallPrompt=null;
   installButton.disabled=true;
