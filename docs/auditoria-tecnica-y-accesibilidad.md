@@ -1,0 +1,92 @@
+# Auditoría técnica, de producto y accesibilidad — NEXORA
+
+**Fecha de corte:** 05-12-2026  
+**Clasificación:** prototipo avanzado en validación; no es un servicio público plenamente certificado.
+
+## Alcance de esta revisión
+
+Se revisaron el repositorio, scripts, estructura de la base de datos, políticas RLS, funciones Edge, manifiesto PWA y configuración del servidor de IA. Se aplicaron correcciones de código y migraciones. Esta revisión no sustituye pruebas manuales en dispositivos, una auditoría de penetración, una evaluación jurídica ni una validación docente.
+
+## Cambios aplicados
+
+### Producto y coherencia
+- Se corrigieron textos antiguos sobre tres áreas, tres caminos y nueve niveles.
+- Se alineó la navegación y las descripciones con cinco áreas y veinte niveles por área.
+- Se actualizó la descripción curricular del archivo base y la escala de rangos de experiencia.
+- Se incorporó un enlace de salto al contenido principal.
+
+### Evaluaciones
+- Banco activo: 800 preguntas, 100 grupos área/nivel y ocho preguntas por grupo.
+- Comprobación SQL: cero opciones vacías, cero índices de respuesta correcta fuera del arreglo y cero preguntas vacías.
+- Las evaluaciones ordinarias seleccionan seis preguntas aleatorias de ocho; el integrador inicial selecciona nueve (tres por cada fase).
+- Edge Function `nexora-assessments` v17: progresión secuencial en servidor, sesión con expiración, respuestas correctas no enviadas al navegador y finalización transaccional.
+- Las tablas de preguntas, sesiones e intentos están explícitamente denegadas a roles de navegador; solo las funciones autenticadas utilizan service_role.
+
+### Privacidad y base de datos
+- Se conservaron las políticas propias existentes para estado de usuario, consentimiento y clasificación voluntaria.
+- Se eliminaron políticas RLS duplicadas y se optimizó la evaluación de `auth.uid()`.
+- La clasificación muestra únicamente registros con participación voluntaria.
+- El consentimiento se verifica también en servidor antes de iniciar evaluaciones y usar el asistente.
+- La función de eliminación de cuenta exige autenticación y confirmación.
+- Las tablas de evaluaciones y certificados permanecen inaccesibles a los roles anon/authenticated.
+
+### Constancias verificables
+- Se añadió una tabla de constancias con código aleatorio único, titular, tipo, área/nivel, resultado, fecha y estado de revocación.
+- La emisión verifica resultados aprobados desde el servidor.
+- Se añadió una función pública de verificación que devuelve solo datos limitados y el nombre enmascarado.
+- Se añadió `verificar.html` para consultar códigos.
+- Las constancias siguen siendo reconocimientos educativos del prototipo, no títulos oficiales ni acreditaciones profesionales.
+
+### Voz y accesibilidad
+- Se añadieron comandos hablados para abrir Inicio, Explorar, Guía, Aulas, Laboratorio, Comunidad, Accesibilidad, Perfil, Planes, Herramientas y Privacidad.
+- Se puede pedir que NEXORA lea la sección actual y repita la respuesta.
+- Se añadió una explicación de que el reconocimiento de voz del navegador puede procesar el audio para transcribirlo.
+- Se mantiene lectura sintetizada de respuestas cuando el navegador lo admite.
+- Se incorporó enlace para saltar al contenido y objetivos táctiles mínimos en móvil.
+
+**Limitación importante:** el reconocimiento de voz web no está disponible en todos los navegadores y puede depender de servicios del proveedor del navegador. La lectura sintetizada y el reconocimiento de voz son capacidades distintas. La navegación por voz no sustituye compatibilidad con lectores de pantalla, teclado ni controles visibles. No se ha certificado compatibilidad total con NVDA, JAWS, VoiceOver o TalkBack.
+
+### PWA y móvil
+- El manifiesto declara idioma español y orientación flexible.
+- El service worker utiliza caché versionada y ahora incluye la página de verificación.
+- La estrategia de navegación intenta actualizar páginas desde red y usa caché como respaldo.
+- Se ajustaron áreas táctiles y estilos adaptativos.
+
+**Pendiente:** instalación y actualización PWA deben comprobarse en Android/iOS reales, incluidos permisos, modo sin conexión y recuperación de una versión anterior.
+
+### Asistente de IA
+- El servidor ahora exige sesión Supabase válida y consentimiento registrado.
+- La clave de servicio se usa únicamente en el backend.
+- Límites configurados: 12 solicitudes por usuario y 30 por IP cada 15 minutos.
+- Límite de entrada 4.000 caracteres y salida 650 tokens; timeout 25 segundos.
+- Modelo: GPT-4.1 mini.
+- El despliegue de Render y sus variables privadas requieren conexión al panel de Render; no se afirma que estén configurados hasta comprobar el servicio.
+
+## Hallazgos pendientes en el panel de Supabase
+
+La revisión de seguridad, rendimiento y salud devuelve un único aviso de configuración:
+
+- **Protección contra contraseñas filtradas desactivada.** Activar desde Supabase Auth si el plan lo permite.
+
+Las políticas de tablas internas de evaluaciones y constancias están explícitamente denegadas a los roles de navegador; por eso su ausencia de acceso directo es intencional. La base de datos no reporta actualmente avisos adicionales de políticas duplicadas ni de evaluación repetida de RLS.
+
+## Puertas de validación antes de lanzamiento
+
+| Control | Estado |
+|---|---|
+| Coherencia curricular 5×20 | Corregida en interfaz y documentación; requiere recorrido visual |
+| Banco 800 / 100 grupos / 8 ítems | Verificado estructuralmente por SQL |
+| Selección aleatoria de 6 ítems | Implementada en Edge Function v17; falta prueba autenticada real de extremo a extremo |
+| RLS de datos personales | Políticas propias conservadas; falta prueba con dos cuentas independientes |
+| Emisión y verificación de constancias | Código y funciones desplegados; tabla sin constancias emitidas en el momento de la revisión |
+| Navegación por voz | Comandos implementados; falta prueba con hablantes y navegadores reales |
+| WCAG 2.2 AA | No certificado; falta auditoría manual completa y pruebas con personas usuarias |
+| PWA | Manifiesto y service worker actualizados; falta instalación real en dispositivos |
+| IA | Backend endurecido en código; falta configurar/confirmar variables de Render y revisar gasto |
+| Protección de contraseñas filtradas | Pendiente en configuración de Supabase |
+| Revisión pedagógica | Pendiente con docentes de las cinco áreas |
+| Auditoría de seguridad independiente | Pendiente antes de un lanzamiento público |
+
+## Criterio de liberación
+
+NEXORA no debe presentarse como producto internacionalmente certificado hasta completar pruebas funcionales autenticadas, validación pedagógica, auditoría de accesibilidad con tecnologías de apoyo, configuración de seguridad pendiente y revisión de privacidad para menores. El estado correcto de comunicación es **prototipo avanzado en validación**.
