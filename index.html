@@ -277,6 +277,40 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .brand-wordmark small{font-size:.56rem;line-height:1.25;letter-spacing:.015em;color:#f8f8f8}
 @media(max-width:600px){.brand-wordmark .brand-name{font-size:1.12rem}.brand-wordmark small{font-size:.48rem}.brand{gap:7px}}
 
+
+/* NEXORA · Aula inmersiva: jerarquía visual y foco de aprendizaje */
+.lesson-panel.classroom-shell{position:relative;overflow:hidden;background:radial-gradient(ellipse at 92% 4%,rgba(8,200,245,.10),transparent 34%),linear-gradient(155deg,rgba(9,25,48,.98),rgba(5,15,30,.99));border-color:rgba(8,200,245,.22)}
+.classroom-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:22px;margin:22px 0 24px;padding:clamp(20px,3vw,30px);overflow:hidden;border:1px solid rgba(8,200,245,.25);border-radius:20px;background:linear-gradient(110deg,rgba(8,200,245,.12),rgba(8,200,245,.035) 55%,rgba(8,200,245,.08))}
+.classroom-hero:after{content:"";position:absolute;inset:auto -8% -110px 28%;height:190px;background:radial-gradient(ellipse,rgba(8,200,245,.12),transparent 68%);pointer-events:none}
+.classroom-hero-copy{position:relative;z-index:1;max-width:650px}
+.classroom-kicker{display:inline-block;margin-bottom:9px;color:var(--cyan);font-size:.7rem;font-weight:850;letter-spacing:.16em}
+.classroom-hero-copy h4{margin:0 0 9px;font-size:clamp(1.15rem,2.5vw,1.65rem);line-height:1.2;color:#f5fbff}
+.classroom-hero-copy p{max-width:590px;margin:0;color:#c2d2e4;line-height:1.65}
+.classroom-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.classroom-pills span{padding:6px 10px;border:1px solid rgba(8,200,245,.25);border-radius:999px;background:rgba(4,16,32,.52);color:#d9f8ff;font-size:.76rem;font-weight:700}
+.classroom-orbit{position:relative;display:grid;place-items:center;flex:0 0 142px;width:142px;height:142px;margin:0 12px;color:var(--cyan)}
+.classroom-orbit-ring{position:absolute;inset:8px;border:1px solid rgba(8,200,245,.38);border-radius:50%;box-shadow:0 0 34px rgba(8,200,245,.10),inset 0 0 28px rgba(8,200,245,.06)}
+.classroom-orbit-ring:before,.classroom-orbit-ring:after{content:"";position:absolute;border:1px dashed rgba(8,200,245,.25);border-radius:50%;inset:13px}
+.classroom-orbit-ring:after{inset:-7px;transform:rotate(35deg) scaleX(.55)}
+.classroom-orbit-core{display:grid;place-items:center;width:62px;height:62px;border:1px solid rgba(8,200,245,.65);border-radius:19px;background:linear-gradient(145deg,#0a3650,#071629);box-shadow:0 0 28px rgba(8,200,245,.22);font-size:1.15rem;font-weight:900;letter-spacing:.08em}
+.classroom-orbit i,.classroom-orbit b{position:absolute;width:8px;height:8px;border-radius:50%;background:#7ceaff;box-shadow:0 0 12px #08c8f5}
+.classroom-orbit i{top:16px;right:28px}.classroom-orbit b{bottom:20px;left:20px;width:6px;height:6px}
+.classroom-orbit small{position:absolute;bottom:-5px;font-size:.58rem;letter-spacing:.24em;font-weight:800;color:#8caec3}
+.lesson-panel .learning-flow-steps{margin:18px 0 24px;padding:11px 12px;border:1px solid rgba(8,200,245,.16);border-radius:14px;background:rgba(2,12,26,.48)}
+.lesson-panel .learning-flow-steps span{padding:8px 10px;border-radius:9px;transition:background .2s ease,color .2s ease}
+.lesson-panel .learning-flow-steps span.current{background:rgba(8,200,245,.14);color:#a8f0ff;box-shadow:inset 0 0 0 1px rgba(8,200,245,.24)}
+.lesson-panel .lesson-class,.lesson-panel .lesson-extra{margin:18px 0;padding:clamp(18px,2.5vw,26px);border:1px solid rgba(125,166,198,.19);border-radius:17px;background:linear-gradient(145deg,rgba(14,34,58,.86),rgba(7,20,38,.94));box-shadow:0 12px 34px rgba(0,0,0,.12)}
+.lesson-panel .lesson-class h4,.lesson-panel .lesson-extra h4{margin:20px 0 8px;color:#eaf8ff}
+.lesson-panel .lesson-class h4:first-of-type,.lesson-panel .lesson-extra h4:first-of-type{margin-top:12px}
+.lesson-panel .lesson-class p,.lesson-panel .lesson-extra p,.lesson-panel .lesson-class li{color:#c5d5e5;line-height:1.72}
+.lesson-panel .lesson-class .notice{margin-top:18px;padding:14px 16px;border-left:3px solid var(--cyan);border-radius:0 12px 12px 0;background:rgba(8,200,245,.075);color:#d9f3fb}
+.lesson-panel #conceptMapMount,.lesson-panel #practicalChallengeMount{margin-top:22px}
+.lesson-panel #inlineLessonQuiz{margin-top:22px;border-color:rgba(8,200,245,.22);background:rgba(3,15,30,.78)}
+.lesson-panel .lesson-actions{gap:10px;flex-wrap:wrap}
+@media(max-width:640px){.classroom-hero{align-items:flex-start}.classroom-orbit{flex-basis:82px;width:82px;height:82px;margin:8px 0 0}.classroom-orbit-core{width:44px;height:44px;border-radius:14px;font-size:.9rem}.classroom-orbit-ring{inset:4px}.classroom-orbit-ring:before{inset:8px}.classroom-orbit i{top:8px;right:14px}.classroom-orbit b{bottom:12px;left:10px}.classroom-orbit small{font-size:.48rem}.lesson-panel .learning-flow-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
+@media(max-width:420px){.classroom-hero{gap:10px;padding:16px}.classroom-orbit{flex-basis:64px;width:64px;height:64px}.classroom-orbit-core{width:36px;height:36px}.classroom-orbit-ring:after{display:none}}
+@media(prefers-reduced-motion:reduce){.lesson-panel .learning-flow-steps span{transition:none}}
+
 </style>
 <style>
 .reward-center{position:relative;overflow:hidden;margin:22px 0;border-color:rgba(8,200,245,.34);background:radial-gradient(circle at 92% 0,rgba(8,200,245,.13),transparent 34%),linear-gradient(145deg,#0b1d35,#061326)}
@@ -846,12 +880,13 @@ body{background:var(--nx-black)}
 <article class="card"><span class="eyebrow">Nivel 2</span><h3>Intermedio</h3><p>Aplicación de conceptos en situaciones y ejercicios prácticos.</p><button class="text-button" data-level="intermedio">Comenzar nivel intermedio →</button></article>
 <article class="card"><span class="eyebrow">Nivel 3</span><h3>Avanzado</h3><p>Análisis de casos, toma de decisiones y retos de mayor dificultad.</p><button class="text-button" data-level="avanzado">Comenzar nivel avanzado →</button></article>
 </div></div>
-<div class="panel lesson-panel" id="lessonPanel" aria-live="polite" hidden>
+<div class="panel lesson-panel classroom-shell" id="lessonPanel" aria-live="polite" hidden>
 <button class="text-button" id="backToLearningAreas" type="button">← Volver a las cinco áreas</button>
 <div class="lesson-brandline"><div class="lesson-brand-orb" aria-hidden="true"><img src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png" alt=""></div><div class="lesson-brand-copy"><strong>NEXORA · AULA DE APRENDIZAJE</strong><span>Conocimiento en movimiento · Aprende, practica y aplica</span></div></div>
 <span class="eyebrow" id="lessonEyebrow">Aula virtual · Primera clase</span>
 <h3 id="lessonTitle" tabindex="-1">Mi dinero con propósito</h3>
 <p id="lessonIntro" class="muted">Comprende los conceptos básicos antes de pasar a la práctica.</p>
+<div class="classroom-hero" aria-label="Enfoque de la sesión"><div class="classroom-hero-copy"><span class="classroom-kicker">SESIÓN DE APRENDIZAJE</span><h4>Hoy no vienes solo a leer. Vienes a resolver.</h4><p>Conecta cada concepto con un ejemplo, ponlo a prueba y descubre cómo aplicarlo en una situación real.</p><div class="classroom-pills"><span>Comprende</span><span>Experimenta</span><span>Aplica</span></div></div><div class="classroom-orbit" aria-hidden="true"><div class="classroom-orbit-ring"></div><div class="classroom-orbit-core">NX</div><i></i><b></b><small>NEXORA</small></div></div>
 <div class="learning-flow-steps" id="learningFlowSteps" aria-label="Etapas de aprendizaje"><span class="current">1. Clase</span><span>2. Práctica</span><span>3. Reto aplicado</span><span>4. Evaluación</span></div>
 <div id="lessonContent"></div>
 <div id="conceptMapMount"></div>
