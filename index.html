@@ -1319,37 +1319,7 @@ async function nexoraEnsurePrivacyConsent(user){
  }
 }
 
-window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE = async function({topic,level}={}){
- const printWindow=window.open("","_blank");
- if(!printWindow){alert("Permite las ventanas emergentes para preparar tu certificado.");return;}
- try{
-  if(!nexoraCloud||!nexoraCloudUser?.id)throw new Error("Inicia sesión para verificar tu certificado.");
-  const {data,error}=await nexoraCloud.functions.invoke("nexora-assessments",{body:{action:"progress"}});
-  if(error)throw error;
-  const attempts=Array.isArray(data?.attempts)?data.attempts:[];
-  const verified=attempts.filter(a=>a.area===topic&&a.level===level&&a.passed===true)
-    .sort((a,b)=>new Date(b.submitted_at)-new Date(a.submitted_at))[0];
-  if(!verified)throw new Error("El servidor no registra una evaluación aprobada para este nivel. No se generó el certificado.");
-  const areaNames={finanzas:"Educación Financiera",contabilidad:"Contabilidad",tributacion:"Tributación",tecnologia:"Tecnología Educativa",inclusion:"Inclusión Digital"};
-  const levelNames={basico:"Básico",intermedio:"Intermedio",avanzado:"Avanzado",integrador:"Examen integrador"};
-  const levelLabel=levelNames[level]||("Nivel "+String(level).replace("nivel_",""));
-  const profile=typeof readProfile==="function"?readProfile():{};
-  const safe=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-  const name=safe(profile.name||"Estudiante NEXORA");
-  const area=safe(areaNames[topic]||topic||"Área de aprendizaje");
-  const date=new Date(verified.submitted_at||Date.now()).toLocaleDateString("es-EC",{year:"numeric",month:"long",day:"numeric"});
-  const logo=new URL("./nexora-app-icon.svg",window.location.href).href;
-  printWindow.document.open();
-  printWindow.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Certificado NEXORA</title><style>
-  @page{size:A4 landscape;margin:0}*{box-sizing:border-box}html,body{margin:0;width:297mm;height:210mm;background:#061225;color:#f7fbff;font-family:Georgia,"Times New Roman",serif}body{padding:11mm}.sheet{height:188mm;border:1.2mm solid #08c8f5;padding:9mm 15mm;position:relative;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(8,200,245,.16),transparent 48%),#061225}.sheet:before{content:"";position:absolute;inset:3mm;border:.25mm solid rgba(8,200,245,.35);pointer-events:none}.brand{display:flex;justify-content:center;align-items:center;gap:4mm;color:#dff9ff;font:700 11pt Arial,sans-serif;letter-spacing:4px}.brand img{width:18mm;height:18mm;object-fit:contain}.eyebrow{margin:4mm 0 1mm;color:#08c8f5;font:700 9pt Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}.title{font-size:28pt;letter-spacing:2px;margin:2mm 0 3mm;color:#fff}.rule{width:35mm;height:1mm;margin:0 auto 6mm;background:#08c8f5}.copy{font-size:13pt;color:#c5d5e7;margin:3mm 0}.student{font-size:28pt;font-style:italic;color:#fff;border-bottom:.3mm solid rgba(8,200,245,.65);display:inline-block;min-width:150mm;padding:0 8mm 3mm;margin:3mm 0}.course{font:700 16pt Arial,sans-serif;color:#08c8f5;margin:3mm 0}.details{display:flex;justify-content:center;gap:18mm;margin:6mm auto 4mm;font:10pt Arial,sans-serif;color:#d8e6f5}.details strong{display:block;color:#fff;font-size:15pt;margin-top:1mm}.foot{position:absolute;left:18mm;right:18mm;bottom:9mm;font:8pt Arial,sans-serif;color:#a9bfd4;line-height:1.5}.signature{position:absolute;bottom:22mm;left:50%;transform:translateX(-50%);width:58mm;border-top:.25mm solid #8ba8c2;padding-top:2mm;font:9pt Arial,sans-serif;color:#dbe9f6}@media print{html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><main class="sheet"><div class="brand"><img src="${logo}" alt="NEXORA"><span>NEXORA</span></div><div class="eyebrow">Conectando conocimiento, creando oportunidades</div><h1 class="title">CERTIFICADO DE APROBACIÓN</h1><div class="rule"></div><p class="copy">Se reconoce que</p><div class="student">${name}</div><p class="copy">ha completado satisfactoriamente la evaluación correspondiente a</p><div class="course">${area}</div><p class="copy">${safe(levelLabel)} · NEXORA</p><div class="details"><div>RESULTADO<strong>${Number(verified.percent)}%</strong></div><div>FECHA DE APROBACIÓN<strong>${safe(date)}</strong></div><div>ESTADO<strong>APROBADO</strong></div></div><div class="signature">NEXORA · Plataforma educativa</div><div class="foot">Constancia educativa basada en un resultado verificado por el servidor NEXORA. Este documento reconoce el aprendizaje dentro del prototipo y no equivale a un título, licencia profesional ni acreditación oficial.</div></main><script>window.addEventListener("load",()=>setTimeout(()=>{window.focus();window.print()},350));<\/script></body></html>`);
-  printWindow.document.close();
- }catch(error){
-  printWindow.close();
-  alert(error?.message||"No se pudo verificar el certificado.");
- }
-};
-
- window.NEXORA_AUTH_STATE={get client(){return nexoraCloud;},get user(){return nexoraCloudUser;}};
+window.NEXORA_AUTH_STATE={get client(){return nexoraCloud;},get user(){return nexoraCloudUser;}};
 function nexoraStatus(message, type="info") {
  const status=document.getElementById("accountStatusText");
  if(status) status.textContent=message;
@@ -1865,7 +1835,7 @@ function showCompletedLearningLevel(selected,level,record){
  ["completeLessonStep","lessonPractice","readLesson","startLevelExam"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});
  const next=document.getElementById("nextLevelCTA");next.hidden=false;
  const actions=document.createElement("div");actions.className="lesson-actions";
- const cert=document.createElement("button");cert.type="button";cert.className="btn secondary";cert.textContent="↓ Descargar certificado del nivel";
+ const cert=document.createElement("button");cert.type="button";cert.className="btn secondary";cert.textContent="Imprimir / guardar como PDF";
  cert.addEventListener("click",()=>{window.NEXORA_PLAY_SOUND?.("success");window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE?.({topic:selected,level,percent,skills:record.lastExamSkills||[]});});actions.appendChild(cert);
  document.getElementById("lessonContent").appendChild(actions);
  if(level==="avanzado"){
@@ -2514,10 +2484,10 @@ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition
  function getName(profile){return profile.name||profile.fullName||"Estudiante NEXORA"}
  function makeButton(label,handler){const button=document.createElement("button");button.type="button";button.className="btn secondary";button.textContent=label;button.addEventListener("click",handler);return button}
  function card(title,description,status,earned,kind){const el=document.createElement("article");el.className=(kind==="premium"?"certificate-award premium ":"certificate-award ")+(earned?"available":"locked");const h=document.createElement("h4");h.textContent=title;const p=document.createElement("p");p.textContent=description;const st=document.createElement("div");st.className="certificate-status "+(earned?"ready":"");st.textContent=status;el.append(h,p,st);return el}
- function certificateDocument({name,subject,level,score,skill,tier="basic",subtitle=""}){
+ function certificateDocument({name,subject,level,score,skill,tier="basic",subtitle="",windowRef=null}){
   const date=new Intl.DateTimeFormat("es-EC",{day:"numeric",month:"long",year:"numeric"}).format(new Date());
   const logoUrl=new URL("./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png",window.location.href).href;
-  const win=window.open("","_blank");
+  const win=windowRef||window.open("","_blank");
   if(!win){alert("Tu navegador bloqueó la ventana del certificado. Permite las ventanas emergentes para este sitio e inténtalo otra vez.");return;}
   const labels={basic:"CONSTANCIA DE APROBACIÓN",distinction:"DISTINCIÓN DE ÁREA",premium:"RECONOCIMIENTO INTEGRAL"};
   const safeName=esc(name||"Estudiante NEXORA"),safeSubject=esc(subject||"Ruta integral NEXORA"),safeLevel=esc(level||"Trayectoria integral"),safeSkill=esc(skill||"Aprendizaje financiero, contable y tributario"),safeSubtitle=esc(subtitle);
@@ -2700,7 +2670,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     const title=document.createElement("p");title.textContent="Nivel "+level.number+" · "+level.name;
     const status=document.createElement("div");status.className="certificate-status "+(earned?"ready":"");status.textContent=earned?"✓ Disponible · Mejor resultado: "+score+"%":(index>0&&!levels.slice(0,index).every(previous=>passed(progress,subject,previous))?"🔒 Completa primero los niveles anteriores":"🔒 Aprueba la evaluación con al menos 70 %");
     el.append(heading,title,status);
-    if(earned){const curriculumItem=level.number>=16?window.NEXORA_PROFESSIONAL_CURRICULA_2026?.[subject.id]?.[level.number-16]:level.number>=4?window.NEXORA_CURRICULA_2026?.[subject.id]?.[level.number-4]:null;const skill=subject.skills[index]||(Array.isArray(curriculumItem)?curriculumItem[0]:"Competencias desarrolladas en "+subject.name);el.appendChild(makeButton("↓ Descargar certificado",()=>certificateDocument({name:getName(profile),subject:subject.name,level:"Nivel "+level.number+" · "+level.name,score:score,skill,tier:"basic"})));}
+    if(earned){const curriculumItem=level.number>=16?window.NEXORA_PROFESSIONAL_CURRICULA_2026?.[subject.id]?.[level.number-16]:level.number>=4?window.NEXORA_CURRICULA_2026?.[subject.id]?.[level.number-4]:null;const skill=subject.skills[index]||(Array.isArray(curriculumItem)?curriculumItem[0]:"Competencias desarrolladas en "+subject.name);el.appendChild(makeButton("Imprimir / guardar como PDF",()=>window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE?.({topic:subject.id,level:level.id})));}
     cards.push(el);
    });
   });
@@ -2710,12 +2680,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
    subjects.forEach(subject=>{
     const earned=areaComplete(progress,subject);
     const el=card("Distinción · "+subject.name,"Reconoce la culminación de los 20 niveles de aprendizaje de esta área.",earned?"✓ Distinción disponible":"🔒 Aprueba los 20 niveles de esta área",earned,"distinction");
-    if(earned)el.appendChild(makeButton("Ver / imprimir distinción",()=>certificateDocument({name:getName(profile),subject:subject.name,level:"Ruta completa del área · 20 niveles",score:100,skill:"Trayectoria secuencial de aprendizaje",tier:"distinction",subtitle:"Se verificó el progreso registrado en la plataforma."})));
+    if(earned)el.appendChild(makeButton("Ver / imprimir distinción",()=>window.NEXORA_DOWNLOAD_ROUTE_CERTIFICATE?.({topic:subject.id,tier:"distinction"})));
     awards.push(el);
    });
    const premiumEarned=allCurrentLevelsComplete(progress);
    const premium=card("NEXORA Integral","Reconocimiento integral: culminación de los 100 niveles de las cinco áreas.",premiumEarned?"★ Reconocimiento integral disponible":"🔒 Completa los 100 niveles de las cinco áreas",premiumEarned,"premium");
-   if(premiumEarned)premium.appendChild(makeButton("Ver / imprimir certificado premium",()=>certificateDocument({name:getName(profile),subject:"Educación Financiera · Contabilidad · Tributación · Tecnología Educativa · Inclusión Digital",level:"Ruta integral de aprendizaje · 100 niveles",score:100,skill:"Culminación de todas las evaluaciones disponibles",tier:"premium",subtitle:"Reconocimiento integral de la ruta educativa actualmente implementada."})));
+   if(premiumEarned)premium.appendChild(makeButton("Ver / imprimir certificado premium",()=>window.NEXORA_DOWNLOAD_ROUTE_CERTIFICATE?.({tier:"premium"})));
    awards.push(premium);
    awardsRoot.replaceChildren(...awards);
   }
@@ -2723,18 +2693,53 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
    const items=roadmapNames.map((name,index)=>{
     const number=index+1,el=document.createElement("div");el.className="roadmap-level "+(number<=3?"active":"pending");
     const title=document.createElement("strong");title.textContent="Nivel "+number;
-    const label=document.createElement("span");label.textContent=name+(number<=3?" · Recorrido inicial integrado en tres áreas":" · Currículo y preguntas disponibles; recorrido de aula en preparación");
+    const label=document.createElement("span");label.textContent=name+(number<=3?" · Formación inicial":" · Clase, práctica, reto y evaluación secuencial");
     el.append(title,label);return el;
    });
    roadmapRoot.replaceChildren(...items);
   }
  }
- window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE=({topic,level,percent,skills=[]}={})=>{
-   const subject=subjects.find(item=>item.id===topic);
-   const levelNames={basico:"Nivel 1 · Fundamentos",intermedio:"Nivel 2 · Aplicación",avanzado:"Nivel 3 · Análisis",integrador:"Examen integrador · Básico, Intermedio y Avanzado",nivel_04:"Nivel 4 · Práctica guiada",nivel_05:"Nivel 5 · Resolución de casos",nivel_06:"Nivel 6 · Integración",nivel_07:"Nivel 7 · Planificación",nivel_08:"Nivel 8 · Evaluación aplicada",nivel_09:"Nivel 9 · Pensamiento crítico",nivel_10:"Nivel 10 · Gestión",nivel_11:"Nivel 11 · Estrategia",nivel_12:"Nivel 12 · Análisis avanzado",nivel_13:"Nivel 13 · Proyecto aplicado",nivel_14:"Nivel 14 · Dominio integral",nivel_15:"Nivel 15 · NEXORA Master",nivel_16:"Nivel 16 · Diagnóstico profesional",nivel_17:"Nivel 17 · Planificación especializada",nivel_18:"Nivel 18 · Análisis estratégico",nivel_19:"Nivel 19 · Control y validación",nivel_20:"Nivel 20 · Proyecto integrador"};
-   const number=({basico:1,intermedio:2,avanzado:3,nivel_04:4,nivel_05:5,nivel_06:6,nivel_07:7,nivel_08:8,nivel_09:9,nivel_10:10,nivel_11:11,nivel_12:12,nivel_13:13,nivel_14:14,nivel_15:15,nivel_16:16,nivel_17:17,nivel_18:18,nivel_19:19,nivel_20:20})[level]||0;const curriculumItem=number>=4?window.NEXORA_CURRICULA_2026?.[topic]?.[number-4]:null;const professionalItem=number>=16?window.NEXORA_PROFESSIONAL_CURRICULA_2026?.[topic]?.[number-16]:null;const curriculumSkill=Array.isArray(professionalItem)?professionalItem[0]:Array.isArray(curriculumItem)?curriculumItem[0]:"";const skill=Array.isArray(skills)&&skills.length?skills.map(item=>item.name).filter(Boolean).join(" · "):(curriculumSkill||subject?.skills?.[number-1]||"Aprendizaje y aplicación de conocimientos");
-   certificateDocument({name:getName(profileData()),subject:subject?.name||"Área NEXORA",level:levelNames[level]||"Nivel completado",score:percent,skill,tier:"basic",subtitle:"Evaluación aprobada con el mínimo requerido del 70 %."});
-  };
+ window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE=async({topic,level}={})=>{
+   const win=window.open("","_blank");
+   if(!win){alert("Permite las ventanas emergentes para preparar tu constancia.");return;}
+   win.document.write('<p style="font:16px Arial;padding:30px;color:#061225">Verificando tu resultado aprobado en NEXORA…</p>');
+   try{
+    const client=window.NEXORA_AUTH_STATE?.client,user=window.NEXORA_AUTH_STATE?.user;
+    if(!client||!user?.id)throw new Error("Inicia sesión para verificar tu constancia.");
+    const {data,error}=await client.functions.invoke("nexora-assessments",{body:{action:"progress"}});
+    if(error)throw error;
+    const attempts=Array.isArray(data?.attempts)?data.attempts:[];
+    const verified=attempts.filter(a=>a.area===topic&&a.level===level&&a.passed===true)
+      .sort((a,b)=>new Date(b.submitted_at)-new Date(a.submitted_at))[0];
+    if(!verified||Number(verified.percent)<70)throw new Error("El servidor no registra una evaluación aprobada para este nivel. No se generó la constancia.");
+    const subject=subjects.find(item=>item.id===topic);
+    const levelNames={basico:"Nivel 1 · Fundamentos",intermedio:"Nivel 2 · Aplicación",avanzado:"Nivel 3 · Análisis",integrador:"Examen integrador · Básico, Intermedio y Avanzado",nivel_04:"Nivel 4 · Práctica guiada",nivel_05:"Nivel 5 · Resolución de casos",nivel_06:"Nivel 6 · Integración",nivel_07:"Nivel 7 · Planificación",nivel_08:"Nivel 8 · Evaluación aplicada",nivel_09:"Nivel 9 · Pensamiento crítico",nivel_10:"Nivel 10 · Gestión",nivel_11:"Nivel 11 · Estrategia",nivel_12:"Nivel 12 · Análisis avanzado",nivel_13:"Nivel 13 · Proyecto aplicado",nivel_14:"Nivel 14 · Dominio integral",nivel_15:"Nivel 15 · NEXORA Master",nivel_16:"Nivel 16 · Diagnóstico profesional",nivel_17:"Nivel 17 · Planificación especializada",nivel_18:"Nivel 18 · Análisis estratégico",nivel_19:"Nivel 19 · Control y validación",nivel_20:"Nivel 20 · Proyecto integrador"};
+    const number=({basico:1,intermedio:2,avanzado:3,nivel_04:4,nivel_05:5,nivel_06:6,nivel_07:7,nivel_08:8,nivel_09:9,nivel_10:10,nivel_11:11,nivel_12:12,nivel_13:13,nivel_14:14,nivel_15:15,nivel_16:16,nivel_17:17,nivel_18:18,nivel_19:19,nivel_20:20})[level]||0;
+    const item=number>=16?window.NEXORA_PROFESSIONAL_CURRICULA_2026?.[topic]?.[number-16]:number>=4?window.NEXORA_CURRICULA_2026?.[topic]?.[number-4]:null;
+    const skill=Array.isArray(item)?item[0]:(subject?.skills?.[number-1]||"Competencias evaluadas en "+(subject?.name||"NEXORA"));
+    certificateDocument({name:getName(profileData()),subject:subject?.name||"Área NEXORA",level:levelNames[level]||"Nivel completado",score:Number(verified.percent),skill,tier:"basic",subtitle:"Resultado aprobado verificado en el servidor NEXORA.",windowRef:win});
+   }catch(error){win.close();alert(error?.message||"No se pudo verificar la constancia.");}
+ };
+ window.NEXORA_DOWNLOAD_ROUTE_CERTIFICATE=async({topic=null,tier="distinction"}={})=>{
+   const win=window.open("","_blank");
+   if(!win){alert("Permite las ventanas emergentes para preparar tu constancia.");return;}
+   win.document.write('<p style="font:16px Arial;padding:30px;color:#061225">Verificando la ruta de aprendizaje en NEXORA…</p>');
+   try{
+    const client=window.NEXORA_AUTH_STATE?.client,user=window.NEXORA_AUTH_STATE?.user;
+    if(!client||!user?.id)throw new Error("Inicia sesión para verificar tu constancia.");
+    const {data,error}=await client.functions.invoke("nexora-assessments",{body:{action:"progress"}});
+    if(error)throw error;
+    const attempts=Array.isArray(data?.attempts)?data.attempts:[];
+    const routeLevels=["basico","intermedio","avanzado",...Array.from({length:17},(_,i)=>"nivel_"+String(i+4).padStart(2,"0"))];
+    const requiredSubjects=tier==="premium"?subjects.map(item=>item.id):[topic];
+    const missing=requiredSubjects.flatMap(area=>routeLevels.filter(level=>!attempts.some(a=>a.area===area&&a.level===level&&a.passed===true)));
+    if(missing.length)throw new Error("El servidor todavía no registra todos los niveles aprobados para emitir este reconocimiento.");
+    const subject=tier==="premium"?"Educación Financiera · Contabilidad · Tributación · Tecnología Educativa · Inclusión Digital":(subjects.find(item=>item.id===topic)?.name||"Área NEXORA");
+    const level=tier==="premium"?"Ruta integral de aprendizaje · 100 niveles":"Ruta completa del área · 20 niveles";
+    const skill=tier==="premium"?"Culminación verificada de las 100 evaluaciones de las cinco áreas":"Trayectoria secuencial verificada de 20 niveles";
+    certificateDocument({name:getName(profileData()),subject,level,score:100,skill,tier,subtitle:"Ruta completa verificada mediante resultados registrados en el servidor NEXORA.",windowRef:win});
+   }catch(error){win.close();alert(error?.message||"No se pudo verificar la ruta completa.");}
+ };
   window.NEXORA_RENDER_CERTIFICATES=render;
  render();
  window.addEventListener("storage",event=>{if(event.key==="nexora-learning-progress-v1"||event.key==="nexora-profile-v1")render();});
@@ -2985,7 +2990,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
    const integrated=progress()[selected+"-integrador"]||{};
    if(passed(progress(),selected+"-integrador")){
     next.textContent="Continuar con el nivel 4 · Práctica guiada →";next.onclick=()=>window.openLearningLesson(selected,"nivel_04");
-    const integratedCert=document.createElement("button");integratedCert.type="button";integratedCert.className="btn secondary";integratedCert.textContent="↓ Descargar certificado integrador";integratedCert.addEventListener("click",()=>window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE?.({topic:selected,level:"integrador",percent:integrated.bestPercent||integrated.examPercent||100,skills:integrated.lastExamSkills||[]}));actions.appendChild(integratedCert);
+    const integratedCert=document.createElement("button");integratedCert.type="button";integratedCert.className="btn secondary";integratedCert.textContent="Imprimir / guardar certificado integrador";integratedCert.addEventListener("click",()=>window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE?.({topic:selected,level:"integrador",percent:integrated.bestPercent||integrated.examPercent||100,skills:integrated.lastExamSkills||[]}));actions.appendChild(integratedCert);
    }else{next.textContent="📝 Presentar examen integrador de la fase 1 →";next.onclick=()=>window.startIntegrativeAssessment(selected);}
   }else if(n<20){const nextDef=levelDefs[n];next.textContent=n===15?"Iniciar la especialización aplicada · Nivel 16 →":"Pasar al nivel "+(n+1)+" · "+nextDef.short+" →";next.onclick=()=>window.openLearningLesson(selected,nextDef.id);}
   else{next.hidden=true;const finish=document.createElement("p");finish.className="notice";finish.textContent="¡Has completado los 20 niveles de "+areaName+"! Tu recorrido incluye formación inicial y especialización aplicada. Puedes seguir profundizando en los laboratorios y nuevos proyectos de NEXORA.";actions.appendChild(finish);next.hidden=false;next.textContent="Abrir laboratorios y experiencias prácticas →";next.onclick=()=>showView("laboratorio");}
