@@ -70,6 +70,7 @@ check("Control de versión del banco", assessment.includes("bank_version: bankVe
 check("Eliminación de cuenta autenticada", accountDelete.includes("auth.getUser(token)") && accountDelete.includes("deleteUser(user.id)"));
 check("Consentimiento y aviso de privacidad", html.includes('id="privacyConsent"') && html.includes("nexora_privacy_consents") && html.includes("existingConsentPanel"));
 check("Consentimiento exigido por el servidor", assessment.includes("nexora_privacy_consents") && assessment.includes("Antes de continuar, debes aceptar"));
+check("Reconsentimiento v2 y aviso de IA", html.includes('NEXORA_PRIVACY_VERSION="2026-12-05-v2"') && html.includes("se envía desde el servidor de NEXORA a OpenAI") && html.includes("meta.privacy_notice_version===NEXORA_PRIVACY_VERSION") && html.includes('onConflict:"user_id"') && assessment.includes('"2026-12-05-v2"') && server.includes("policy_version=eq.2026-12-05-v2"));
 check("Certificados emitidos por servidor", html.includes("window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE=async") && html.includes("window.NEXORA_DOWNLOAD_ROUTE_CERTIFICATE=async") && html.includes('action:"issue_certificate"'));
 check("Código único y verificación pública", html.includes("VERIFICACIÓN DIGITAL") && verifier.includes("nexora-verify-certificate") && verifyFunction.includes("maskName"));
 check("Registros de certificados protegidos", certificateMigration.includes("enable row level security") && certificateMigration.includes("revoke all on public.nexora_certificates from anon, authenticated"));
