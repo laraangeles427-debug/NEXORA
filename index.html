@@ -597,23 +597,18 @@ body{background:var(--nx-black)}
   .nexora-home-shell *, .view { animation:none !important; transition:none !important; }
 }
 </style>
-<style id="nexora-brand-orbit-system-v6">
-/* Marco orbital: aporta profundidad al símbolo sin modificar el logotipo original */
-.nexora-brand-visual{overflow:visible!important}
-.nexora-brand-visual:before,.nexora-brand-visual:after{content:"";position:absolute;inset:7%;border:1px solid rgba(94,220,255,.25);border-radius:50%;pointer-events:none}
-.nexora-brand-visual:before{inset:1%;border-style:dashed;border-color:rgba(112,151,255,.25);transform:rotate(-18deg)}
-.nexora-brand-visual:after{inset:14%;border-color:rgba(255,255,255,.12);box-shadow:0 0 34px rgba(0,195,255,.09),inset 0 0 30px rgba(0,195,255,.06)}
-.brand-orbit{position:absolute;inset:4% 17%;border:1px solid rgba(74,218,255,.42);border-radius:50%;pointer-events:none}
-.brand-orbit-one{transform:rotate(32deg) scaleX(1.16)}
-.brand-orbit-two{transform:rotate(-32deg) scaleX(1.16);border-color:rgba(147,143,255,.32)}
-.brand-node{position:absolute;z-index:2;width:9px;height:9px;border-radius:50%;background:#9df3ff;box-shadow:0 0 0 5px rgba(8,200,245,.1),0 0 18px rgba(8,200,245,.85)}
-.brand-node-one{top:17%;right:18%}.brand-node-two{bottom:22%;left:13%;width:7px;height:7px;background:#a9a4ff;box-shadow:0 0 0 5px rgba(147,143,255,.1),0 0 16px rgba(147,143,255,.75)}.brand-node-three{bottom:12%;right:29%;width:5px;height:5px}
-.brand-signal{position:absolute;z-index:2;color:#b9f5ff;text-shadow:0 0 16px rgba(8,200,245,.9);font-size:1.15rem;pointer-events:none}
-.brand-signal-one{top:13%;left:25%}.brand-signal-two{right:12%;bottom:34%;font-size:1.55rem;color:#a9a4ff}
-.nexora-brand-visual img{position:relative;z-index:1;filter:drop-shadow(0 18px 34px rgba(0,170,255,.22))}
-.brand-visual-caption{z-index:3;text-shadow:0 2px 10px #020817}
-@media(max-width:520px){.brand-orbit{inset:3% 15%}.brand-node{width:7px;height:7px}.brand-signal{font-size:.95rem}}
-@media(prefers-reduced-motion:no-preference){.brand-orbit-one{animation:brandOrbitPulse 12s ease-in-out infinite}.brand-orbit-two{animation:brandOrbitPulse 15s ease-in-out infinite reverse}@keyframes brandOrbitPulse{0%,100%{opacity:.55}50%{opacity:1}}}
+<style id="nexora-premium-brand-system-v7">
+/* Identidad premium: protagonismo para el logotipo original, sin órbitas ni estrellas */
+.topbar .brand{display:flex!important;flex:0 0 48px!important;width:48px!important;min-width:48px!important;height:56px;align-items:center;justify-content:center}
+.topbar .brand-logo{display:block!important;width:44px!important;height:44px!important;max-width:none!important;object-fit:contain!important;border-radius:0!important;background:transparent!important;mix-blend-mode:normal!important;filter:drop-shadow(0 3px 9px rgba(0,0,0,.28))!important}
+.nexora-brand-visual{position:relative;width:min(100%,430px);aspect-ratio:1.08/1;justify-self:center;display:grid;place-items:center;isolation:isolate;overflow:hidden;border:1px solid rgba(116,190,235,.2);border-radius:30px;background:linear-gradient(145deg,rgba(12,35,62,.94),rgba(5,15,30,.98) 65%,rgba(7,28,49,.96));box-shadow:0 28px 75px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.055)}
+.nexora-brand-visual:before{content:"";position:absolute;inset:18px;border:1px solid rgba(118,191,232,.1);border-radius:22px;pointer-events:none}
+.nexora-brand-visual:after{content:"";position:absolute;left:12%;right:12%;bottom:18%;height:1px;background:linear-gradient(90deg,transparent,rgba(8,200,245,.48),transparent);pointer-events:none}
+.brand-visual-glow{position:absolute;width:72%;height:65%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,158,220,.17),rgba(20,70,130,.08) 48%,transparent 72%);filter:blur(28px);z-index:-1}
+.nexora-brand-visual img{position:relative;z-index:1;display:block;width:min(76%,360px);height:auto;max-height:360px;object-fit:contain;border-radius:0;background:transparent;box-shadow:none;mix-blend-mode:normal;filter:drop-shadow(0 16px 28px rgba(0,0,0,.3))}
+.brand-visual-caption{position:absolute;z-index:2;left:0;right:0;bottom:8%;text-align:center;color:#a9c4d9;font-size:.59rem;font-weight:750;letter-spacing:.2em;text-shadow:none}
+@media(max-width:900px){.topbar .brand{width:46px!important;min-width:46px!important;flex-basis:46px!important}.topbar .brand-logo{width:42px!important;height:42px!important}.nexora-brand-visual{width:min(88vw,410px);margin:8px auto 4px}.nexora-brand-visual img{width:min(72%,320px)}}
+@media(max-width:520px){.nexora-brand-visual{width:min(90vw,350px);aspect-ratio:1.04/1;border-radius:24px}.nexora-brand-visual:before{inset:12px;border-radius:17px}.brand-visual-caption{font-size:.49rem;letter-spacing:.13em}.nexora-brand-visual img{width:74%}}
 </style>
 
 </head>
@@ -647,15 +642,8 @@ body{background:var(--nx-black)}
     <div class="home-note"><span class="home-note-mark">✦</span> Aprende a tu ritmo. Avanza a tu manera.</div>
    </div>
    <div class="nexora-brand-visual" aria-label="Logotipo oficial de NEXORA">
-    <div class="brand-visual-glow"></div>
-    <div class="brand-orbit brand-orbit-one" aria-hidden="true"></div>
-    <div class="brand-orbit brand-orbit-two" aria-hidden="true"></div>
-    <span class="brand-node brand-node-one" aria-hidden="true"></span>
-    <span class="brand-node brand-node-two" aria-hidden="true"></span>
-    <span class="brand-node brand-node-three" aria-hidden="true"></span>
-    <span class="brand-signal brand-signal-one" aria-hidden="true">✦</span>
-    <span class="brand-signal brand-signal-two" aria-hidden="true">⌁</span>
-    <img src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png" alt="Símbolo oficial de NEXORA">
+    <div class="brand-visual-glow" aria-hidden="true"></div>
+    <img src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png" alt="Logotipo oficial de NEXORA">
     <span class="brand-visual-caption">NEXORA · CONECTANDO CONOCIMIENTO</span>
    </div>
   </div>
