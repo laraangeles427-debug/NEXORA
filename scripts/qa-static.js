@@ -89,7 +89,7 @@ check("Cliente IA envía token de sesión", html.includes('Authorization":"Beare
 check("Políticas RLS de datos propios", rlsMigration.includes("auth.uid() = user_id") && rlsMigration.includes("nexora_leaderboard_select_opted_in"));
 check("Tablas de evaluaciones no expuestas al navegador", !/create policy .*nexora_assessment_(questions|sessions|attempts)/i.test(rlsMigration));
 check("Denegación explícita de tablas internas al navegador", denyMigration.includes("using (false) with check (false)") && denyMigration.includes("nexora_certificates_client_deny"));
-check("Configuración del asistente documentada", aiDocumentation.includes("SUPABASE_SERVICE_ROLE_KEY") && aiDocumentation.includes("12 por usuario") && aiDocumentation.includes("30 por IP"));
+check("Configuración del asistente documentada", aiDocumentation.includes("SUPABASE_SERVICE_ROLE_KEY") && aiDocumentation.includes("12 por usuario") && aiDocumentation.includes("30 solicitudes por IP"));
 check("Estado de auditoría y WCAG documentado", auditDocumentation.includes("WCAG 2.2 AA") && auditDocumentation.includes("prototipo avanzado en validación"));
 check("La página pública no contiene clave de servicio", !verifier.includes("SUPABASE_SERVICE_ROLE_KEY"));
 check("PWA con verificador en caché y orientación flexible", sw.includes("./verificar.html") && manifest.includes('"orientation": "any"'));
