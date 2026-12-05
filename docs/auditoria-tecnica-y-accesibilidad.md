@@ -21,7 +21,8 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 - Comprobación SQL: cero opciones vacías, cero índices de respuesta correcta fuera del arreglo y cero preguntas vacías.
 - Comprobación SQL adicional: cero prompts duplicados dentro de la misma área/nivel y cero preguntas con opciones repetidas.
 - Las evaluaciones ordinarias seleccionan seis preguntas aleatorias de ocho; el integrador inicial selecciona nueve (tres por cada fase).
-- Edge Function `nexora-assessments` v18: progresión secuencial en servidor, sesión con expiración, respuestas correctas no enviadas al navegador y finalización transaccional.
+- El informe de resultados utiliza nodos DOM y `textContent` para mostrar preguntas, habilidades y explicaciones devueltas por el servidor; se eliminó ese punto de inserción dinámica mediante `innerHTML`.
+- Edge Function `nexora-assessments` v19: progresión secuencial en servidor, sesión con expiración, respuestas correctas no enviadas al navegador y finalización transaccional.
 - Las tablas de preguntas, sesiones e intentos están explícitamente denegadas a roles de navegador; solo las funciones autenticadas utilizan service_role.
 
 ### Privacidad y base de datos
@@ -83,7 +84,8 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 ### Evaluaciones
 - Se confirmó que el servidor mezcla el orden de las opciones y calcula el índice correcto después de mezclarlas. La distribución histórica de `correct_index` en la base no demuestra por sí sola sesgo visible al estudiante.
 - Se añadió una comprobación de regresión para impedir que se elimine la mezcla de opciones o se desalineen las claves de respuesta.
-\n## Pruebas automáticas ejecutadas
+
+## Pruebas automáticas ejecutadas
 
 - GitHub Actions: **47/47 comprobaciones estáticas aprobadas** en el corte del 05-12-2026.
 - Se comprobaron sintaxis de los 13 scripts incrustados, scripts externos de voz/PWA/currículo, el verificador público, manifiesto PWA, IDs HTML, navegación, coherencia 5×20, consentimiento v3, emisión/verificación de constancias y seguridad del asistente.
@@ -105,7 +107,7 @@ Las políticas de tablas internas de evaluaciones y constancias están explícit
 |---|---|
 | Coherencia curricular 5×20 | Corregida en interfaz y documentación; requiere recorrido visual |
 | Banco 800 / 100 grupos / 8 ítems | Verificado estructuralmente por SQL |
-| Selección aleatoria de 6 ítems | Implementada en Edge Function v18; falta prueba autenticada real de extremo a extremo |
+| Selección aleatoria de 6 ítems | Implementada en Edge Function v19; falta prueba autenticada real de extremo a extremo |
 | RLS de datos personales | Políticas propias conservadas; falta prueba con dos cuentas independientes |
 | Emisión y verificación de constancias | Código y funciones desplegados; tabla sin constancias emitidas en el momento de la revisión |
 | Navegación por voz | Comandos implementados; falta prueba con hablantes y navegadores reales |
