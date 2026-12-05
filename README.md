@@ -47,6 +47,10 @@ Aunque se actualizaron la función del servidor, el flujo de certificados, el re
 5. Habilitar la protección de contraseñas filtradas y completar la revisión institucional de privacidad.
 6. Incorporar pruebas automatizadas de interfaz y servidor, monitoreo de errores y límites de consumo para el asistente de IA.
 
+## Validación y pruebas
+
+Ejecuta `npm test` para comprobar sintaxis de scripts, destinos de navegación, estructura de niveles, controles de privacidad y documentación curricular. Las pruebas de base de datos y las pruebas manuales de dispositivos se describen en `docs/plan-validacion-qa.md`.
+
 ## Arquitectura del prototipo
 
 - `index.html`: aplicación principal, interfaz, contenidos y lógica del navegador.
