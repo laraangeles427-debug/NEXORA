@@ -47,7 +47,8 @@ check("Progresión secuencial en servidor", assessment.includes("requiredPassedL
 check("Entrega transaccional de evaluación", assessment.includes('rpc("finalize_nexora_assessment"') && assessment.includes("submitted_answers"));
 check("Control de versión del banco", assessment.includes("bank_version: bankVersion"));
 check("Eliminación de cuenta autenticada", accountDelete.includes("auth.getUser(token)") && accountDelete.includes("deleteUser(user.id)"));
-check("Consentimiento y aviso de privacidad", html.includes('id="privacyConsent"') && html.includes("nexora_privacy_consents"));
+check("Consentimiento y aviso de privacidad", html.includes('id="privacyConsent"') && html.includes("nexora_privacy_consents") && html.includes("existingConsentPanel"));
+check("Consentimiento exigido por el servidor", assessment.includes("nexora_privacy_consents") && assessment.includes("Antes de continuar, debes aceptar"));
 check("Certificado verificado por servidor", html.includes("window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE=async") && html.includes("window.NEXORA_DOWNLOAD_ROUTE_CERTIFICATE=async") && html.includes('action:"progress"'));
 check("Sin emisión de certificados basada solo en almacenamiento local", html.split("certificateDocument({").length - 1 === 3);
 check("Diseño móvil incluido", html.includes('id="nexora-mobile-quality"') && html.includes(".toolbar button{width:44px;height:44px}"));
