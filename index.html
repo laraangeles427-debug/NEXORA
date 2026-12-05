@@ -397,19 +397,36 @@ body{background:var(--nx-black)}
 @media(max-width:390px){.primary-nav button{font-size:.62rem;padding:7px 3px}.brand-logo{width:39px;height:39px}}
 @media(prefers-reduced-motion:reduce){.primary-nav button{transition:none}}
 </style>
+<style id="nexora-interface-refinement-v1">
+.topbar .brand{flex:0 0 auto;width:58px;min-width:58px;justify-content:center}
+.topbar .brand-logo{width:52px;height:52px;max-width:none;object-fit:contain}
+.topbar .brand-wordmark{display:none!important}
+#updateAppManual{margin-top:7px;border-top:1px solid var(--line);color:var(--cyan);font-weight:800}
+.nexora-hero{min-height:590px;padding-top:54px;padding-bottom:60px;gap:20px}
+.nexora-hero .hero-copy{max-width:590px}
+.nexora-hero .hero-kicker{margin-bottom:12px}
+.nexora-hero .hero-welcome{max-width:440px}
+.nexora-hero .hero-ctas{display:flex;flex-wrap:wrap;gap:11px;margin-top:24px}
+.nexora-hero .hero-primary{min-width:190px}
+.nexora-hero .hero-visual{transform:scale(.88);transform-origin:center}
+.nexora-hero .float-finance,.nexora-hero .float-areas,.nexora-hero .visual-caption,.nexora-hero .hero-bottomline,.nexora-hero .hero-trust{display:none!important}
+.nexora-hero .float-progress{transform:scale(.92)}
+@media(max-width:700px){.topbar .brand{width:43px;min-width:43px}.topbar .brand-logo{width:40px;height:40px}.nexora-hero{padding:34px 0 44px;gap:0}.nexora-hero .hero-visual{transform:scale(.82);transform-origin:top center;margin-bottom:-48px}.nexora-hero .hero-ctas{display:grid;grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.nexora-hero *{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido principal</a>
 <aside class="update-banner" id="appUpdateBanner" role="status" aria-live="polite" hidden>
   <div class="update-copy"><strong>Hay una nueva versión de NEXORA</strong><p>Actualiza la aplicación para recibir las mejoras. No necesitas desinstalarla.</p></div>
-  <div class="update-actions"><button type="button" id="updateAppNow">Actualizar</button><button type="button" class="later" id="updateAppLater">Después</button></div>
+  <div class="update-actions"><button type="button" id="updateAppNow">Actualizar ahora</button><button type="button" class="later" id="updateAppLater">Después</button></div>
 </aside>
 <header class="topbar"><div class="container nav">
-<a href="#inicio" class="brand" aria-label="NEXORA, inicio"><img src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png" alt="Símbolo oficial de NEXORA" class="brand-logo"><span class="brand-wordmark"><span class="brand-name"><b>Nex</b><em>o</em><b>ra</b></span><small>Conectando conocimiento,<br>creando oportunidades.</small></span></a>
+<a href="#inicio" class="brand" aria-label="NEXORA, inicio"><img src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png?v=3" alt="Logotipo oficial de NEXORA" class="brand-logo"></a>
 <nav class="primary-nav" aria-label="Navegación principal"><button class="active" data-view="inicio">Inicio</button><button data-view="explorar">Explorar NEXORA</button><button data-view="historia">Conocer NEXORA</button><button data-view="nexora">Guía NEXORA</button><button data-view="planes">Planes</button></nav>
 <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú de más funciones" title="Más funciones">☰</button>
 <nav class="navlinks" id="navlinks" aria-label="Más funciones">
-<button data-view="aprender">Aulas virtuales</button><button data-view="laboratorio">Laboratorios</button><button data-view="comunidad">Comunidad</button><button data-view="accesibilidad">Accesibilidad</button><button data-view="perfil">Mi perfil</button><button data-view="planes">Planes</button><button data-view="asesoria">Herramientas</button><button data-view="simulacros">Evaluaciones</button>
+<button data-view="aprender">Aulas virtuales</button><button data-view="laboratorio">Laboratorios</button><button data-view="comunidad">Comunidad</button><button data-view="accesibilidad">Accesibilidad</button><button data-view="perfil">Mi perfil</button><button data-view="planes">Planes</button><button data-view="asesoria">Herramientas</button><button data-view="simulacros">Evaluaciones</button><button type="button" id="updateAppManual">↻ Actualizar ahora</button>
 </nav></div></header>
 <main id="main" tabindex="-1">
 <section class="view active" id="view-inicio">
@@ -419,24 +436,24 @@ body{background:var(--nx-black)}
       <img class="hero-logo" src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png" alt="Logotipo oficial de NEXORA">
       <h1>NEX<span>ORA</span></h1>
       <p class="hero-lead">Conectando conocimiento, <span>creando oportunidades.</span></p>
-      <p class="hero-welcome" role="status">Un espacio para aprender, practicar y desarrollar habilidades para la vida.</p>
+      <p class="hero-welcome" role="status">Aprende, practica y transforma tus conocimientos en decisiones para la vida.</p>
       <div class="hero-ctas">
         <button class="btn hero-primary" data-go="explorar">Explorar NEXORA <span aria-hidden="true">↗</span></button>
-        <button class="btn hero-secondary" data-go="historia">Conocer NEXORA · Nuestra historia</button>
+        
         <button class="btn hero-secondary" data-go="cuenta">Iniciar sesión o registrarme</button>
       </div>
-      <div class="hero-trust"><span>✦</span> Aprende a tu ritmo <i></i><span>◉</span> Un espacio para todos</div>
+      
     </div>
     <div class="hero-visual" aria-label="Vista ilustrativa de las herramientas de NEXORA">
       <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
       <div class="visual-glow"></div>
       <div class="visual-core"><div class="core-mark">N<span>.</span></div><div class="core-name">NEXORA</div><div class="core-caption">CONOCIMIENTO EN MOVIMIENTO</div></div>
       <div class="float-card float-progress"><div class="float-label"><span class="mini-icon">↗</span> TU PROGRESO</div><strong>Aprende. Avanza.</strong><div class="progress-mini"><span></span></div><small>Un paso más hacia tus metas</small></div>
-      <div class="float-card float-finance"><div class="float-label"><span class="mini-icon">◈</span> FINANZAS</div><div class="finance-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>Decisiones con propósito</strong></div>
-      <div class="float-card float-areas"><div class="area-dot"></div><div><strong>5 dimensiones</strong><small>Un ecosistema de conocimiento</small></div></div>
-      <div class="visual-caption">CONECTANDO CONOCIMIENTO <span>—</span> CREANDO OPORTUNIDADES</div>
+      
+      
+      
     </div>
-    <div class="hero-bottomline"><span>01 / APRENDE</span><span>02 / PRACTICA</span><span>03 / TRANSFORMA</span></div>
+    
   </div>
 
 
@@ -848,10 +865,12 @@ body{background:var(--nx-black)}
 <div class="voice-controls"><button type="button" id="voiceRead">▶ Leer sección</button><button type="button" id="voicePause">Ⅱ Pausar</button><button type="button" id="voiceRepeat">↻ Repetir</button><button type="button" id="voiceStop">■ Detener</button></div>
 <div class="voice-settings"><label for="nexoraQuestion">¿Qué deseas aprender?</label><textarea id="nexoraQuestion" rows="3" maxlength="4000" placeholder="Ej.: ¿Qué es un activo?" aria-label="Escribe tu pregunta para NEXORA"></textarea><button type="button" id="nexoraAsk">✨ Preguntar a NEXORA</button><button type="button" id="nexoraListen">🎙️ Preguntar por voz</button><div id="nexoraAnswer" class="result" role="status" aria-live="polite" hidden></div><button type="button" id="nexoraSpeakAnswer" hidden>🔊 Escuchar respuesta</button></div>
 <div class="voice-settings"><label for="voiceSpeed">Velocidad de lectura</label><select id="voiceSpeed"><option value=".98">Natural</option><option value="1.08">Alegre</option><option value="1.16" selected>Enérgica</option><option value="1.24">Impactante</option></select><label for="voiceChoice">Voz disponible</label><select id="voiceChoice"><option value="">Voz predeterminada</option></select><button type="button" id="voicePreview">▶ Probar esta voz</button></div><p class="voice-help">Ajustamos la lectura para dar más intención a las frases, marcar mejor las preguntas y exclamaciones y dejar pausas cortas entre ideas. Elige Alegre, Enérgica o Impactante y prueba cómo suena. La expresividad final depende de la voz disponible en tu dispositivo.</p></aside>
+<aside id="nexoraOfflineNotice" role="status" aria-live="polite" hidden style="position:fixed;z-index:1200;left:50%;bottom:18px;transform:translateX(-50%);width:min(560px,calc(100vw - 28px));padding:11px 16px;border:1px solid rgba(8,200,245,.45);border-radius:13px;background:#06172b;color:#f5f8ff;box-shadow:0 10px 32px #0008;font-size:.86rem;text-align:center">Estás sin conexión. El contenido guardado de NEXORA sigue disponible; el chat, el inicio de sesión y la sincronización necesitan internet.</aside>
 <div class="toolbar" aria-label="Controles rápidos de accesibilidad"><button id="quickTextDown" aria-label="Reducir texto" title="Reducir texto">A−</button><button id="quickTextUp" aria-label="Aumentar texto" title="Aumentar texto">A+</button><button id="quickContrast" aria-label="Cambiar contraste" title="Cambiar contraste">◐</button></div>
 <section class="view" id="view-privacidad"><div class="container page"><span class="eyebrow">Transparencia</span><h2 class="page-title">Privacidad y <span class="accent">datos</span></h2><p class="intro">Aviso provisional para la etapa de prototipo de NEXORA. Debe revisarse y completarse antes de abrir la plataforma al público general.</p><div class="panel"><h3>Qué datos puede utilizar el prototipo</h3><ul><li><strong>Cuenta:</strong> correo electrónico y los datos que escribas en el registro, como nombre para mostrar y área de interés.</li><li><strong>Progreso:</strong> resultados de aprendizaje, evaluaciones, actividad y preferencias guardados en el navegador y, cuando inicias sesión, sincronizados con la cuenta.</li><li><strong>Herramientas de dinero:</strong> los ingresos, gastos y notas que decidas registrar. Utiliza solo ejemplos ficticios; no introduzcas datos bancarios reales.</li><li><strong>Comunidad:</strong> la participación en la clasificación es opcional; el nombre para mostrar y las estadísticas pueden aparecer en la tabla si activas esa opción.</li></ul><h3>Dónde se guardan</h3><p>Parte de la información se guarda en el almacenamiento local del navegador. Si creas una cuenta, la autenticación y la sincronización utilizan servicios de Supabase configurados para el proyecto. Las políticas de acceso de la base de datos limitan los registros personales a su propietario; la clasificación tiene reglas específicas para los participantes que aceptan aparecer.</p><h3>Cómo usar NEXORA con cuidado</h3><ul><li>No compartas contraseñas, números de identidad, direcciones particulares, datos de tarjetas, claves bancarias ni información tributaria confidencial.</li><li>Si eres menor de edad, utiliza el prototipo con conocimiento de tu representante y las indicaciones de tu institución educativa.</li><li>La plataforma es educativa y no reemplaza asesoría contable, financiera o tributaria profesional.</li></ul><h3>Límites actuales</h3><p>El prototipo todavía no cuenta con una función de eliminación de cuenta ni con un procedimiento completo de solicitudes de acceso o eliminación de datos. Antes de un lanzamiento público, el equipo debe definir un canal de contacto oficial, plazos de conservación, procedimientos de eliminación y una política de privacidad completa.</p><p class="notice">Última revisión: 28 de octubre de 2026. Este aviso informa sobre el prototipo; no constituye una política legal definitiva.</p><button class="btn secondary" type="button" data-view="inicio">Volver al inicio</button></div></div></section>
 <section class="app-install-section"><div class="container app-install-inner"><div><span class="nx-kicker">NEXORA CONTIGO</span><h2>Instala NEXORA en tus dispositivos.</h2><p>Accede desde tu celular, tableta o computadora con una experiencia similar a una aplicación.</p><p class="app-install-help" id="installHelp" role="status">Disponible para instalar cuando tu navegador lo permita. Si no aparece la instalación automática, abre el menú del navegador y selecciona «Instalar aplicación» o «Añadir a pantalla de inicio».</p></div><button class="btn" type="button" id="installApp">＋ Instalar NEXORA</button></div></section>
 <footer class="footer"><div class="container footer-inner"><span><strong class="accent">NEXORA</strong> · Conectando conocimiento, creando oportunidades.</span><span>Prototipo educativo en desarrollo · <button class="text-button" type="button" data-view="privacidad">Privacidad y datos</button></span></div></footer>
+<script id="nexora-network-status">(function(){const n=document.getElementById("nexoraOfflineNotice");function sync(){if(n)n.hidden=navigator.onLine;}window.addEventListener("online",sync);window.addEventListener("offline",sync);sync();})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const viewNames=["inicio","explorar","historia","planes","tecnologia","inclusion","nexora","cuenta","perfil","aprender","asesoria","simulacros","laboratorio","play","comunidad","accesibilidad","privacidad"];
@@ -1707,10 +1726,8 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   });
 }
 
-// BIENVENIDA ACCESIBLE: mostrar los controles de voz al entrar e intentar leer la bienvenida.
-// Algunos navegadores bloquean el audio automático; en ese caso se informa cómo activarlo.
-function startAccessibleWelcome(){if(voiceModeEnabled())openVoiceGuide();voiceStatus.textContent="Bienvenido a NEXORA. Preparando la bienvenida por voz…";const welcome="Bienvenidos a NEXORA. Conectando conocimiento, creando oportunidades. Puedes aprender educación financiera, contabilidad y tributación, o hacer una pregunta a la inteligencia artificial de NEXORA. Si no escuchas la voz, activa el botón Leer sección o pulsa cualquier control de voz.";lastSpoken=welcome;if(!voiceSupported){voiceStatus.textContent="La lectura por voz no está disponible en este navegador. Usa un navegador compatible con voz.";return;}window.setTimeout(()=>{try{speak(welcome);if(!speechSynthesis.speaking&&!speechSynthesis.pending){voiceStatus.textContent="Bienvenido a NEXORA. Si no escuchas la bienvenida automática, pulsa Leer sección para escucharla.";}}catch(error){voiceStatus.textContent="Para escuchar la bienvenida, pulsa Leer sección. El navegador bloqueó el audio automático."; }},700);}
-if(document.readyState==="complete")startAccessibleWelcome();else window.addEventListener("load",startAccessibleWelcome,{once:true});
+// NEXO permanece cerrado y en silencio al entrar. Solo se activa por decisión de la persona.
+voiceStatus.textContent="Tu asistente está disponible cuando lo necesites. Pulsa «Habla con NEXO» para abrirlo.";
 // ASISTENTE IA NEXORA: la clave secreta permanece en el servidor Render.
 const NEXORA_API="https://nexora-ai-server-in49.onrender.com/api/chat";
 const questionBox=document.getElementById("nexoraQuestion"),askButton=document.getElementById("nexoraAsk"),listenButton=document.getElementById("nexoraListen"),answerBox=document.getElementById("nexoraAnswer"),speakAnswerButton=document.getElementById("nexoraSpeakAnswer");let latestNexoraAnswer="";
