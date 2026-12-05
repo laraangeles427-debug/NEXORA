@@ -612,46 +612,10 @@ body{background:var(--nx-black)}
 </style>
 
 </head>
-<body>
+<body class="nexora-intro-active">
 <a class="skip-link" href="#main">Saltar al contenido principal</a>
 <a class="skip-link" href="#main">Saltar al contenido principal</a>
-<aside class="update-banner" id="appUpdateBanner" role="status" aria-live="polite" hidden>
-  <div class="update-copy"><strong>Hay una nueva versión de NEXORA</strong><p>Actualiza la aplicación para recibir las mejoras. No necesitas desinstalarla.</p></div>
-  <div class="update-actions"><button type="button" id="updateAppNow">Actualizar ahora</button><button type="button" class="later" id="updateAppLater">Después</button></div>
-</aside>
-<header class="topbar"><div class="container nav">
-<a href="#inicio" class="brand" aria-label="NEXORA, inicio"><img src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png" alt="Logotipo oficial de NEXORA" class="brand-logo"></a>
-<nav class="primary-nav" aria-label="Navegación principal"><button class="active" data-view="inicio">Inicio</button><button data-view="explorar">Explorar NEXORA</button><button data-view="historia">Conocer NEXORA</button><button data-view="nexora">Guía NEXORA</button></nav>
-<button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú de más funciones" title="Más funciones">☰</button>
-<nav class="navlinks" id="navlinks" aria-label="Más funciones">
-<button data-view="aprender">Aulas virtuales</button><button data-view="laboratorio">Laboratorios</button><button data-view="comunidad">Comunidad</button><button data-view="accesibilidad">Accesibilidad</button><button data-view="perfil">Mi perfil</button><button data-view="planes">Planes</button><button data-view="asesoria">Herramientas</button><button data-view="simulacros">Evaluaciones</button><button type="button" id="updateAppManual">↻ Actualizar ahora</button>
-</nav></div></header>
-<main id="main" tabindex="-1">
-<section class="view active" id="view-inicio">
- <div class="nexora-home-shell">
-  <div class="nexora-home-stars" aria-hidden="true"></div>
-  <div class="container nexora-home">
-   <div class="nexora-home-copy">
-    <div class="home-eyebrow"><span></span> APRENDER · EXPERIMENTAR · CRECER</div>
-    <p class="home-overline">EL FUTURO DEL APRENDIZAJE COMIENZA AQUÍ</p>
-    <h1 class="home-wordmark">NEXORA</h1><p class="home-tagline">Tu conocimiento, <span>sin límites.</span></p>
-    <p class="home-description">Explora nuevas ideas, desarrolla habilidades y convierte lo que aprendes en decisiones que abren oportunidades.</p>
-    <div class="home-actions">
-     <button class="btn home-primary" data-go="explorar">Explorar NEXORA <span aria-hidden="true">↗</span></button>
-     <button class="btn home-secondary" data-go="explorar">Comenzar ahora</button>
-    </div>
-    <div class="home-note"><span class="home-note-mark">✦</span> Aprende a tu ritmo. Avanza a tu manera.</div>
-   </div>
-   <div class="nexora-brand-visual" aria-label="Logotipo oficial de NEXORA">
-    <div class="brand-visual-glow" aria-hidden="true"></div>
-    <img src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png" alt="Logotipo oficial de NEXORA">
-    <span class="brand-visual-caption">NEXORA · CONECTANDO CONOCIMIENTO</span>
-   </div>
-  </div>
-  <div class="container home-bottomline"><span>UN ESPACIO PARA DESCUBRIR LO QUE ERES CAPAZ DE LOGRAR</span><span class="home-bottomline-dash"></span><span>GUAYAQUIL · ECUADOR</span></div>
- </div>
-</section>
-
+<section id="nexoraIntro" class="nexora-intro" aria-label="Introducción a NEXORA">
 <section class="nx-discovery" aria-labelledby="nx-discovery-title">
  <div class="container nx-discovery-inner">
   <div class="nx-discovery-heading">
@@ -686,7 +650,7 @@ body{background:var(--nx-black)}
    <div><span class="nx-kicker">UNA IDEA PARA LLEVARTE</span><h3>El aprendizaje se demuestra en lo cotidiano.</h3><p>Imagina que recibes $300 en un mes. Si tus gastos previstos suman $220, quedan $80 por planificar. Antes de gastarlos, puedes revisar tus prioridades, reservar una parte para una meta y contemplar imprevistos.</p><small>Ejemplo didáctico. Los valores son hipotéticos y sirven para practicar la elaboración de un presupuesto.</small></div>
    <div class="nx-mini-budget" aria-label="Ejemplo didáctico de presupuesto mensual"><div class="nx-budget-total"><span>INGRESO DEL EJEMPLO</span><strong>$300</strong></div><div class="nx-budget-row"><span>Gastos previstos</span><b>$220</b></div><div class="nx-budget-track"><i></i></div><div class="nx-budget-row"><span>Saldo por planificar</span><b>$80</b></div><div class="nx-budget-track nx-budget-track-rest"><i></i></div><span class="nx-budget-note">Una decisión pequeña también puede empezar con conocimiento.</span></div>
   </div>
-  <div class="nx-discovery-cta"><div><span class="nx-kicker">TU SIGUIENTE PASO</span><h3>La mejor manera de conocer NEXORA es explorándola.</h3><p>Escoge un área y comienza desde donde estás.</p></div><button class="btn home-primary" data-go="explorar">Explorar las cinco áreas <span aria-hidden="true">↗</span></button></div>
+  
  </div>
 </section>
 
@@ -729,6 +693,56 @@ body{background:var(--nx-black)}
   <div class="nx-challenge-footer"><div><span class="nx-kicker">LA IDEA CENTRAL</span><strong>Aprender es pasar de «no sé» a «ahora sé cómo investigar, comprender y decidir».</strong></div><span class="nx-challenge-mark">N / X</span></div>
  </div>
 </section>
+ <div class="nx-intro-gateway" aria-labelledby="nx-intro-gateway-title">
+  <span class="nx-kicker">TU PRÓXIMO PASO</span>
+  <h2 id="nx-intro-gateway-title">La mejor manera de conocer NEXORA es explorándola.</h2>
+  <p>Ya conoces la idea. Ahora puedes entrar y descubrir todo lo que puedes aprender.</p>
+  <div class="nx-intro-gateway-actions">
+   <button class="btn home-primary" type="button" data-intro-enter="explorar">Explorar las cinco áreas <span aria-hidden="true">↗</span></button>
+   <button class="btn home-secondary" type="button" data-intro-enter="inicio">Conocer a NEXORA</button>
+  </div>
+  <small>Tu recorrido comienza aquí. Puedes volver a estas ideas cuando quieras.</small>
+ </div>
+
+</section>
+<aside class="update-banner" id="appUpdateBanner" role="status" aria-live="polite" hidden>
+  <div class="update-copy"><strong>Hay una nueva versión de NEXORA</strong><p>Actualiza la aplicación para recibir las mejoras. No necesitas desinstalarla.</p></div>
+  <div class="update-actions"><button type="button" id="updateAppNow">Actualizar ahora</button><button type="button" class="later" id="updateAppLater">Después</button></div>
+</aside>
+<header class="topbar"><div class="container nav">
+<a href="#inicio" class="brand" aria-label="NEXORA, inicio"><img src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png" alt="Logotipo oficial de NEXORA" class="brand-logo"></a>
+<nav class="primary-nav" aria-label="Navegación principal"><button class="active" data-view="inicio">Inicio</button><button data-view="explorar">Explorar NEXORA</button><button data-view="historia">Conocer NEXORA</button><button data-view="nexora">Guía NEXORA</button></nav>
+<button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Abrir menú de más funciones" title="Más funciones">☰</button>
+<nav class="navlinks" id="navlinks" aria-label="Más funciones">
+<button data-view="aprender">Aulas virtuales</button><button data-view="laboratorio">Laboratorios</button><button data-view="comunidad">Comunidad</button><button data-view="accesibilidad">Accesibilidad</button><button data-view="perfil">Mi perfil</button><button data-view="planes">Planes</button><button data-view="asesoria">Herramientas</button><button data-view="simulacros">Evaluaciones</button><button type="button" id="updateAppManual">↻ Actualizar ahora</button>
+</nav></div></header>
+<main id="main" tabindex="-1">
+<section class="view active" id="view-inicio">
+ <div class="nexora-home-shell">
+  <div class="nexora-home-stars" aria-hidden="true"></div>
+  <div class="container nexora-home">
+   <div class="nexora-home-copy">
+    <div class="home-eyebrow"><span></span> APRENDER · EXPERIMENTAR · CRECER</div>
+    <p class="home-overline">EL FUTURO DEL APRENDIZAJE COMIENZA AQUÍ</p>
+    <h1 class="home-wordmark">NEXORA</h1><p class="home-tagline">Tu conocimiento, <span>sin límites.</span></p>
+    <p class="home-description">Explora nuevas ideas, desarrolla habilidades y convierte lo que aprendes en decisiones que abren oportunidades.</p>
+    <div class="home-actions">
+     <button class="btn home-primary" data-go="explorar">Explorar NEXORA <span aria-hidden="true">↗</span></button>
+     <button class="btn home-secondary" data-go="explorar">Comenzar ahora</button>
+    </div>
+    <div class="home-note"><span class="home-note-mark">✦</span> Aprende a tu ritmo. Avanza a tu manera.</div>
+   </div>
+   <div class="nexora-brand-visual" aria-label="Logotipo oficial de NEXORA">
+    <div class="brand-visual-glow" aria-hidden="true"></div>
+    <img src="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png" alt="Logotipo oficial de NEXORA">
+    <span class="brand-visual-caption">NEXORA · CONECTANDO CONOCIMIENTO</span>
+   </div>
+  </div>
+  <div class="container home-bottomline"><span>UN ESPACIO PARA DESCUBRIR LO QUE ERES CAPAZ DE LOGRAR</span><span class="home-bottomline-dash"></span><span>GUAYAQUIL · ECUADOR</span></div>
+ </div>
+</section>
+
+
 <section class="view" id="view-historia"><div class="container page">
  <span class="nx-kicker">NEXORA · NUESTRA HISTORIA</span><h1 class="page-title">Una idea que nació para abrir oportunidades.</h1>
  <p class="intro">NEXORA comenzó como una iniciativa educativa vinculada al aprendizaje de Contabilidad. La necesidad era clara: acercar conocimientos útiles a más personas, con explicaciones comprensibles y oportunidades reales para practicar.</p>
@@ -1149,6 +1163,7 @@ const viewNames=["inicio","explorar","historia","planes","tecnologia","inclusion
 const views=[...document.querySelectorAll(".view")],navButtons=[...document.querySelectorAll("[data-view]")],navlinks=document.getElementById("navlinks"),menuToggle=document.getElementById("menuToggle");
 window.NEXORA_PENDING_VIEW=null;
 function showView(name,historyUpdate=true){if(window.NEXORA_PRIVACY_REQUIRED&&name!=="privacidad")name="privacidad";if(!viewNames.includes(name))name="inicio";if(["explorar","historia","nexora"].includes(name)&&!window.NEXORA_AUTH_STATE?.user?.id){window.NEXORA_PENDING_VIEW=name;name="cuenta";const status=document.getElementById("accountStatusText");if(status)status.textContent="Para continuar, crea tu cuenta o inicia sesión. Al entrar volverás a la sección que elegiste.";const login=document.getElementById("loginMessage");if(login){login.hidden=false;login.textContent="Primero crea tu cuenta o inicia sesión para acceder a esta sección.";}requestAnimationFrame(()=>{const register=document.getElementById("nexoraRegister");register?.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("displayName")?.focus({preventScroll:true});});}if(name==="aprender"&&!window.NEXORA_ACTIVE_LEARNING_AREA)name="explorar";if(name!=="aprender")window.NEXORA_ACTIVE_LEARNING_AREA=null;if(name==="simulacros"){name="aprender";window.NEXORA_NAV_NOTICE="Las evaluaciones se habilitan desde cada aula, después de completar la clase, la práctica y el reto aplicado.";}if(name==="aprender"&&!(window.NEXORA_AUTH_STATE?.user?.id)){name="cuenta";const status=document.getElementById("accountStatusText");if(status)status.textContent="Para comenzar a aprender, primero crea tu cuenta o inicia sesión. Así podremos guardar tu progreso y tus logros.";const login=document.getElementById("loginMessage");if(login){login.hidden=false;login.textContent="Inicia sesión o crea tu cuenta para acceder a los módulos de aprendizaje.";}}if(name==="perfil")renderProfile();views.forEach(v=>{const active=v.id==="view-"+name;v.classList.toggle("active",active);v.setAttribute("aria-hidden",String(!active));});navButtons.forEach(b=>{const active=b.dataset.view===name;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});navlinks.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰";menuToggle.setAttribute("aria-label","Abrir menú de más funciones");if(historyUpdate&&location.hash!=="#"+name)history.pushState({view:name},"","#"+name);window.scrollTo({top:0,behavior:"auto"});if(window.NEXORA_NAV_NOTICE){const intro=document.getElementById("learningIntro");if(intro){intro.hidden=false;intro.textContent=window.NEXORA_NAV_NOTICE;}window.NEXORA_NAV_NOTICE="";}if(typeof window.speechSynthesis!=="undefined")window.speechSynthesis.cancel();}
+document.querySelectorAll("[data-intro-enter]").forEach(b=>b.addEventListener("click",()=>{document.body.classList.remove("nexora-intro-active");const target=b.dataset.introEnter||"inicio";showView(target);document.getElementById("main")?.focus({preventScroll:true});}));
 navButtons.forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.go)));menuToggle.addEventListener("click",()=>{const open=navlinks.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.textContent=open?"✕":"☰";menuToggle.setAttribute("aria-label",open?"Cerrar menú de más funciones":"Abrir menú de más funciones");});window.addEventListener("popstate",()=>showView(location.hash.slice(1)||"inicio",false));window.addEventListener("hashchange",()=>{const n=location.hash.slice(1);if(viewNames.includes(n))showView(n,false);});showView("inicio",false);if(location.hash)history.replaceState({view:"inicio"},"",location.pathname+location.search);
 
 // Ruta de aprendizaje dentro de una sola página: Aprender → Clase → Práctica → Calculadora.
@@ -3129,6 +3144,25 @@ input:focus,select:focus,textarea:focus{border-color:var(--nx-cyan);box-shadow:0
 @media(max-width:760px){.nexora-home{gap:18px}.home-wordmark{font-size:clamp(3.6rem,17vw,5.2rem)}.home-description{font-size:.97rem;line-height:1.72}.home-bottomline{letter-spacing:.08em}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.card,.panel,.chart-panel{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}.card:hover,.chart-panel:hover{transform:translateY(-3px);border-color:rgba(8,200,245,.3);box-shadow:0 17px 38px rgba(0,0,0,.2)}}
 @media(prefers-reduced-motion:reduce){.brand-logo,.home-primary,.home-secondary,.card,.chart-panel{transition:none!important}.brand:hover .brand-logo,.home-primary:hover,.card:hover,.chart-panel:hover{transform:none!important}}
+
+/* NEXORA — recorrido introductorio previo a la página principal */
+body.nexora-intro-active{overflow-x:hidden}
+body.nexora-intro-active>.topbar,body.nexora-intro-active>#main,body.nexora-intro-active>.update-banner{display:none!important}
+.nexora-intro{position:relative;min-height:100vh;padding:clamp(24px,4vw,52px) 0 56px;background:radial-gradient(ellipse at 50% 0%,rgba(8,200,245,.11),transparent 43%),linear-gradient(145deg,#050d1b,#07172b 58%,#040a15);color:#f5f9ff}
+.nexora-intro:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(90,180,230,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(90,180,230,.09) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+.nexera-intro>*{position:relative}
+.nexora-intro>.nx-discovery,.nexora-intro>.nx-challenge-zone{position:relative;z-index:1}
+.nexora-intro .nx-discovery{padding-top:8px}
+.nexora-intro .nx-challenge-zone{padding-bottom:12px}
+.nx-intro-gateway{position:relative;z-index:1;width:min(1100px,calc(100% - 40px));margin:34px auto 0;padding:clamp(26px,4vw,48px);text-align:center;border:1px solid rgba(8,200,245,.25);border-radius:24px;background:linear-gradient(135deg,rgba(12,35,61,.96),rgba(7,21,39,.96));box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.nx-intro-gateway h2{max-width:760px;margin:10px auto 12px;font-size:clamp(1.8rem,4vw,3rem);line-height:1.12;letter-spacing:-.04em}
+.nx-intro-gateway>p{max-width:620px;margin:0 auto;color:#afc2d7;line-height:1.75}
+.nx-intro-gateway-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0 14px}
+.nx-intro-gateway-actions .btn{min-height:52px;padding:14px 22px}
+.nx-intro-gateway>small{color:#829bb5;font-size:.78rem}
+body:not(.nexora-intro-active) .nexora-intro{display:none}
+@media(max-width:640px){.nexora-intro{padding-top:18px}.nx-intro-gateway{width:calc(100% - 28px);padding:24px 18px}.nx-intro-gateway-actions{flex-direction:column}.nx-intro-gateway-actions .btn{width:100%}}
+@media(prefers-reduced-motion:no-preference){.nx-intro-gateway{animation:nxGatewayIn .65s ease-out both}@keyframes nxGatewayIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}}
 </style>
 
 </body>
