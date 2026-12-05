@@ -1696,7 +1696,7 @@ function renderLearningProgress(){
   ? "Has aprobado "+completed+" de 100 niveles de la ruta NEXORA ("+percent+"%). Cada área mantiene su avance independiente."
   : attempted
    ? "Has iniciado "+attempted+" niveles. El progreso se registra por separado en cada área."
-   : "Tu ruta contempla 100 niveles independientes (20 por área). Actualmente hay una base inicial de aprendizaje en las tres primeras áreas; las demás rutas se habilitarán cuando sus clases y evaluaciones estén listas.";
+   : "Tu ruta contempla 100 niveles independientes: 20 en cada una de las cinco áreas. Avanza en cada ruta de forma secuencial; el acceso a cada nivel depende de completar y aprobar los requisitos anteriores.";
  details.replaceChildren();
  states.forEach(area=>{
   const card=document.createElement("article");card.className="progress-subject";
@@ -2723,14 +2723,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
    const [title,concept,action,scenario,outcome,example]=item;
    const offset=(area==="tecnologia"||area==="inclusion")?0:3;
    const level=levelDefs[index+offset].id,number=index+offset+1;
-   const weakIdea="Actuar sin revisar datos, documentos ni condiciones del caso.";
-   const weakAction="Aplicar una regla general sin comprobar si corresponde a esta situación.";
-   const weakOutcome="Aumentar errores y tomar una decisión sin evidencia suficiente.";
+   const misconceptions={
+    finanzas:{idea:"El presupuesto solo sirve cuando los ingresos son iguales todos los meses.",action:"Elegir una opción por su precio o cuota sin revisar el costo total, el plazo y las obligaciones.",outcome:"Comprometer el dinero disponible sin comprobar el saldo ni los gastos prioritarios."},
+    contabilidad:{idea:"Si el debe y el haber cuadran, todos los registros necesariamente son correctos.",action:"Registrar una operación sin revisar el documento fuente ni la cuenta que realmente cambia.",outcome:"Forzar el cuadre sin investigar la diferencia ni conservar el soporte."},
+    tributacion:{idea:"Todos los contribuyentes tienen las mismas tarifas, fechas y obligaciones.",action:"Aplicar una tarifa o un vencimiento recordado sin verificar la operación, el régimen y el período en el SRI.",outcome:"Concluir una obligación sin comprobar el RUC, la actividad y la norma vigente."},
+    tecnologia:{idea:"El primer resultado de un buscador siempre es correcto y seguro.",action:"Abrir enlaces o instalar archivos sin comprobar el dominio, el origen y los permisos solicitados.",outcome:"Compartir información sin verificar su fuente ni proteger los datos."},
+    inclusion:{idea:"Una sola forma de navegación funciona para todas las personas.",action:"Diseñar para un único tipo de usuario y eliminar alternativas de teclado, lectura, subtítulos o contraste.",outcome:"Publicar un recurso sin probar distintas formas de acceso y comprensión."}
+   };
+   const wrong=misconceptions[area]||misconceptions.tecnologia;
    const practice=[
-    makeRotatedQuestion("¿Qué afirmación describe mejor el tema «"+title+"»?",concept,weakIdea,"Una definición que no guarda relación con el tema.",concept,number%3,"Comprensión"),
-    makeRotatedQuestion("En este tema, ¿qué procedimiento es el más adecuado?",action,weakAction,"Omitir la revisión y completar el proceso de memoria.",action, (number+1)%3,"Aplicación"),
-    makeRotatedQuestion("Ante el caso planteado, ¿qué decisión respeta el procedimiento aprendido?",scenario,weakAction,"Compartir datos sensibles o alterar registros para terminar más rápido.",scenario,(number+2)%3,"Análisis"),
-    makeRotatedQuestion("¿Qué resultado demuestra que se aplicó correctamente el aprendizaje?",outcome,weakOutcome,"Concluir sin conservar evidencia ni revisar los resultados.",outcome,(number+1)%3,"Evaluación")
+    makeRotatedQuestion("En «"+title+"», ¿qué explicación representa el concepto central?",concept,wrong.idea,"Una afirmación que no corresponde al tema estudiado.",concept,number%3,"Comprensión"),
+    makeRotatedQuestion("¿Qué procedimiento permite trabajar este tema con rigor?",action,wrong.action,"Completar el proceso de memoria sin revisar los datos del caso.",action,(number+1)%3,"Aplicación"),
+    makeRotatedQuestion("Caso: "+scenario+" ¿Qué error concreto debe evitarse?",wrong.action,action,"Ignorar por completo el contexto y actuar sin comprobar nada.",wrong.action,(number+2)%3,"Análisis"),
+    makeRotatedQuestion("¿Qué resultado o evidencia mostraría que se alcanzó el objetivo de «"+title+"»?",outcome,wrong.outcome,"Dar el tema por terminado sin revisar el resultado ni justificarlo.",outcome,(number+1)%3,"Evaluación")
    ];
    const html="<article class='lesson-class'><span class='eyebrow'>RUTA "+areaNames[area].toUpperCase()+" · NIVEL "+number+" DE 20 · CONTENIDO 2026</span><h4>"+escapeHtml(title)+"</h4><h4>Objetivo de aprendizaje</h4><p>Al terminar esta clase podrás explicar el concepto, aplicarlo a un caso y justificar tu decisión con datos o fuentes apropiadas.</p><h4>1. Concepto esencial</h4><p>"+escapeHtml(concept)+"</p><h4>2. Procedimiento de trabajo</h4><p>"+escapeHtml(action)+"</p><h4>3. Caso aplicado</h4><p>"+escapeHtml(scenario)+"</p><h4>4. Ejemplo resuelto o criterio de comprobación</h4><p>"+escapeHtml(example)+"</p><div class='notice'><strong>Resultado esperado:</strong> "+escapeHtml(outcome)+"</div><h4>5. Comprueba antes de avanzar</h4><ul><li>¿Qué dato o documento respalda tu respuesta?</li><li>¿Qué supuesto estás utilizando?</li><li>¿Qué podría cambiar si se modifica la fecha, la operación o el contexto?</li></ul>"+(sourceNotes[area]||"")+"</article>";
    learningLessons[area][level]={title,html,questions:practice};
