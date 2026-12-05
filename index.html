@@ -455,6 +455,23 @@ body{background:var(--nx-black)}
 @media(max-width:520px){.nexora-home-shell{min-height:calc(100svh - 66px)}.nexora-home{padding-top:32px}.home-eyebrow{font-size:.61rem;letter-spacing:.13em}.home-overline{font-size:.63rem;margin-top:26px}.nexora-home-copy h1{font-size:clamp(3.1rem,15vw,4.7rem)}.home-description{font-size:.96rem;line-height:1.65;margin-top:18px}.home-actions{display:grid;grid-template-columns:1fr;width:min(100%,350px);margin:24px auto 0}.home-actions .btn{width:100%}.home-note{font-size:.78rem;margin-top:18px}.nexora-universe{width:min(100vw - 24px,390px);margin:-4px auto -16px}.universe-node{padding:8px 10px;font-size:.68rem;gap:6px}.universe-node i{font-size:1rem}.home-bottomline{font-size:.52rem;letter-spacing:.1em;gap:9px}.universe-core{width:41%}}
 @media(prefers-reduced-motion:reduce){.nexora-home-shell *, .nexora-home-shell *:before,.nexora-home-shell *:after{animation:none!important;transition:none!important}}
 </style>
+<style id="nexora-home-aurora-v3">
+.nexora-home-shell{background:radial-gradient(ellipse at 78% 43%,rgba(0,195,255,.28),transparent 31%),radial-gradient(ellipse at 67% 77%,rgba(120,56,255,.2),transparent 34%),radial-gradient(ellipse at 12% 12%,rgba(0,111,255,.18),transparent 30%),linear-gradient(125deg,#020817 0%,#071a38 44%,#09122d 72%,#030817 100%)}
+.nexora-home-shell:after{content:"";position:absolute;z-index:-1;inset:auto -12% -45% 38%;height:75%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,195,255,.16),rgba(95,49,255,.07) 42%,transparent 70%);filter:blur(28px);pointer-events:none}
+.nexora-home-copy h1.home-wordmark{font-size:clamp(4.2rem,10.2vw,9.1rem);line-height:.88;letter-spacing:-.085em;font-weight:950;color:transparent;background:linear-gradient(100deg,#fff 0%,#d8f8ff 22%,#35caff 52%,#8b8bff 78%,#fff 100%);background-size:220% auto;background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 8px 30px rgba(0,170,255,.24));animation:wordmarkShine 9s ease-in-out infinite}
+.home-tagline{margin:20px 0 0;color:#e7f5ff;font-size:clamp(1.25rem,2.2vw,1.8rem);font-weight:650;letter-spacing:-.025em}
+.home-tagline span{color:#4adfff;text-shadow:0 0 25px rgba(8,200,245,.25)}
+.home-overline{margin-top:30px}
+.universe-halo{background:radial-gradient(circle,rgba(0,199,255,.26),rgba(110,75,255,.1) 47%,transparent 73%)}
+.universe-core{background:radial-gradient(circle at 35% 25%,#17638b 0%,#10254d 53%,#080d25 100%);border-color:rgba(136,237,255,.78);box-shadow:0 0 0 10px rgba(8,200,245,.045),0 0 70px rgba(0,169,255,.36),0 0 110px rgba(111,72,255,.16),inset 0 0 40px rgba(8,200,245,.2)}
+.universe-ring{border-color:rgba(100,210,255,.3);box-shadow:0 0 30px rgba(0,185,255,.09)}
+.universe-node{background:linear-gradient(135deg,rgba(10,44,76,.96),rgba(22,20,57,.9));border-color:rgba(105,208,255,.42);box-shadow:0 12px 34px rgba(0,0,0,.3),0 0 26px rgba(0,174,255,.13)}
+.home-primary{background:linear-gradient(105deg,#0878ee,#08c8f5 65%,#61e8ff)!important;color:#031225!important;border:0!important;box-shadow:0 12px 36px rgba(0,165,255,.32),inset 0 1px rgba(255,255,255,.45)}
+.home-secondary{background:linear-gradient(130deg,rgba(24,45,91,.7),rgba(8,27,49,.7))!important;border-color:rgba(143,135,255,.52)!important}
+@keyframes wordmarkShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(max-width:520px){.nexora-home-copy h1.home-wordmark{font-size:clamp(3.8rem,17vw,6rem)}.home-tagline{font-size:1.18rem;margin-top:15px}}
+@media(prefers-reduced-motion:reduce){.nexora-home-copy h1.home-wordmark{animation:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido principal</a>
@@ -477,7 +494,7 @@ body{background:var(--nx-black)}
    <div class="nexora-home-copy">
     <div class="home-eyebrow"><span></span> APRENDER · EXPERIMENTAR · CRECER</div>
     <p class="home-overline">EL FUTURO DEL APRENDIZAJE COMIENZA AQUÍ</p>
-    <h1>Tu conocimiento.<br><span>Sin límites.</span></h1>
+    <h1 class="home-wordmark">NEXORA</h1><p class="home-tagline">Tu conocimiento, <span>sin límites.</span></p>
     <p class="home-description">Explora nuevas ideas, desarrolla habilidades y convierte lo que aprendes en decisiones que abren oportunidades.</p>
     <div class="home-actions">
      <button class="btn home-primary" data-go="explorar">Explorar NEXORA <span aria-hidden="true">↗</span></button>
@@ -903,7 +920,7 @@ body{background:var(--nx-black)}
 
 <button type="button" id="voiceToggle" class="voice-toggle" aria-controls="voicePanel" aria-expanded="false" aria-label="Abrir NEXO y las herramientas de accesibilidad">✦ Habla con NEXO</button>
 <aside class="voice" id="voicePanel" aria-label="Guía por Voz NEXORA" hidden><div class="voice-head"><div class="voice-symbol" aria-hidden="true">♫</div><div><strong>NEXO · Compañero inteligente</strong><p id="voiceStatus" role="status" aria-live="polite">Tu asistente de aprendizaje</p></div><button type="button" id="voiceClose" class="voice-close" aria-label="Cerrar guía por voz" title="Cerrar guía">×</button></div>
-<div class="voice-controls"><button type="button" id="voiceRead">▶ Leer sección</button><button type="button" id="voicePause">Ⅱ Pausar</button><button type="button" id="voiceRepeat">↻ Repetir</button><button type="button" id="voiceStop">■ Detener</button></div>
+<div class="voice-controls"><button type="button" id="voiceWelcome">✦ Reproducir bienvenida</button><button type="button" id="voiceRead">▶ Leer sección</button><button type="button" id="voicePause">Ⅱ Pausar</button><button type="button" id="voiceRepeat">↻ Repetir</button><button type="button" id="voiceStop">■ Detener</button></div>
 <div class="voice-settings"><label for="nexoraQuestion">¿Qué deseas aprender?</label><textarea id="nexoraQuestion" rows="3" maxlength="4000" placeholder="Ej.: ¿Qué es un activo?" aria-label="Escribe tu pregunta para NEXORA"></textarea><button type="button" id="nexoraAsk">✨ Preguntar a NEXORA</button><button type="button" id="nexoraListen">🎙️ Preguntar por voz</button><div id="nexoraAnswer" class="result" role="status" aria-live="polite" hidden></div><button type="button" id="nexoraSpeakAnswer" hidden>🔊 Escuchar respuesta</button></div>
 <div class="voice-settings"><label for="voiceSpeed">Velocidad de lectura</label><select id="voiceSpeed"><option value=".98">Natural</option><option value="1.08">Alegre</option><option value="1.16" selected>Enérgica</option><option value="1.24">Impactante</option></select><label for="voiceChoice">Voz disponible</label><select id="voiceChoice"><option value="">Voz predeterminada</option></select><button type="button" id="voicePreview">▶ Probar esta voz</button></div><p class="voice-help">Ajustamos la lectura para dar más intención a las frases, marcar mejor las preguntas y exclamaciones y dejar pausas cortas entre ideas. Elige Alegre, Enérgica o Impactante y prueba cómo suena. La expresividad final depende de la voz disponible en tu dispositivo.</p></aside>
 <aside id="nexoraOfflineNotice" role="status" aria-live="polite" hidden style="position:fixed;z-index:1200;left:50%;bottom:18px;transform:translateX(-50%);width:min(560px,calc(100vw - 28px));padding:11px 16px;border:1px solid rgba(8,200,245,.45);border-radius:13px;background:#06172b;color:#f5f8ff;box-shadow:0 10px 32px #0008;font-size:.86rem;text-align:center">Estás sin conexión. El contenido guardado de NEXORA sigue disponible; el chat, el inicio de sesión y la sincronización necesitan internet.</aside>
@@ -1696,6 +1713,7 @@ const voicePanel=document.getElementById("voicePanel"),voiceToggle=document.getE
 function loadVoices(){if(!voiceSupported)return;voices=speechSynthesis.getVoices();const old=voiceChoice.value;voiceChoice.replaceChildren();const opt=document.createElement("option");opt.value="";opt.textContent="Elegir automáticamente";voiceChoice.appendChild(opt);voices.forEach((v,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=`${v.name} (${v.lang})`;voiceChoice.appendChild(o);});if(old&&voices[Number(old)])voiceChoice.value=old;else{const spanish=voices.map((v,i)=>({v,i})).filter(x=>/^es([-_]|$)/i.test(x.v.lang));const preferred=spanish.find(x=>/microsoft.*(elvira|dalia|jorge|paloma|helena|laura|pablo|sabina|monica|mónica)|neural|natural/i.test(x.v.name))||spanish.find(x=>/google.*español/i.test(x.v.name))||spanish.find(x=>/es-EC|es-MX|es-CO|es-ES/i.test(x.v.lang))||spanish[0];if(preferred)voiceChoice.value=String(preferred.i);}}
 function stopSpeech(update=true){speechToken++;if(voiceSupported)speechSynthesis.cancel();document.getElementById("voicePause").textContent="Ⅱ Pausar";if(update)voiceStatus.textContent="Lectura detenida.";}
 function speak(text){if(!voiceSupported){voiceStatus.textContent="Este navegador no admite lectura por voz.";return;}text=String(text||"").replace(/\s+/g," ").trim();if(!text){voiceStatus.textContent="No hay contenido para leer.";return;}lastSpoken=text;stopSpeech(false);const token=speechToken;const chunks=(text.match(/[^.!?;]+[.!?;]?/g)||[text]).map(s=>s.trim()).filter(Boolean);let index=0;document.getElementById("voicePause").textContent="Ⅱ Pausar";function next(){if(token!==speechToken||index>=chunks.length){if(token===speechToken)voiceStatus.textContent="Lectura finalizada.";return;}const phrase=chunks[index],u=new SpeechSynthesisUtterance(phrase),chosen=voiceChoice.value!==""?voices[Number(voiceChoice.value)]:null,baseRate=Number(voiceSpeed.value)||1.16;u.lang=chosen?.lang||"es-EC";if(chosen)u.voice=chosen;u.rate=Math.max(.9,Math.min(1.3,baseRate+(phrase.length<55?.025:0)));u.pitch=/[!?]$/.test(phrase)?1.09:1.03;u.volume=1;u.onstart=()=>{if(token===speechToken)voiceStatus.textContent=`Leyendo… ${index+1}/${chunks.length}`;};u.onend=()=>{if(token!==speechToken)return;index++;setTimeout(next,/[!?]$/.test(phrase)?180:90);};u.onerror=e=>{if(token===speechToken&&e.error!=="canceled"&&e.error!=="interrupted")voiceStatus.textContent="No se pudo reproducir. Inténtalo de nuevo.";};speechSynthesis.speak(u);}next();}
+document.getElementById("voiceWelcome").addEventListener("click",()=>speak("¡Hey, hola! Soy NEXO. ¡Bienvenida a NEXORA! Este es tu espacio para aprender, experimentar y convertir tus conocimientos en oportunidades. ¡Vamos con todo!"));
 document.getElementById("voicePreview").addEventListener("click",()=>speak("¡Hey, hola! Soy NEXORA. ¡Y aprender sobre tu dinero puede ser mucho más fácil de lo que imaginas! Aquí vas a descubrir ideas prácticas, tomar mejores decisiones y convertir el conocimiento en oportunidades reales. ¿Empezamos? ¡Vamos con todo!"));
 function readElement(id){const el=document.getElementById(id);if(!el||el.hidden){voiceStatus.textContent="Todavía no hay contenido disponible para leer.";return;}speak(el.innerText||el.textContent);}
 document.getElementById("voiceRead").addEventListener("click",()=>{const active=document.querySelector(".view.active");if(!active)return;const clone=active.cloneNode(true);clone.querySelectorAll("button,input,select,textarea,script,style,[hidden],[aria-hidden='true']").forEach(e=>e.remove());speak(clone.innerText||clone.textContent);});document.getElementById("voicePause").addEventListener("click",()=>{if(!voiceSupported)return;if(speechSynthesis.speaking&&!speechSynthesis.paused){speechSynthesis.pause();document.getElementById("voicePause").textContent="▶ Continuar";voiceStatus.textContent="Lectura pausada.";}else if(speechSynthesis.paused){speechSynthesis.resume();document.getElementById("voicePause").textContent="Ⅱ Pausar";voiceStatus.textContent="Continuando lectura…";}else voiceStatus.textContent="Pulsa Leer sección para empezar.";});document.getElementById("voiceRepeat").addEventListener("click",()=>speak(lastSpoken||"Bienvenido a NEXORA. Pulsa Leer sección para escuchar el contenido."));document.getElementById("voiceStop").addEventListener("click",()=>stopSpeech());if(voiceSupported){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}else{voiceStatus.textContent="La voz no está disponible en este navegador.";document.querySelectorAll(".voice button").forEach(b=>b.disabled=true);}window.addEventListener("beforeunload",()=>{if(voiceSupported)speechSynthesis.cancel();});
@@ -1712,9 +1730,31 @@ function renderVoiceMode(){
   if(voiceModeStatus)voiceModeStatus.textContent=enabled?"Modo de voz activado. NEXORA intentará darte la bienvenida hablada al entrar. Si el navegador bloquea el audio, toca Leer sección.":"Modo de voz desactivado.";
 }
 if(voiceModeButton){voiceModeButton.addEventListener("click",()=>{try{localStorage.setItem("nexora-voice-mode",voiceModeEnabled()?"off":"on");}catch(e){}renderVoiceMode();if(voiceModeEnabled()){openVoiceGuide();speak("Modo de voz de NEXORA activado. Bienvenida. Puedes escuchar las lecciones y consultar a la inteligencia artificial.");}});renderVoiceMode();}
-window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;if(installButton)installButton.hidden=false;});
-if(installButton){installButton.addEventListener("click",async()=>{if(!deferredInstallPrompt){const help=document.getElementById("installHelp");if(help){const ua=navigator.userAgent||"";help.textContent=/iPhone|iPad|iPod/i.test(ua)?"En Safari: toca Compartir y selecciona «Añadir a pantalla de inicio».":/Android/i.test(ua)?"En Chrome: abre el menú ⋮ y selecciona «Instalar aplicación» o «Añadir a pantalla de inicio».":"En Chrome o Edge: abre el menú del navegador y selecciona «Instalar NEXORA» o «Aplicaciones → Instalar este sitio como aplicación».";}return;}deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;const help=document.getElementById("installHelp");if(help)help.textContent=choice?.outcome==="accepted"?"NEXORA se está instalando en tu dispositivo.":"Puedes instalar NEXORA más tarde desde el menú del navegador.";});}
-window.addEventListener("appinstalled",()=>{if(installButton)installButton.hidden=true;});
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;if(installButton){installButton.hidden=false;installButton.disabled=false;installButton.textContent="＋ Instalar NEXORA";}updateInstallHelp("Tu dispositivo permite instalar NEXORA directamente desde este botón.");});
+function updateInstallHelp(message){const help=document.getElementById("installHelp");if(help)help.textContent=message;}
+function installInstructions(){
+ const ua=navigator.userAgent||"";
+ if(/iPhone|iPad|iPod/i.test(ua))return "Para instalarla en iPhone o iPad: abre esta página en Safari, toca Compartir y elige «Añadir a pantalla de inicio». Después pulsa «Añadir».";
+ if(/Android/i.test(ua))return "Para instalarla en Android: abre NEXORA en Chrome, toca el menú ⋮ y selecciona «Instalar aplicación» o «Añadir a pantalla de inicio».";
+ return "Para instalarla en computadora: abre NEXORA en Chrome o Edge y usa el icono de instalación de la barra de direcciones o el menú del navegador → «Instalar NEXORA».";
+}
+if(installButton){
+ installButton.addEventListener("click",async()=>{
+  if(window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone){updateInstallHelp("NEXORA ya está instalada en este dispositivo.");return;}
+  if(!deferredInstallPrompt){updateInstallHelp(installInstructions());return;}
+  const promptEvent=deferredInstallPrompt;
+  deferredInstallPrompt=null;
+  installButton.disabled=true;
+  installButton.textContent="Abriendo instalación…";
+  try{
+   await promptEvent.prompt();
+   const choice=await promptEvent.userChoice;
+   updateInstallHelp(choice?.outcome==="accepted"?"¡Perfecto! NEXORA se está instalando en tu dispositivo.":"La instalación se canceló. Puedes intentarlo nuevamente desde este botón o el menú del navegador.");
+  }catch(error){updateInstallHelp(installInstructions());}
+  finally{installButton.disabled=false;installButton.textContent="＋ Instalar NEXORA";}
+ });
+}
+window.addEventListener("appinstalled",()=>{if(installButton){installButton.disabled=false;installButton.textContent="✓ NEXORA instalada";}updateInstallHelp("NEXORA se instaló correctamente. Ya puedes abrirla desde tu pantalla de inicio o menú de aplicaciones.");});
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   const updateBanner = document.getElementById("appUpdateBanner");
   const updateNow = document.getElementById("updateAppNow");
@@ -1767,8 +1807,22 @@ if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
   });
 }
 
-// NEXO permanece cerrado y en silencio al entrar. Solo se activa por decisión de la persona.
-voiceStatus.textContent="Tu asistente está disponible cuando lo necesites. Pulsa «Habla con NEXO» para abrirlo.";
+// NEXO intenta dar la bienvenida al abrir la página, según los permisos del navegador.
+function nexoraWelcomeOnEntry(){
+  if(!voiceSupported)return;
+  openVoiceGuide();
+  voiceStatus.textContent="NEXO está preparando tu bienvenida…";
+  const greeting="¡Hey, hola! Soy NEXO. ¡Bienvenida a NEXORA! Este es tu espacio para aprender, experimentar y convertir tus conocimientos en oportunidades. Explora nuestras áreas y descubre todo lo que puedes lograr. ¡Vamos con todo!";
+  const play=()=>speak(greeting);
+  if(speechSynthesis.getVoices().length){play();}
+  else{
+    const once=()=>{speechSynthesis.removeEventListener("voiceschanged",once);play();};
+    speechSynthesis.addEventListener("voiceschanged",once,{once:true});
+    setTimeout(()=>{if(voiceStatus.textContent==="NEXO está preparando tu bienvenida…")play();},1100);
+  }
+}
+if(document.readyState==="complete")setTimeout(nexoraWelcomeOnEntry,450);
+else window.addEventListener("load",()=>setTimeout(nexoraWelcomeOnEntry,450),{once:true});
 // ASISTENTE IA NEXORA: la clave secreta permanece en el servidor Render.
 const NEXORA_API="https://nexora-ai-server-in49.onrender.com/api/chat";
 const questionBox=document.getElementById("nexoraQuestion"),askButton=document.getElementById("nexoraAsk"),listenButton=document.getElementById("nexoraListen"),answerBox=document.getElementById("nexoraAnswer"),speakAnswerButton=document.getElementById("nexoraSpeakAnswer");let latestNexoraAnswer="";
