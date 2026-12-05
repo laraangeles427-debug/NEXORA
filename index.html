@@ -1212,7 +1212,7 @@ document.getElementById("levelExamFinish").addEventListener("click",async()=>{
     next.textContent="✓ Fase inicial aprobada · Comenzar nivel 4 →";
     next.onclick=()=>openLearningLesson(topic,"nivel_04");
    }else{
-    next.textContent=passed?"✓ Evaluación integradora aprobada · Descargar certificado":"Vuelve a intentarlo cuando estés preparado";
+    next.textContent=passed?"✓ Evaluación integradora aprobada · Imprimir constancia":"Vuelve a intentarlo cuando estés preparado";
     next.onclick=()=>window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE?.({topic,level:"integrador",percent,skills});
    }
   }
@@ -1840,7 +1840,7 @@ function showCompletedLearningLevel(selected,level,record){
  document.getElementById("lessonContent").appendChild(actions);
  if(level==="avanzado"){
   const integrated=readLearningProgress()[selected+"-integrador"]||{};
-  if(integrated.examPassed===true){next.textContent="✓ Examen integrador aprobado · Descargar certificado";next.onclick=()=>window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE?.({topic:selected,level:"integrador",percent:integrated.bestPercent||integrated.examPercent||100,skills:integrated.lastExamSkills||[]});}
+  if(integrated.examPassed===true){next.textContent="✓ Examen integrador aprobado · Imprimir constancia";next.onclick=()=>window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE?.({topic:selected,level:"integrador",percent:integrated.bestPercent||integrated.examPercent||100,skills:integrated.lastExamSkills||[]});}
   else{next.textContent="📝 Presentar examen integrador de los tres niveles →";next.onclick=()=>startIntegrativeAssessment(selected);}
  }else{const nextName=level==="basico"?"intermedio":"avanzado";next.textContent="Pasar al nivel "+nextName+" →";next.onclick=()=>openLearningLesson(selected,nextName);}
  showView("aprender");requestAnimationFrame(()=>document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"}));
@@ -2983,7 +2983,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   ["completeLessonStep","lessonPractice","readLesson","startLevelExam"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=true;});
   const next=document.getElementById("nextLevelCTA");next.hidden=false;
   const actions=document.createElement("div");actions.className="lesson-actions";
-  const cert=document.createElement("button");cert.type="button";cert.className="btn secondary";cert.textContent="↓ Descargar certificado del nivel";
+  const cert=document.createElement("button");cert.type="button";cert.className="btn secondary";cert.textContent="Imprimir / guardar como PDF";
   cert.addEventListener("click",()=>window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE?.({topic:selected,level,percent,skills:record.lastExamSkills||[]}));actions.appendChild(cert);
   document.getElementById("lessonContent").appendChild(actions);
   if(n===3){
