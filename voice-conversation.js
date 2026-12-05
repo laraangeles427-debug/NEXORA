@@ -80,9 +80,25 @@
       { view: "asesoria", names: ["herramientas", "asesoria", "asistente"] },
       { view: "privacidad", names: ["privacidad", "aviso de privacidad"] }
     ];
+    const areas = [
+      { names: ["educacion financiera", "finanzas"], selector: '[data-topic-entry="finanzas"]', label: "Educación Financiera" },
+      { names: ["contabilidad"], selector: '[data-topic-entry="contabilidad"]', label: "Contabilidad" },
+      { names: ["tributacion"], selector: '[data-topic-entry="tributacion"]', label: "Tributación" },
+      { names: ["tecnologia educativa", "tecnologia"], selector: '[data-go="tecnologia"]', label: "Tecnología Educativa" },
+      { names: ["inclusion digital", "inclusion"], selector: '[data-go="inclusion"]', label: "Inclusión Digital" }
+    ];
     const prefix = /^(?:por favor )?(?:abre|abrir|ir a|ve a|muestrame|mostrar|quiero ir a|llevame a) /;
     const explicitBack = phrase === "volver al inicio" || phrase === "regresar al inicio";
     const target = prefix.test(phrase) ? phrase.replace(prefix, "") : phrase;
+    const area = areas.find(item => item.names.includes(target));
+    if (area) {
+      const button = document.querySelector(area.selector);
+      if (!button) { speakCommand("No encuentro el acceso a " + area.label + "."); return true; }
+      button.click();
+      status.textContent = "Abriendo " + area.label + ".";
+      speakCommand("Abriendo " + area.label + ".");
+      return true;
+    }
     const route = routes.find(item => item.names.includes(target) || (explicitBack && item.view === "inicio"));
     if (route) {
       const button = document.querySelector('[data-view="' + route.view + '"]');
