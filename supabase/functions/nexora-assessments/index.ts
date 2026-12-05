@@ -136,9 +136,9 @@ Deno.serve(async (req: Request) => {
         chosen = shuffle(fallbackGroups.flat());
       } else chosen = shuffle(byLevel.flat());
     } else {
-      if (available.length < 4) available = (bank || []).filter(q => !excludedPractice.has(normalize(q.prompt)));
-      if (available.length < 4) return json({ error: "No hay suficientes preguntas publicadas para este nivel." }, 409);
-      chosen = shuffle(available).slice(0, 4);
+      if (available.length < 6) available = (bank || []).filter(q => !excludedPractice.has(normalize(q.prompt)));
+      if (available.length < 6) return json({ error: "No hay suficientes preguntas publicadas para esta evaluación de seis preguntas." }, 409);
+      chosen = shuffle(available).slice(0, 6);
     }
     const questionIds: string[] = [];
     const answerKeys: number[] = [];
@@ -161,7 +161,7 @@ Deno.serve(async (req: Request) => {
   if (body.action === "submit") {
     const sessionId = String(body.session_id || "");
     const answers = body.answers;
-    if (!/^[0-9a-f-]{36}$/i.test(sessionId) || !Array.isArray(answers) || answers.length < 4 || answers.length > 30 ||
+    if (!/^[0-9a-f-]{36}$/i.test(sessionId) || !Array.isArray(answers) || answers.length < 6 || answers.length > 30 ||
         answers.some((x: unknown) => !Number.isInteger(x) || Number(x) < 0 || Number(x) > 5)) {
       return json({ error: "Las respuestas enviadas no tienen un formato válido." }, 400);
     }
