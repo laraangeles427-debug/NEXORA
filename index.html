@@ -1059,7 +1059,7 @@ body{background:var(--nx-black)}
 <div class="voice-settings"><label for="voiceSpeed">Velocidad de lectura</label><select id="voiceSpeed"><option value=".98">Natural</option><option value="1.08">Alegre</option><option value="1.16" selected>Enérgica</option><option value="1.24">Impactante</option></select><label for="voiceChoice">Voz disponible</label><select id="voiceChoice"><option value="">Voz predeterminada</option></select><button type="button" id="voicePreview">▶ Probar esta voz</button></div><p class="voice-help">Ajustamos la lectura para dar más intención a las frases, marcar mejor las preguntas y exclamaciones y dejar pausas cortas entre ideas. Elige Alegre, Enérgica o Impactante y prueba cómo suena. La expresividad final depende de la voz disponible en tu dispositivo.</p></aside>
 <aside id="nexoraOfflineNotice" role="status" aria-live="polite" hidden style="position:fixed;z-index:1200;left:50%;bottom:18px;transform:translateX(-50%);width:min(560px,calc(100vw - 28px));padding:11px 16px;border:1px solid rgba(8,200,245,.45);border-radius:13px;background:#06172b;color:#f5f8ff;box-shadow:0 10px 32px #0008;font-size:.86rem;text-align:center">Estás sin conexión. El contenido guardado de NEXORA sigue disponible; el chat, el inicio de sesión y la sincronización necesitan internet.</aside>
 <div class="toolbar" aria-label="Controles rápidos de accesibilidad"><button id="quickTextDown" aria-label="Reducir texto" title="Reducir texto">A−</button><button id="quickTextUp" aria-label="Aumentar texto" title="Aumentar texto">A+</button><button id="quickContrast" aria-label="Cambiar contraste" title="Cambiar contraste">◐</button></div>
-<section class="view" id="view-privacidad"><div class="container page"><span class="eyebrow">Transparencia y uso responsable</span><h2 class="page-title">Privacidad y <span class="accent">protección de datos</span></h2><p class="intro">NEXORA aplica un criterio de minimización: solicita únicamente los datos necesarios para la cuenta, el progreso y las funciones que la persona decida utilizar. Este aviso describe el prototipo y debe ser revisado por la institución y asesoría competente antes de una apertura pública.</p><div class="panel"><h3>1. Información que puede tratarse</h3><ul><li><strong>Cuenta:</strong> correo electrónico, alias, área de interés y datos técnicos necesarios para autenticar la sesión.</li><li><strong>Aprendizaje:</strong> niveles iniciados, resultados, intentos, logros y preferencias de accesibilidad.</li><li><strong>Herramientas personales:</strong> registros financieros didácticos que la persona decida guardar. Deben ser ficticios; no se deben ingresar números de cuenta, tarjetas, claves ni datos bancarios reales.</li><li><strong>Comunidad:</strong> la clasificación es voluntaria. Solo se comparte el alias y las estadísticas autorizadas por la persona; nunca el correo electrónico.</li></ul><h3>2. Dónde y cómo se almacenan</h3><p>Algunos ajustes y avances se guardan en el navegador. Si la persona inicia sesión, los datos de progreso se sincronizan con Supabase. Las tablas personales tienen políticas de seguridad por propietario y las evaluaciones se califican en el servidor. La participación en la clasificación requiere una acción voluntaria independiente.</p><h3>3. Protección de estudiantes y menores</h3><ul><li>El registro solicita confirmar la lectura del aviso y que la persona es mayor de edad o cuenta con conocimiento y autorización de su representante legal.</li><li>En un entorno escolar, el uso debe seguir las indicaciones de la institución y los procedimientos de autorización que correspondan.</li><li>Se recomienda utilizar un alias y no publicar nombres completos, fotografías, ubicación, datos de contacto ni información que identifique a estudiantes.</li><li>No se debe utilizar la comunidad para publicar datos personales ni información de terceros.</li></ul><h3>4. Derechos y control de la cuenta</h3><p>La persona puede retirar su participación de la clasificación desde el control correspondiente. También puede solicitar la eliminación de su cuenta desde esta página; esa acción elimina el acceso y los datos asociados que mantiene NEXORA. Los datos que ya estén en copias de seguridad o registros técnicos pueden conservarse durante los plazos propios del servicio proveedor.</p><h3>5. Límites y responsabilidades</h3><p>NEXORA es un prototipo educativo. No sustituye asesoría financiera, contable, tributaria, legal ni servicios profesionales. Antes de un lanzamiento público, el equipo debe definir responsable del tratamiento, canal oficial de contacto, plazos de conservación, procedimiento documentado para acceso/corrección/eliminación, revisión jurídica y pruebas con la institución.</p><p class="notice">Versión del aviso: 05-12-2026. La aceptación registrada durante el alta corresponde a esta versión. Este texto es informativo y no constituye por sí solo una certificación de cumplimiento legal.</p><div class="lesson-actions"><button class="btn secondary" type="button" id="deleteMyAccount" hidden>Solicitar eliminación de mi cuenta</button><button class="btn ghost" type="button" data-view="inicio">Volver al inicio</button></div><div id="privacyActionStatus" class="result" role="status" hidden></div></div></div></section>
+<section class="view" id="view-privacidad"><div class="container page"><span class="eyebrow">Transparencia y uso responsable</span><h2 class="page-title">Privacidad y <span class="accent">protección de datos</span></h2><p class="intro">NEXORA aplica un criterio de minimización: solicita únicamente los datos necesarios para la cuenta, el progreso y las funciones que la persona decida utilizar. Este aviso describe el prototipo y debe ser revisado por la institución y asesoría competente antes de una apertura pública.</p><div class="panel"><div id="existingConsentPanel" class="notice" hidden><h3>Antes de continuar</h3><p>Esta cuenta se creó antes de la versión actual del aviso. Para seguir utilizando NEXORA, revisa la información de esta página y confirma lo siguiente:</p><label class="consent-check"><input id="existingPrivacyConsent" type="checkbox"> <span>He leído el aviso de privacidad y acepto el tratamiento de los datos necesarios para utilizar NEXORA.</span></label><label class="consent-check"><input id="existingAgeAuthorization" type="checkbox"> <span>Confirmo que soy mayor de edad o que cuento con conocimiento y autorización de mi representante legal para utilizar este prototipo educativo.</span></label><button class="btn secondary" type="button" id="acceptExistingPrivacy">Aceptar y continuar</button><p id="existingConsentStatus" class="result" role="status" hidden></p></div><h3>1. Información que puede tratarse</h3><ul><li><strong>Cuenta:</strong> correo electrónico, alias, área de interés y datos técnicos necesarios para autenticar la sesión.</li><li><strong>Aprendizaje:</strong> niveles iniciados, resultados, intentos, logros y preferencias de accesibilidad.</li><li><strong>Herramientas personales:</strong> registros financieros didácticos que la persona decida guardar. Deben ser ficticios; no se deben ingresar números de cuenta, tarjetas, claves ni datos bancarios reales.</li><li><strong>Comunidad:</strong> la clasificación es voluntaria. Solo se comparte el alias y las estadísticas autorizadas por la persona; nunca el correo electrónico.</li></ul><h3>2. Dónde y cómo se almacenan</h3><p>Algunos ajustes y avances se guardan en el navegador. Si la persona inicia sesión, los datos de progreso se sincronizan con Supabase. Las tablas personales tienen políticas de seguridad por propietario y las evaluaciones se califican en el servidor. La participación en la clasificación requiere una acción voluntaria independiente.</p><h3>3. Protección de estudiantes y menores</h3><ul><li>El registro solicita confirmar la lectura del aviso y que la persona es mayor de edad o cuenta con conocimiento y autorización de su representante legal.</li><li>En un entorno escolar, el uso debe seguir las indicaciones de la institución y los procedimientos de autorización que correspondan.</li><li>Se recomienda utilizar un alias y no publicar nombres completos, fotografías, ubicación, datos de contacto ni información que identifique a estudiantes.</li><li>No se debe utilizar la comunidad para publicar datos personales ni información de terceros.</li></ul><h3>4. Derechos y control de la cuenta</h3><p>La persona puede retirar su participación de la clasificación desde el control correspondiente. También puede solicitar la eliminación de su cuenta desde esta página; esa acción elimina el acceso y los datos asociados que mantiene NEXORA. Los datos que ya estén en copias de seguridad o registros técnicos pueden conservarse durante los plazos propios del servicio proveedor.</p><h3>5. Límites y responsabilidades</h3><p>NEXORA es un prototipo educativo. No sustituye asesoría financiera, contable, tributaria, legal ni servicios profesionales. Antes de un lanzamiento público, el equipo debe definir responsable del tratamiento, canal oficial de contacto, plazos de conservación, procedimiento documentado para acceso/corrección/eliminación, revisión jurídica y pruebas con la institución.</p><p class="notice">Versión del aviso: 05-12-2026. La aceptación registrada durante el alta corresponde a esta versión. Este texto es informativo y no constituye por sí solo una certificación de cumplimiento legal.</p><div class="lesson-actions"><button class="btn secondary" type="button" id="deleteMyAccount" hidden>Solicitar eliminación de mi cuenta</button><button class="btn ghost" type="button" data-view="inicio">Volver al inicio</button></div><div id="privacyActionStatus" class="result" role="status" hidden></div></div></div></section>
 <section class="app-install-section"><div class="container app-install-inner"><div><span class="nx-kicker">NEXORA CONTIGO</span><h2>Instala NEXORA en tus dispositivos.</h2><p>Accede desde tu celular, tableta o computadora con una experiencia similar a una aplicación.</p><p class="app-install-help" id="installHelp" role="status">Pulsa «Instalar NEXORA». Cuando el navegador habilite la instalación, aparecerá su ventana de confirmación para elegir «Instalar» o «Cancelar».</p></div><button class="btn" type="button" id="installApp">＋ Instalar NEXORA</button></div></section>
 <footer class="footer"><div class="container footer-inner"><span><strong class="accent">NEXORA</strong> · Conectando conocimiento, creando oportunidades.</span><span>Prototipo educativo en desarrollo · <button class="text-button" type="button" data-view="privacidad">Privacidad y datos</button></span></div></footer>
 <script id="nexora-network-status">(function(){const n=document.getElementById("nexoraOfflineNotice");function sync(){if(n)n.hidden=navigator.onLine;}window.addEventListener("online",sync);window.addEventListener("offline",sync);sync();})();</script>
@@ -1068,7 +1068,7 @@ body{background:var(--nx-black)}
 const viewNames=["inicio","explorar","historia","planes","tecnologia","inclusion","nexora","cuenta","perfil","aprender","asesoria","simulacros","laboratorio","play","comunidad","accesibilidad","privacidad"];
 const views=[...document.querySelectorAll(".view")],navButtons=[...document.querySelectorAll("[data-view]")],navlinks=document.getElementById("navlinks"),menuToggle=document.getElementById("menuToggle");
 window.NEXORA_PENDING_VIEW=null;
-function showView(name,historyUpdate=true){if(!viewNames.includes(name))name="inicio";if(["explorar","historia","nexora"].includes(name)&&!window.NEXORA_AUTH_STATE?.user?.id){window.NEXORA_PENDING_VIEW=name;name="cuenta";const status=document.getElementById("accountStatusText");if(status)status.textContent="Para continuar, crea tu cuenta o inicia sesión. Al entrar volverás a la sección que elegiste.";const login=document.getElementById("loginMessage");if(login){login.hidden=false;login.textContent="Primero crea tu cuenta o inicia sesión para acceder a esta sección.";}requestAnimationFrame(()=>{const register=document.getElementById("nexoraRegister");register?.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("displayName")?.focus({preventScroll:true});});}if(name==="aprender"&&!window.NEXORA_ACTIVE_LEARNING_AREA)name="explorar";if(name!=="aprender")window.NEXORA_ACTIVE_LEARNING_AREA=null;if(name==="simulacros"){name="aprender";window.NEXORA_NAV_NOTICE="Las evaluaciones se habilitan desde cada aula, después de completar la clase, la práctica y el reto aplicado.";}if(name==="aprender"&&!(window.NEXORA_AUTH_STATE?.user?.id)){name="cuenta";const status=document.getElementById("accountStatusText");if(status)status.textContent="Para comenzar a aprender, primero crea tu cuenta o inicia sesión. Así podremos guardar tu progreso y tus logros.";const login=document.getElementById("loginMessage");if(login){login.hidden=false;login.textContent="Inicia sesión o crea tu cuenta para acceder a los módulos de aprendizaje.";}}if(name==="perfil")renderProfile();views.forEach(v=>{const active=v.id==="view-"+name;v.classList.toggle("active",active);v.setAttribute("aria-hidden",String(!active));});navButtons.forEach(b=>{const active=b.dataset.view===name;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});navlinks.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰";menuToggle.setAttribute("aria-label","Abrir menú de más funciones");if(historyUpdate&&location.hash!=="#"+name)history.pushState({view:name},"","#"+name);window.scrollTo({top:0,behavior:"auto"});if(window.NEXORA_NAV_NOTICE){const intro=document.getElementById("learningIntro");if(intro){intro.hidden=false;intro.textContent=window.NEXORA_NAV_NOTICE;}window.NEXORA_NAV_NOTICE="";}if(typeof window.speechSynthesis!=="undefined")window.speechSynthesis.cancel();}
+function showView(name,historyUpdate=true){if(window.NEXORA_PRIVACY_REQUIRED&&name!=="privacidad")name="privacidad";if(!viewNames.includes(name))name="inicio";if(["explorar","historia","nexora"].includes(name)&&!window.NEXORA_AUTH_STATE?.user?.id){window.NEXORA_PENDING_VIEW=name;name="cuenta";const status=document.getElementById("accountStatusText");if(status)status.textContent="Para continuar, crea tu cuenta o inicia sesión. Al entrar volverás a la sección que elegiste.";const login=document.getElementById("loginMessage");if(login){login.hidden=false;login.textContent="Primero crea tu cuenta o inicia sesión para acceder a esta sección.";}requestAnimationFrame(()=>{const register=document.getElementById("nexoraRegister");register?.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("displayName")?.focus({preventScroll:true});});}if(name==="aprender"&&!window.NEXORA_ACTIVE_LEARNING_AREA)name="explorar";if(name!=="aprender")window.NEXORA_ACTIVE_LEARNING_AREA=null;if(name==="simulacros"){name="aprender";window.NEXORA_NAV_NOTICE="Las evaluaciones se habilitan desde cada aula, después de completar la clase, la práctica y el reto aplicado.";}if(name==="aprender"&&!(window.NEXORA_AUTH_STATE?.user?.id)){name="cuenta";const status=document.getElementById("accountStatusText");if(status)status.textContent="Para comenzar a aprender, primero crea tu cuenta o inicia sesión. Así podremos guardar tu progreso y tus logros.";const login=document.getElementById("loginMessage");if(login){login.hidden=false;login.textContent="Inicia sesión o crea tu cuenta para acceder a los módulos de aprendizaje.";}}if(name==="perfil")renderProfile();views.forEach(v=>{const active=v.id==="view-"+name;v.classList.toggle("active",active);v.setAttribute("aria-hidden",String(!active));});navButtons.forEach(b=>{const active=b.dataset.view===name;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});navlinks.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰";menuToggle.setAttribute("aria-label","Abrir menú de más funciones");if(historyUpdate&&location.hash!=="#"+name)history.pushState({view:name},"","#"+name);window.scrollTo({top:0,behavior:"auto"});if(window.NEXORA_NAV_NOTICE){const intro=document.getElementById("learningIntro");if(intro){intro.hidden=false;intro.textContent=window.NEXORA_NAV_NOTICE;}window.NEXORA_NAV_NOTICE="";}if(typeof window.speechSynthesis!=="undefined")window.speechSynthesis.cancel();}
 navButtons.forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.go)));menuToggle.addEventListener("click",()=>{const open=navlinks.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.textContent=open?"✕":"☰";menuToggle.setAttribute("aria-label",open?"Cerrar menú de más funciones":"Abrir menú de más funciones");});window.addEventListener("popstate",()=>showView(location.hash.slice(1)||"inicio",false));window.addEventListener("hashchange",()=>{const n=location.hash.slice(1);if(viewNames.includes(n))showView(n,false);});showView("inicio",false);if(location.hash)history.replaceState({view:"inicio"},"",location.pathname+location.search);
 
 // Ruta de aprendizaje dentro de una sola página: Aprender → Clase → Práctica → Calculadora.
@@ -1302,23 +1302,78 @@ const nexoraCloud = window.supabase?.createClient
 const nexoraStateKeys = ["nexora-profile-v1","nexora-profile-activity-v1","nexora-learning-progress-v1","nexora-daily-money-v1"];
 let nexoraCloudUser = null, nexoraCloudBusy = false, nexoraCloudTimer = null;
 
+window.NEXORA_PRIVACY_REQUIRED=false;
 async function nexoraEnsurePrivacyConsent(user){
- if(!nexoraCloud||!user?.id)return;
- const meta=user.user_metadata||{};
- if(!meta.privacy_notice_version||!meta.privacy_consent_at||meta.age_authorization_confirmed!==true)return;
+ const panel=document.getElementById("existingConsentPanel");
+ const status=document.getElementById("existingConsentStatus");
+ const showRequired=message=>{
+  window.NEXORA_PRIVACY_REQUIRED=true;
+  if(panel)panel.hidden=false;
+  if(status){status.hidden=false;status.textContent=message;}
+  if(typeof showView==="function")showView("privacidad");
+ };
+ if(!nexoraCloud||!user?.id){
+  window.NEXORA_PRIVACY_REQUIRED=false;
+  if(panel)panel.hidden=true;
+  return;
+ }
  const {data,error}=await nexoraCloud.from("nexora_privacy_consents").select("user_id").eq("user_id",user.id).maybeSingle();
- if(error){console.warn("NEXORA privacy consent read:",error.message);return;}
- if(!data){
-  const {error:insertError}=await nexoraCloud.from("nexora_privacy_consents").insert({
-   user_id:user.id,
-   policy_version:String(meta.privacy_notice_version).slice(0,40),
-   consented_at:meta.privacy_consent_at,
-   age_authorization_confirmed:true
+ if(error){
+  console.warn("NEXORA privacy consent read:",error.message);
+  showRequired("No pudimos verificar tu aceptación del aviso. Revísalo y confirma para continuar.");
+ }else if(data){
+  window.NEXORA_PRIVACY_REQUIRED=false;
+  if(panel)panel.hidden=true;
+  return;
+ }else{
+  const meta=user.user_metadata||{};
+  if(meta.privacy_notice_version&&meta.privacy_consent_at&&meta.age_authorization_confirmed===true){
+   const {error:insertError}=await nexoraCloud.from("nexora_privacy_consents").insert({
+    user_id:user.id,
+    policy_version:String(meta.privacy_notice_version).slice(0,40),
+    consented_at:meta.privacy_consent_at,
+    age_authorization_confirmed:true
+   });
+   if(!insertError){
+    window.NEXORA_PRIVACY_REQUIRED=false;
+    if(panel)panel.hidden=true;
+    return;
+   }
+   console.warn("NEXORA privacy consent record:",insertError.message);
+  }
+  showRequired("Antes de continuar, revisa el aviso de privacidad y confirma que tienes autorización para utilizar el prototipo.");
+ }
+ const accept=document.getElementById("acceptExistingPrivacy");
+ if(accept&&!accept.dataset.bound){
+  accept.dataset.bound="true";
+  accept.addEventListener("click",async()=>{
+   const current=nexoraCloudUser;
+   const privacyOk=document.getElementById("existingPrivacyConsent")?.checked===true;
+   const ageOk=document.getElementById("existingAgeAuthorization")?.checked===true;
+   if(!current?.id||!privacyOk||!ageOk){
+    if(status){status.hidden=false;status.textContent="Marca ambas confirmaciones para continuar.";}
+    return;
+   }
+   accept.disabled=true;
+   if(status){status.hidden=false;status.textContent="Guardando tu aceptación…";}
+   const {error:saveError}=await nexoraCloud.from("nexora_privacy_consents").insert({
+    user_id:current.id,
+    policy_version:"2026-12-05",
+    consented_at:new Date().toISOString(),
+    age_authorization_confirmed:true
+   });
+   if(saveError){
+    if(status){status.hidden=false;status.textContent="No se pudo guardar la aceptación. Comprueba tu conexión e inténtalo otra vez.";}
+    accept.disabled=false;
+    return;
+   }
+   window.NEXORA_PRIVACY_REQUIRED=false;
+   if(panel)panel.hidden=true;
+   await nexoraLoadCloudState(current);
+   showView("inicio");
   });
-  if(insertError)console.warn("NEXORA privacy consent record:",insertError.message);
  }
 }
-
 window.NEXORA_AUTH_STATE={get client(){return nexoraCloud;},get user(){return nexoraCloudUser;}};
 function nexoraStatus(message, type="info") {
  const status=document.getElementById("accountStatusText");
@@ -1386,9 +1441,10 @@ const nexoraOriginalRemoveItem=Storage.prototype.removeItem;
 Storage.prototype.removeItem=function(key){nexoraOriginalRemoveItem.call(this,key);if(this===localStorage&&nexoraStateKeys.includes(String(key)))nexoraQueueSync();};
 async function nexoraLoadCloudState(user){
  nexoraCloudUser=user;
- await nexoraEnsurePrivacyConsent(user);
  const logout=document.getElementById("nexoraLogout");
  if(logout)logout.hidden=!user;
+ await nexoraEnsurePrivacyConsent(user);
+ if(window.NEXORA_PRIVACY_REQUIRED){window.dispatchEvent(new Event("nexora:auth-ready"));return;}
  if(!user){nexoraStatus("No has iniciado sesión. Tus datos siguen guardados solo en este dispositivo hasta que entres en tu cuenta.");return;}
  nexoraStatus("Sesión iniciada. Cargando tus avances…");
  const {data,error}=await nexoraCloud.from("nexora_user_state").select("state").eq("user_id",user.id).maybeSingle();
@@ -1481,6 +1537,7 @@ if(!nexoraCloud){
    if(error)throw error;
    if(data?.error)throw new Error(data.error);
    nexoraCloudUser=null;
+   window.NEXORA_PRIVACY_REQUIRED=false;
    try{await nexoraCloud.auth.signOut();}catch(_){}
    ["nexora-profile-v1","nexora-profile-activity-v1","nexora-learning-progress-v1","nexora-daily-money-v1","nexora-voice-mode"].forEach(k=>{try{localStorage.removeItem(k);}catch(_){}});
    status.textContent="La cuenta y los datos asociados se eliminaron. Puedes cerrar esta página.";
