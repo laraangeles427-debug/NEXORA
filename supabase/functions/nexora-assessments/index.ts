@@ -62,19 +62,24 @@ Deno.serve(async (req: Request) => {
       return json({ error: "Área, nivel o identificador de evaluación no válido." }, 400);
     }
 
-    // Solo se permiten evaluaciones de niveles que tienen recorrido de aula publicado.
-    // Los niveles 4–20 permanecen en preparación hasta integrar sus clases y actividades.
-    const publishedLevels = ["basico", "intermedio", "avanzado"];
-    if (!publishedLevels.includes(level) && level !== "integrador") {
-      return json({ error: "Este nivel todavía está en preparación y no se encuentra habilitado para evaluación." }, 409);
+    // Los 20 niveles de cada área tienen preguntas activas en el banco.
+    const routeLevels = [
+      "basico", "intermedio", "avanzado",
+      ...Array.from({ length: 17 }, (_, i) => "nivel_" + String(i + 4).padStart(2, "0")),
+    ];
+    if (!routeLevels.includes(level) && level !== "integrador") {
+      return json({ error: "El nivel solicitado no pertenece a la ruta publicada." }, 400);
     }
 
-    // La secuencia se verifica en servidor; no basta con desbloquear botones en el navegador.
+    // La secuencia se controla en el servidor para impedir saltos manipulando el navegador.
+    const routeIndex = routeLevels.indexOf(level);
     const requiredPassedLevels: Record<string, string[]> = {
       intermedio: ["basico"],
       avanzado: ["basico", "intermedio"],
       integrador: ["basico", "intermedio", "avanzado"],
     };
+    if (level === "nivel_04") requiredPassedLevels[level] = ["integrador"];
+    else if (routeIndex >= 4) requiredPassedLevels[level] = [routeLevels[routeIndex - 1]];
     const required = requiredPassedLevels[level] || [];
     if (required.length) {
       const { data: completed, error: completedError } = await admin
@@ -152,34 +157,69 @@ Deno.serve(async (req: Request) => {
         answers.some((x: unknown) => !Number.isInteger(x) || Number(x) < 0 || Number(x) > 5)) {
       return json({ error: "Las respuestas enviadas no tienen un formato válido." }, 400);
     }
+
     const { data: session, error: readError } = await admin.from("nexora_assessment_sessions")
-      .select("id,request_id,area,level,question_ids,answer_keys,expires_at,submitted_at")
+      .select("id,request_id,area,level,question_ids,answer_keys,expires_at,submitted_at,submitted_answers")
       .eq("id", sessionId).eq("user_id", user.id).maybeSingle();
     if (readError || !session) return json({ error: "No se encontró esta evaluación." }, 404);
-    if (session.submitted_at) return json({ error: "Esta evaluación ya fue calificada." }, 409);
-    if (new Date(session.expires_at).getTime() < Date.now()) return json({ error: "El tiempo de esta evaluación terminó. Inicia una nueva." }, 410);
+    if (new Date(session.expires_at).getTime() < Date.now() && !session.submitted_at) {
+      return json({ error: "El tiempo de esta evaluación terminó. Inicia una nueva." }, 410);
+    }
     if (!Array.isArray(session.question_ids) || session.question_ids.length < 4 || session.question_ids.length > 30 ||
         !Array.isArray(session.answer_keys) || session.answer_keys.length !== session.question_ids.length ||
         answers.length !== session.question_ids.length) {
       return json({ error: "La evaluación guardada está incompleta." }, 500);
     }
+
     const { data: questions, error: questionsError } = await admin.from("nexora_assessment_questions")
       .select("id,prompt,explanation,skill").in("id", session.question_ids);
-    if (questionsError || !questions || questions.length !== session.question_ids.length) return json({ error: "No se pudieron recuperar todas las preguntas de esta evaluación." }, 500);
+    if (questionsError || !questions || questions.length !== session.question_ids.length) {
+      return json({ error: "No se pudieron recuperar todas las preguntas de esta evaluación." }, 500);
+    }
 
-    const claimed = await admin.from("nexora_assessment_sessions")
-      .update({ submitted_at: new Date().toISOString() })
-      .eq("id", session.id).eq("user_id", user.id).is("submitted_at", null).gt("expires_at", new Date().toISOString())
-      .select("id").maybeSingle();
-    if (claimed.error || !claimed.data) return json({ error: "La evaluación ya fue enviada o expiró." }, 409);
+    // Un único RPC registra el intento y cierra la sesión dentro de una transacción.
+    // Si el navegador reenvía la misma entrega tras un corte de red, se recupera el resultado previo.
+    const { data: finalized, error: finalizeError } = await admin.rpc("finalize_nexora_assessment", {
+      p_session_id: session.id,
+      p_user_id: user.id,
+      p_answers: answers,
+    });
+    if (finalizeError) {
+      const message = String(finalizeError.message || "");
+      if (message.includes("ya fue enviada con otras respuestas")) {
+        return json({ error: "Esta evaluación ya fue entregada. No se pueden modificar las respuestas." }, 409);
+      }
+      if (message.includes("expirado")) return json({ error: "El tiempo de esta evaluación terminó. Inicia una nueva." }, 410);
+      console.error("NEXORA finalize assessment:", finalizeError.message);
+      return json({ error: "No se pudo guardar el resultado de forma segura. La sesión sigue disponible para volver a intentarlo." }, 500);
+    }
+
+    let finalAnswers: number[] = answers.map(Number);
+    let correctCount: number;
+    let percent: number;
+    let passed: boolean;
+    if (finalized?.already_submitted) {
+      finalAnswers = Array.isArray(finalized.submitted_answers) ? finalized.submitted_answers.map(Number) : [];
+      const { data: previousAttempt, error: attemptError } = await admin.from("nexora_assessment_attempts")
+        .select("correct_count,question_count,percent,passed")
+        .eq("user_id", user.id).eq("request_id", session.request_id).maybeSingle();
+      if (attemptError || !previousAttempt || finalAnswers.length !== session.question_ids.length) {
+        return json({ error: "La evaluación ya fue enviada, pero no se pudo recuperar su resultado. Contacta al equipo NEXORA." }, 500);
+      }
+      correctCount = Number(previousAttempt.correct_count);
+      percent = Number(previousAttempt.percent);
+      passed = previousAttempt.passed === true;
+    } else {
+      correctCount = Number(finalized?.correct_count);
+      percent = Number(finalized?.percent);
+      passed = finalized?.passed === true;
+    }
 
     const byId = new Map(questions.map(q => [q.id, q]));
-    let correctCount = 0;
     const skillGroups = new Map<string, { correct: number; total: number }>();
     const review = session.question_ids.map((id: string, i: number) => {
       const q = byId.get(id)!;
-      const correct = Number(answers[i]) === Number(session.answer_keys[i]);
-      if (correct) correctCount++;
+      const correct = Number(finalAnswers[i]) === Number(session.answer_keys[i]);
       const skill = q.skill || "Aplicación";
       const group = skillGroups.get(skill) || { correct: 0, total: 0 };
       group.total++;
@@ -187,16 +227,10 @@ Deno.serve(async (req: Request) => {
       skillGroups.set(skill, group);
       return { prompt: q.prompt, correct, explanation: q.explanation || "", skill };
     });
-    const percent = Math.round(correctCount / session.question_ids.length * 100);
-    const passed = percent >= 70;
     const skills = [...skillGroups.entries()].map(([name, v]) => ({
       name, correct: v.correct, total: v.total, percent: Math.round(v.correct / v.total * 100),
     }));
-    const { error: insertError } = await admin.from("nexora_assessment_attempts").insert({
-      user_id: user.id, request_id: session.request_id, area: session.area, level: session.level,
-      bank_version: 1, question_count: session.question_ids.length, correct_count: correctCount, percent, passed,
-    });
-    if (insertError) return json({ error: "No se pudo guardar el resultado. Contacta al equipo NEXORA." }, 500);
+
     return json({ score: correctCount, total: session.question_ids.length, percent, passed, skills, review });
   }
 
