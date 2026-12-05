@@ -11,6 +11,14 @@ const accountDelete = read("supabase/functions/nexora-account-delete/index.ts");
 const readme = read("README.md");
 const curriculum = read("docs/arquitectura-curricular-100-niveles.md");
 const sw = read("sw.js");
+const voice = read("voice-conversation.js");
+const server = read("server.js");
+const verifier = read("verificar.html");
+const rlsMigration = read("supabase/migrations/202612050006_nexora_browser_rls_policies.sql");
+const certificateMigration = read("supabase/migrations/202612050007_nexora_verifiable_certificates.sql");
+const verifyFunction = read("supabase/functions/nexora-verify-certificate/index.ts");
+const baseCurriculum = read("curriculum-2026.js");
+const manifest = read("manifest.webmanifest");
 
 const checks = [];
 const check = (name, ok, detail = "") => checks.push({ name, ok: Boolean(ok), detail });
@@ -49,13 +57,26 @@ check("Control de versión del banco", assessment.includes("bank_version: bankVe
 check("Eliminación de cuenta autenticada", accountDelete.includes("auth.getUser(token)") && accountDelete.includes("deleteUser(user.id)"));
 check("Consentimiento y aviso de privacidad", html.includes('id="privacyConsent"') && html.includes("nexora_privacy_consents") && html.includes("existingConsentPanel"));
 check("Consentimiento exigido por el servidor", assessment.includes("nexora_privacy_consents") && assessment.includes("Antes de continuar, debes aceptar"));
-check("Certificado verificado por servidor", html.includes("window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE=async") && html.includes("window.NEXORA_DOWNLOAD_ROUTE_CERTIFICATE=async") && html.includes('action:"progress"'));
+check("Certificados emitidos por servidor", html.includes("window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE=async") && html.includes("window.NEXORA_DOWNLOAD_ROUTE_CERTIFICATE=async") && html.includes('action:"issue_certificate"'));
+check("Código único y verificación pública", html.includes("VERIFICACIÓN DIGITAL") && verifier.includes("nexora-verify-certificate") && verifyFunction.includes("maskName"));
+check("Registros de certificados protegidos", certificateMigration.includes("enable row level security") && certificateMigration.includes("revoke all on public.nexora_certificates from anon, authenticated"));
 check("Sin emisión de certificados basada solo en almacenamiento local", html.split("certificateDocument({").length - 1 === 3);
 check("Diseño móvil incluido", html.includes('id="nexora-mobile-quality"') && html.includes(".toolbar button{width:44px;height:44px}"));
 check("Sin mensajes de ruta en preparación", !html.includes("recorrido de aula en preparación"));
 check("Documentación curricular actual", curriculum.includes("100 niveles") && !/75 niveles|600 preguntas/i.test(curriculum));
 check("README sin cifras curriculares antiguas", !/75 niveles|600 preguntas|arquitectura-curricular-75/i.test(readme));
 check("Service worker con caché versionada", /nexora-shell-v[0-9]+/.test(sw));
+check("Consistencia de cinco áreas y 20 niveles", html.includes("TUS CINCO CAMINOS") && html.includes("100 niveles de las cinco áreas") && !/tres áreas|tres caminos|nueve niveles|tres niveles disponibles/i.test(html));
+check("Currículo base sin comentario desactualizado", !/75 niveles/i.test(baseCurriculum) && baseCurriculum.includes("niveles 1–15"));
+check("Evaluación con seis preguntas aleatorias", assessment.includes("slice(0, 6)") && assessment.includes("answers.length < 6"));
+check("Navegación y lectura por voz", voice.includes("handleVoiceCommand") && voice.includes("readCurrentSection") && voice.includes("abrir perfil"));
+check("Aviso sobre procesamiento de voz", html.includes("puede procesar el audio"));
+check("Asistente IA con autenticación y consentimiento", server.includes("requireNexoraUser") && server.includes("nexora_privacy_consents") && server.includes("userChatLimiter"));
+check("Cliente IA envía token de sesión", html.includes('Authorization":"Bearer "+accessToken'));
+check("Políticas RLS de datos propios", rlsMigration.includes("auth.uid() = user_id") && rlsMigration.includes("nexora_leaderboard_select_opted_in"));
+check("Tablas de evaluaciones no expuestas al navegador", !/create policy .*nexora_assessment_(questions|sessions|attempts)/i.test(rlsMigration));
+check("PWA con verificador en caché y orientación flexible", sw.includes("./verificar.html") && manifest.includes('"orientation": "any"'));
+check("Acceso rápido para teclado", html.includes('class="skip-link"') && html.includes('href="#main"'));
 
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
