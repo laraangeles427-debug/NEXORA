@@ -2,11 +2,12 @@
   "id": "./",
   "name": "NEXORA | Conocimiento en movimiento",
   "short_name": "NEXORA",
+  "lang": "es",
   "description": "Plataforma educativa inclusiva con formación financiera, contable, tributaria, tecnología educativa e inclusión digital.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#061225",
   "theme_color": "#030b19",
   "icons": [
