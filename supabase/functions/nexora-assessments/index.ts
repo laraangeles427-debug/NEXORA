@@ -108,11 +108,15 @@ Deno.serve(async (req: Request) => {
     const excludedPrevious = new Set(Array.isArray(body.previous_prompts)
       ? body.previous_prompts.filter((x): x is string => typeof x === "string").map(normalize)
       : []);
-    const { data: bank, error: bankError } = await admin.from("nexora_assessment_questions")
-      .select("id,prompt,options,correct_index,explanation,skill,level")
-      .eq("area", area).in("level", level === "integrador" ? ["basico", "intermedio", "avanzado"] : [level]).eq("active", true).eq("bank_version", 1);
+    const { data: bankRows, error: bankError } = await admin.from("nexora_assessment_questions")
+      .select("id,prompt,options,correct_index,explanation,skill,level,bank_version")
+      .eq("area", area).in("level", level === "integrador" ? ["basico", "intermedio", "avanzado"] : [level]).eq("active", true);
     if (bankError) return json({ error: "No se pudo consultar el banco de preguntas." }, 500);
-    let available = (bank || []).filter(q => !excludedPractice.has(normalize(q.prompt)) && !excludedPrevious.has(normalize(q.prompt)));
+    const bank = bankRows || [];
+    const bankVersions = [...new Set(bank.map(q => Number(q.bank_version) || 1))];
+    if (bankVersions.length > 1) return json({ error: "El banco de este nivel tiene versiones mezcladas. Contacta al equipo NEXORA." }, 409);
+    const bankVersion = bankVersions[0] || 1;
+    let available = bank.filter(q => !excludedPractice.has(normalize(q.prompt)) && !excludedPrevious.has(normalize(q.prompt)));
     // En la evaluación integradora se garantiza la presencia de los tres niveles: dos preguntas de cada uno.
     let chosen;
     if (level === "integrador") {
@@ -144,7 +148,7 @@ Deno.serve(async (req: Request) => {
     });
     const expiresAt = new Date(Date.now() + 30 * 60 * 1000).toISOString();
     const { data: session, error: sessionError } = await admin.from("nexora_assessment_sessions")
-      .insert({ user_id: user.id, request_id: requestId, area, level, question_ids: questionIds, answer_keys: answerKeys, expires_at: expiresAt })
+      .insert({ user_id: user.id, request_id: requestId, area, level, bank_version: bankVersion, question_ids: questionIds, answer_keys: answerKeys, expires_at: expiresAt })
       .select("id").single();
     if (sessionError) return json({ error: "No se pudo iniciar la evaluación." }, 500);
     return json({ session_id: session.id, questions: publicQuestions, expires_at: expiresAt });
