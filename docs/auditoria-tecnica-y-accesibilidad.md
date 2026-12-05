@@ -27,7 +27,7 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 - Se conservaron las políticas propias existentes para estado de usuario, consentimiento y clasificación voluntaria.
 - Se eliminaron políticas RLS duplicadas y se optimizó la evaluación de `auth.uid()`.
 - La clasificación muestra únicamente registros con participación voluntaria.
-- El consentimiento se verifica también en servidor antes de iniciar evaluaciones y usar el asistente. La versión v2 del aviso informa el procesamiento de texto por OpenAI y el reconocimiento de voz del navegador; exige una nueva aceptación a cuentas con consentimiento anterior, verificada tanto por la interfaz como por los servicios.
+- El consentimiento se verifica también en servidor antes de iniciar evaluaciones y usar el asistente. La versión v3 del aviso explica categorías de datos, finalidades, proveedores, derechos, reglas diferenciadas para adolescentes y limitaciones pendientes. La interfaz y los servicios exigen una nueva aceptación de esta versión.
 - La función de eliminación de cuenta exige autenticación y confirmación.
 - Las tablas de evaluaciones y certificados permanecen inaccesibles a los roles anon/authenticated.
 
@@ -63,10 +63,28 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 - Modelo: GPT-5.4 mini.
 - El despliegue de Render y sus variables privadas requieren conexión al panel de Render; no se afirma que estén configurados hasta comprobar el servicio.
 
-## Pruebas automáticas ejecutadas
+
+## Correcciones adicionales iniciadas — 05-12-2026
+
+### Tributación Ecuador
+- Se reconstruyeron los tres niveles iniciales: función del SRI, RUC y RIMPE, con ejemplos sencillos y preguntas de comprobación.
+- Se reorganizaron los niveles 4–15 para avanzar desde comprobantes hacia IVA, renta, retenciones, declaraciones, calendario, servicios del SRI, conciliación y proyecto integrador.
+- Se incorporaron enlaces a páginas oficiales del SRI y referencias fechadas. Las tarifas y obligaciones se presentan con advertencias de verificación por período y tipo de contribuyente.
+- La actualización de contenido no equivale todavía a una revisión pedagógica firmada por un docente o especialista tributario.
+
+### Protección de datos
+- Se publicó aviso v3 con categorías de datos, finalidades, proveedores, derechos reconocidos, reglas generales para adolescentes y límites del prototipo.
+- Se corrigió el texto de edad: distingue a adolescentes desde 15 años y menores de 15, conforme a la orientación normativa consultada.
+- Se elevó la versión exigida por interfaz, API de IA y evaluaciones a `2026-12-05-v3`, para que cuentas anteriores revisen el aviso actualizado.
+- Continúan pendientes el nombramiento/publicación del responsable, canal formal de derechos, plazos de conservación, revisión de transferencias internacionales y validación jurídica/institucional. Por ello, no se declara cumplimiento legal certificado.
+
+### Evaluaciones
+- Se confirmó que el servidor mezcla el orden de las opciones y calcula el índice correcto después de mezclarlas. La distribución histórica de `correct_index` en la base no demuestra por sí sola sesgo visible al estudiante.
+- Se añadió una comprobación de regresión para impedir que se elimine la mezcla de opciones o se desalineen las claves de respuesta.
+\n## Pruebas automáticas ejecutadas
 
 - GitHub Actions: **42/42 comprobaciones estáticas aprobadas** en el corte del 05-12-2026.
-- Se comprobaron sintaxis de los 13 scripts incrustados, scripts externos de voz/PWA/currículo, el verificador público, manifiesto PWA, IDs HTML, navegación, coherencia 5×20, consentimiento v2, emisión/verificación de constancias y seguridad del asistente.
+- Se comprobaron sintaxis de los 13 scripts incrustados, scripts externos de voz/PWA/currículo, el verificador público, manifiesto PWA, IDs HTML, navegación, coherencia 5×20, consentimiento v3, emisión/verificación de constancias y seguridad del asistente.
 - También se ejecutó `node --check` sobre `server.js`, `voice-conversation.js` y el script de QA.
 
 Estas comprobaciones no equivalen a pruebas visuales, pruebas de extremo a extremo autenticadas ni auditoría de accesibilidad manual.
