@@ -20,5 +20,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check server and voice JavaScript syntax
+        run: node --check server.js && node --check voice-conversation.js && node --check scripts/qa-static.js
       - name: Run NEXORA static QA
         run: npm test
