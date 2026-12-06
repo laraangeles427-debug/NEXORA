@@ -27,6 +27,27 @@ const auditDocumentation = read("docs/auditoria-tecnica-y-accesibilidad.md");
 const checks = [];
 const check = (name, ok, detail = "") => checks.push({ name, ok: Boolean(ok), detail });
 
+const curriculumContext = { window: {} };
+try {
+  vm.runInNewContext(baseCurriculum, curriculumContext, { filename: "curriculum-2026.js" });
+  vm.runInNewContext(professionalCurriculum, curriculumContext, { filename: "curriculum-profesional-2026.js" });
+  const baseRoutes = curriculumContext.window.NEXORA_CURRICULA_2026 || {};
+  const specialistRoutes = curriculumContext.window.NEXORA_PROFESSIONAL_CURRICULA_2026 || {};
+  const expectedBase = { finanzas: 12, contabilidad: 12, tributacion: 12, tecnologia: 15, inclusion: 15 };
+  const areas = Object.keys(expectedBase);
+  const routeCountsValid = areas.every((area) =>
+    Array.isArray(baseRoutes[area]) &&
+    baseRoutes[area].length === expectedBase[area] &&
+    Array.isArray(specialistRoutes[area]) &&
+    specialistRoutes[area].length === 5 &&
+    [...baseRoutes[area], ...specialistRoutes[area]].every((item) => Array.isArray(item) && item.length === 6)
+  );
+  check("Cinco currículos completos con 20 niveles y seis campos por clase", routeCountsValid);
+} catch (error) {
+  check("Cinco currículos completos con 20 niveles y seis campos por clase", false, error.message);
+}
+
+
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
   .map((match) => match[1])
   .filter((source) => source.trim());
@@ -58,6 +79,9 @@ const views = [...html.matchAll(/id=["']view-([^"']+)["']/g)].map((m) => m[1]);
 const targets = [...html.matchAll(/data-view=["']([^"']+)["']/g)].map((m) => m[1]);
 const missing = [...new Set(targets.filter((target) => !views.includes(target)))];
 check("Destinos de navegación existentes", missing.length === 0, missing.join(", "));
+check("La evaluación ordinaria coincide con las seis preguntas del servidor", html.includes('activeLevelExam.length!==(nexoraExamMode==="integrative"?9:6)') && html.includes("Seis preguntas seleccionadas en el servidor.") && !html.includes("4 preguntas seleccionadas en el servidor."));
+check("El progreso refleja las cinco rutas publicadas", ["finanzas","contabilidad","tributacion","tecnologia","inclusion"].every(area => html.includes('key:"'+area+'"') && html.includes('destination:"aprender"')) && !html.includes("Los niveles 4–20 están en preparación.") && !html.includes("la ruta secuencial de niveles y evaluaciones está en preparación."));
+check("El progreso reconoce resultados aprobados de historial y porcentaje", html.includes("Number(entry.examPercent)>=70") && html.includes('item.type==="exam"&&Number(item.percent)>=70') && html.includes("window.openLearningArea(area.key)"));
 
 const goTargets = [...html.matchAll(/data-go=["']([^"']+)["']/g)].map((m) => m[1]);
 const missingGo = [...new Set(goTargets.filter((target) => !views.includes(target)))];
