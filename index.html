@@ -1354,7 +1354,7 @@ document.getElementById("startLevelExam").addEventListener("click",async()=>{
   const data=await invokeNexoraAssessment({action:"start",area:topic,level:examLevel,request_id:requestId,exclude_prompts:practicePrompts.map(normalizeQuestion),previous_prompts:priorQuestions.map(normalizeQuestion)});
   levelExamSessionId=data.session_id;
   activeLevelExam=(data.questions||[]).map(q=>({id:q.id,q:q.prompt,o:q.options,skill:q.skill||"Aplicación",userCorrect:false,userAnswer:null}));
-  if(activeLevelExam.length!==(nexoraExamMode==="integrative"?9:4))throw new Error("El servidor no devolvió todas las preguntas necesarias para esta evaluación.");
+  if(activeLevelExam.length!==(nexoraExamMode==="integrative"?9:6))throw new Error("El servidor no devolvió todas las preguntas necesarias para esta evaluación.");
   levelExamIndex=0;levelExamScore=0;
   document.getElementById("levelExamReport").hidden=true;
   document.getElementById("levelExamIntro").hidden=false;
@@ -1362,7 +1362,7 @@ document.getElementById("startLevelExam").addEventListener("click",async()=>{
   document.getElementById("levelExamOptions").hidden=false;
   document.getElementById("levelExamPanel").hidden=false;
   document.getElementById("levelExamTitle").textContent=nexoraExamMode==="integrative"?"Examen integrador · "+lessons[topic].title:"Evaluación protegida · "+lessons[topic].title+" · "+learningLevel;
-  document.getElementById("levelExamIntro").textContent=nexoraExamMode==="integrative"?"Nueve preguntas seleccionadas en el servidor: tres de cada nivel (básico, intermedio y avanzado). Necesitas al menos 70 % para obtener el certificado integral.":"4 preguntas seleccionadas en el servidor. Las respuestas correctas no se envían al navegador; el resultado se calcula al entregar la evaluación. Necesitas al menos 70 % para aprobar.";
+  document.getElementById("levelExamIntro").textContent=nexoraExamMode==="integrative"?"Nueve preguntas seleccionadas en el servidor: tres de cada nivel (básico, intermedio y avanzado). Necesitas al menos 70 % para obtener el certificado integral.":"Seis preguntas seleccionadas en el servidor. Las respuestas correctas no se envían al navegador; el resultado se calcula al entregar la evaluación. Necesitas al menos 70 % para aprobar.";
   renderLevelExamQuestion();
   document.getElementById("levelExamPanel").scrollIntoView({behavior:"smooth",block:"start"});
  }catch(error){
@@ -1868,11 +1868,11 @@ function renderLearningProgress(){
  const progress=readLearningProgress(),summary=document.getElementById("learningProgressSummary"),details=document.getElementById("learningProgressDetails");
  if(!summary||!details)return;
  const areas=[
-  {key:"finanzas",label:"Educación Financiera",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Recorrido inicial integrado: básico, intermedio y avanzado. Los niveles 4–20 están en preparación."},
-  {key:"contabilidad",label:"Contabilidad",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Recorrido inicial integrado: básico, intermedio y avanzado. Los niveles 4–20 están en preparación."},
-  {key:"tributacion",label:"Tributación",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Recorrido inicial integrado: básico, intermedio y avanzado. Los niveles 4–20 están en preparación."},
-  {key:"tecnologia",label:"Tecnología Educativa",destination:"tecnologia",legacy:["basico","intermedio","avanzado"],status:"Página complementaria disponible; la ruta secuencial de niveles y evaluaciones está en preparación."},
-  {key:"inclusion",label:"Inclusión Digital",destination:"inclusion",legacy:["basico","intermedio","avanzado"],status:"Página complementaria disponible; la ruta secuencial de niveles y evaluaciones está en preparación."}
+  {key:"finanzas",label:"Educación Financiera",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Ruta de 20 niveles disponible; el avance y el desbloqueo se verifican por evaluación aprobada."},
+  {key:"contabilidad",label:"Contabilidad",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Ruta de 20 niveles disponible; el avance y el desbloqueo se verifican por evaluación aprobada."},
+  {key:"tributacion",label:"Tributación",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Ruta de 20 niveles disponible; el avance y el desbloqueo se verifican por evaluación aprobada."},
+  {key:"tecnologia",label:"Tecnología Educativa",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Ruta de 20 niveles disponible; el avance y el desbloqueo se verifican por evaluación aprobada."},
+  {key:"inclusion",label:"Inclusión Digital",destination:"aprender",legacy:["basico","intermedio","avanzado"],status:"Ruta de 20 niveles disponible; el avance y el desbloqueo se verifican por evaluación aprobada."}
  ];
  const states=areas.map(area=>{
   const passedLevels=[],attemptedLevels=[];
@@ -1882,7 +1882,7 @@ function renderLearningProgress(){
    ids.push(area.key+"-nivel-"+code);ids.push(area.key+"-nivel_"+code);
    const matches=ids.filter(id=>Object.prototype.hasOwnProperty.call(progress,id)).map(id=>[id,progress[id]]);
    if(matches.length)attemptedLevels.push(n);
-   if(matches.some(([,entry])=>entry&&entry.examPassed===true))passedLevels.push(n);
+   if(matches.some(([,entry])=>entry&&(entry.examPassed===true||Number(entry.examPercent)>=70||(Array.isArray(entry.history)&&entry.history.some(item=>item&&item.type==="exam"&&Number(item.percent)>=70)))))passedLevels.push(n);
   }
   return {...area,passedLevels,attemptedLevels};
  });
@@ -1906,7 +1906,7 @@ function renderLearningProgress(){
   const barFill=document.createElement("div");barFill.className="progress-fill";track.appendChild(barFill);card.appendChild(track);
   const score=document.createElement("p");score.className="muted";score.textContent=area.attemptedLevels.length?area.status+" "+area.attemptedLevels.length+" niveles iniciados.":"0 intentos registrados. "+area.status;card.appendChild(score);
   const button=document.createElement("button");button.type="button";button.className="text-button progress-open";button.textContent=area.destination==="aprender"?(area.attemptedLevels.length?"Seguir aprendiendo →":"Explorar área →"):"Ver área →";
-  button.addEventListener("click",()=>{if(area.destination==="aprender"){const target=document.querySelector('[data-topic="'+area.key+'"]');if(target)target.click();}else showView(area.destination);});card.appendChild(button);
+  button.addEventListener("click",()=>{if(typeof window.openLearningArea==="function")window.openLearningArea(area.key);else{const target=document.querySelector('[data-topic="'+area.key+'"]');if(target)target.click();}});card.appendChild(button);
   details.appendChild(card);
   requestAnimationFrame(()=>{barFill.style.width=(area.passedLevels.length/20*100)+"%";});
  });
