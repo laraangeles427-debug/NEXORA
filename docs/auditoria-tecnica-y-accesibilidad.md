@@ -1,6 +1,6 @@
 # Auditoría técnica, de producto y accesibilidad — NEXORA
 
-**Fecha de corte:** 05-12-2026  
+**Fecha de corte:** 06-12-2026  
 **Clasificación:** prototipo avanzado en validación; no es un servicio público plenamente certificado.
 
 ## Alcance de esta revisión
@@ -107,6 +107,16 @@ Se revisaron el repositorio, scripts, estructura de la base de datos, políticas
 - También se ejecutó `node --check` sobre `server.js`, `voice-conversation.js` y el script de QA.
 
 Estas comprobaciones no equivalen a pruebas visuales, pruebas de extremo a extremo autenticadas ni auditoría de accesibilidad manual.
+
+## Ajustes de integración final — 06-12-2026
+
+- Se corrigió un desajuste entre el servicio de evaluaciones y la interfaz: el servidor entregaba seis preguntas por evaluación ordinaria, pero el navegador esperaba cuatro. La interfaz ahora espera y presenta las seis; el integrador continúa utilizando nueve.
+- Se corrigió el panel de progreso para reconocer resultados aprobados por estado, porcentaje o historial, y para abrir directamente la ruta de cualquiera de las cinco áreas. Se retiraron mensajes antiguos que indicaban que los niveles 4–20 estaban en preparación.
+- La comprobación automatizada se amplió a **66/66 controles estáticos aprobados** (GitHub Actions, run 47585733891, commit `55bd97f2`). Incluye integridad de los cinco currículos, coherencia de las seis preguntas, navegación de las cinco rutas y conservación de los criterios de progresión.
+- La consulta agregada de Supabase confirmó **800 preguntas activas**: 160 por área, 20 niveles y ocho preguntas por nivel; no detectó opciones mal formadas ni enunciados duplicados dentro de cada área.
+- Supabase informa `nexora-assessments` v19 como activa y las migraciones registradas hasta la actualización del banco tributario del 05-12-2026. GitHub Pages y el servicio Render completaron el despliegue del commit `55bd97f2`.
+
+**Límite de esta comprobación:** los resultados anteriores acreditan consistencia del código, del banco y de los despliegues. No sustituyen una sesión de prueba con una cuenta autorizada, ni la comprobación manual en navegador de registro, recorrido, aprobación, sincronización y emisión/verificación de constancias.
 
 ## Hallazgos pendientes en el panel de Supabase
 
