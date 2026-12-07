@@ -1,4 +1,4 @@
-const CACHE_NAME = "nexora-shell-v53";
+const CACHE_NAME = "nexora-shell-v54";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -52,17 +52,17 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // For images and other static resources, use the cache first and fetch if needed.
+  // Cache-first for same-origin static resources; save successful responses for offline use.
   event.respondWith(
     caches.match(request).then(cached => {
       if (cached) return cached;
       return fetch(request).then(response => {
-        if (response && response.ok) {
+        if (response && response.ok && response.type === "basic") {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
         }
         return response;
-      });
+      }).catch(() => caches.match("./index.html"));
     })
   );
 });
