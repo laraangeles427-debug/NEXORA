@@ -739,6 +739,14 @@ body{background:var(--nx-black)}
      <button class="btn home-secondary" data-go="explorar">Comenzar ahora</button>
     </div>
     <div class="home-note"><span class="home-note-mark">✦</span> Aprende a tu ritmo. Avanza a tu manera.</div>
+<section class="home-discovery" aria-labelledby="homeDiscoveryTitle" style="margin-top:24px;padding:18px;border:1px solid rgba(8,200,245,.35);border-radius:16px;background:rgba(6,18,37,.72);text-align:left">
+<h2 id="homeDiscoveryTitle" style="font-size:1.2rem;margin:0 0 8px;color:#f5f8ff">¿Qué quieres aprender hoy?</h2>
+<p style="margin:0 0 12px;color:#b0c0d5">Escribe un tema y descubre por qué área de NEXORA puedes comenzar.</p>
+<form id="homeDiscoveryForm" style="display:flex;gap:8px;flex-wrap:wrap">
+<label for="homeDiscoveryInput" class="skip-link">Tema que quieres aprender</label>
+<input id="homeDiscoveryInput" type="text" placeholder="Ej. organizar mi presupuesto" required style="flex:1;min-width:180px;padding:11px;border-radius:9px;border:1px solid rgba(8,200,245,.35);background:#030b19;color:#f5f8ff">
+<button class="btn home-primary" type="submit">Encontrar área ↗</button></form>
+<p id="homeDiscoveryResult" role="status" aria-live="polite" style="margin:12px 0 0;color:#08c8f5"></p></section>
    </div>
    <div class="nexora-brand-visual" aria-label="Logotipo oficial de NEXORA">
     <div class="brand-visual-glow" aria-hidden="true"></div>
@@ -932,7 +940,7 @@ body{background:var(--nx-black)}
 <section class="view" id="view-laboratorio">
 <div class="container page">
 <div class="nexora-lab-shell">
-<header class="nexora-lab-top"><div class="nexora-lab-brand"><span class="nexora-lab-mark">N</span><div><strong>NEXORA</strong><small>CONOCIMIENTO EN MOVIMIENTO</small></div></div><div class="nexora-lab-topline"><span class="nexora-live-dot"></span> TU ESPACIO DE EXPERIMENTACIÓN</div><span class="nexora-lab-premium">✦ NEXORA · PRÓXIMAMENTE</span></header>
+<header class="nexora-lab-top"><div class="nexora-lab-brand"><span class="nexora-lab-mark">N</span><div><strong>NEXORA</strong><small>CONOCIMIENTO EN MOVIMIENTO</small></div></div><div class="nexora-lab-topline"><span class="nexora-live-dot"></span> TU ESPACIO DE EXPERIMENTACIÓN</div><span class="nexora-lab-premium">✦ NEXUS · PRÓXIMAMENTE</span></header>
 <section class="nexora-lab-hero"><div class="nexora-lab-copy"><span class="nexora-kicker">APRENDE · PRACTICA · CRECE</span><h1>Laboratorio <em>NEXORA</em></h1><p>Las ideas se convierten en decisiones cuando las pones a prueba. Explora escenarios, crea estrategias y descubre lo que eres capaz de construir.</p><a class="nexora-lab-cta" href="#labMissions">Explorar experiencias <span>↗</span></a><div class="nexora-lab-proof"><span>✦ 5 experiencias prácticas</span><span>◉ Aprende a tu ritmo</span><span>⌁ Sin riesgo, con aprendizaje real</span></div></div><div class="nexora-lab-art" aria-hidden="true"><div class="nexora-orbit orbit-one"></div><div class="nexora-orbit orbit-two"></div><div class="nexora-lab-flask">⚗</div><div class="nexora-lab-spark spark-a">✦</div><div class="nexora-lab-spark spark-b">✧</div><div class="nexora-mini-chart"><span></span><span></span><span></span><span></span><span></span><b>IDEAS → ACCIÓN</b></div><div class="nexora-lab-orb">N</div></div></section>
 <div class="nexora-lab-section-head" id="labMissions"><div><span class="nexora-kicker">TU SIGUIENTE GRAN IDEA</span><h2>Elige tu próxima misión</h2><p>Elige una experiencia independiente: cada misión abre una práctica distinta dentro de NEXORA Lab, con instrucciones y resultados propios.</p></div><span class="nexora-mission-count">01 — 05 <small>EXPERIENCIAS</small></span></div>
 <div class="nexora-mission-grid">
@@ -1052,7 +1060,7 @@ body{background:var(--nx-black)}
 </style>
 <p class="notice">Modelo educativo simplificado: supone que todas las unidades indicadas se venden y que los cobros y pagos se realizan dentro del período. No incluye impuestos, deudas, inventario no vendido, depreciación ni otros movimientos. No sustituye una contabilidad real ni asesoría profesional.</p>
 <section class="lab-roadmap" aria-labelledby="labRoadmapTitle">
-<div class="lab-roadmap-head"><span class="eyebrow">NEXORA · PRÓXIMAMENTE</span><h3 id="labRoadmapTitle">El laboratorio seguirá creciendo.</h3><p>Estas experiencias están previstas para próximas etapas. Se mostrarán aquí cuando estén listas para utilizarse.</p></div>
+<div class="lab-roadmap-head"><span class="eyebrow">NEXUS · PRÓXIMAMENTE</span><h3 id="labRoadmapTitle">El laboratorio seguirá creciendo.</h3><p>Estas experiencias están previstas para próximas etapas. Se mostrarán aquí cuando estén listas para utilizarse.</p></div>
 <div class="lab-roadmap-grid">
 <article class="lab-roadmap-card"><span>📈</span><small>EN DESARROLLO</small><h4>Laboratorio de datos</h4><p>Interpretación de indicadores, gráficos y decisiones basadas en información.</p></article>
 <article class="lab-roadmap-card"><span>🏢</span><small>EN PLANIFICACIÓN</small><h4>Casos empresariales</h4><p>Escenarios integrados para conectar finanzas, contabilidad y tributación.</p></article>
@@ -2818,6 +2826,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 
 
+<script>
+(function(){const form=document.getElementById("homeDiscoveryForm");if(!form)return;
+form.addEventListener("submit",function(event){event.preventDefault();const input=document.getElementById("homeDiscoveryInput"),result=document.getElementById("homeDiscoveryResult"),q=(input.value||"").toLocaleLowerCase("es");let area="Explorar NEXORA";
+if(/presupuesto|ahorro|dinero|ingreso|gasto|finanz/.test(q))area="Educación Financiera";else if(/contab|asiento|balance|registro/.test(q))area="Contabilidad";else if(/impuesto|tribut|iva|declar/.test(q))area="Tributación";else if(/tecnolog|digital|herramient|plataforma/.test(q))area="Tecnología Educativa";else if(/accesib|inclus|discapacidad/.test(q))area="Inclusión Digital";
+result.textContent="Puedes comenzar explorando: "+area+". Esta sugerencia orienta tu recorrido; no es una respuesta automática.";let btn=result.nextElementSibling;if(btn&&btn.dataset.discoveryButton)btn.remove();btn=document.createElement("button");btn.type="button";btn.className="btn home-secondary";btn.style.marginTop="10px";btn.textContent="Explorar áreas";btn.dataset.discoveryButton="true";btn.addEventListener("click",function(){if(typeof showView==="function")showView("explorar");});result.insertAdjacentElement("afterend",btn);});})();
+</script>
 </body></html>`);
   win.document.close();
  }
