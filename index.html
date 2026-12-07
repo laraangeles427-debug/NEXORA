@@ -2828,25 +2828,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 
 
-<style id="nexora-authorship-footer-style">
-.nexora-authorship-footer{width:min(1120px,91%);margin:0 auto;padding:24px 12px 28px;border-top:1px solid rgba(8,200,245,.25);text-align:center;color:#9fb2c8;font-size:.76rem;line-height:1.8;letter-spacing:.015em}
-.nexora-authorship-footer strong{display:block;color:#08c8f5;font-size:.88rem;letter-spacing:.12em;margin-bottom:5px}
-.nexora-authorship-footer .nx-auth-line{display:block}
-.nexora-authorship-footer .nx-auth-rights{color:#8298b0;font-size:.7rem;margin-top:5px}
-@media(max-width:600px){.nexora-authorship-footer{padding:20px 10px 24px;font-size:.7rem}.nexora-authorship-footer .nx-auth-rights{font-size:.66rem}}
-</style>
-<script id="nexora-authorship-footer-script">
-(function(){
- const markup = '<footer class="nexora-authorship-footer" aria-label="Autoría y derechos de NEXORA"><strong>NEXORA</strong><span class="nx-auth-line">Conectando conocimiento, creando oportunidades.</span><span class="nx-auth-line">© 2026–2027 · Proyecto desarrollado por el equipo NEXORA.</span><span class="nx-auth-line">Coordinación general: Victoria de los Ángeles Villao Lara.</span><span class="nx-auth-line">Unidad Educativa Fiscal Vicente Rocafuerte.</span><span class="nx-auth-line nx-auth-rights">Todos los derechos reservados, conforme a la titularidad correspondiente.</span></footer>';
- function addFooters(){
-   document.querySelectorAll('main .view').forEach(view=>{
-     if(!view.querySelector(':scope > .nexora-authorship-footer')) view.insertAdjacentHTML('beforeend',markup);
-   });
- }
- if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addFooters,{once:true});
- else addFooters();
-})();
-</script>
+
 
 </body></html>`);
   win.document.close();
@@ -3466,5 +3448,26 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
  });
 })();
 </script>
+
+<style id="nexora-authorship-footer-style">
+.nexora-authorship-footer{width:min(1120px,91%);margin:0 auto;padding:24px 12px 28px;border-top:1px solid rgba(8,200,245,.25);text-align:center;color:#9fb2c8;font-size:.76rem;line-height:1.8;letter-spacing:.015em}
+.nexora-authorship-footer strong{display:block;color:#08c8f5;font-size:.88rem;letter-spacing:.12em;margin-bottom:5px}
+.nexora-authorship-footer .nx-auth-line{display:block}
+.nexora-authorship-footer .nx-auth-rights{color:#8298b0;font-size:.7rem;margin-top:5px}
+@media(max-width:600px){.nexora-authorship-footer{padding:20px 10px 24px;font-size:.7rem}.nexora-authorship-footer .nx-auth-rights{font-size:.66rem}}
+</style>
+<script id="nexora-authorship-footer-script">
+(function(){
+ const markup = '<footer class="nexora-authorship-footer" aria-label="Autoría y derechos de NEXORA"><strong>NEXORA</strong><span class="nx-auth-line">Conectando conocimiento, creando oportunidades.</span><span class="nx-auth-line">© 2026–2027 · Proyecto desarrollado por el equipo NEXORA.</span><span class="nx-auth-line">Coordinación general: Victoria de los Ángeles Villao Lara.</span><span class="nx-auth-line">Unidad Educativa Fiscal Vicente Rocafuerte.</span><span class="nx-auth-line nx-auth-rights">Todos los derechos reservados, conforme a la titularidad correspondiente.</span></footer>';
+ function addFooters(){
+   document.querySelectorAll('main .view').forEach(view=>{
+     if(!view.querySelector(':scope > .nexora-authorship-footer')) view.insertAdjacentHTML('beforeend',markup);
+   });
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addFooters,{once:true});
+ else addFooters();
+})();
+</script>
+
 </body>
 </html>
