@@ -2826,12 +2826,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </style>
 
 
-<script>
-(function(){const form=document.getElementById("homeDiscoveryForm");if(!form)return;
-form.addEventListener("submit",function(event){event.preventDefault();const input=document.getElementById("homeDiscoveryInput"),result=document.getElementById("homeDiscoveryResult"),q=(input.value||"").toLocaleLowerCase("es");let area="Explorar NEXORA";
-if(/presupuesto|ahorro|dinero|ingreso|gasto|finanz/.test(q))area="Educación Financiera";else if(/contab|asiento|balance|registro/.test(q))area="Contabilidad";else if(/impuesto|tribut|iva|declar/.test(q))area="Tributación";else if(/tecnolog|digital|herramient|plataforma/.test(q))area="Tecnología Educativa";else if(/accesib|inclus|discapacidad/.test(q))area="Inclusión Digital";
-result.textContent="Puedes comenzar explorando: "+area+". Esta sugerencia orienta tu recorrido; no es una respuesta automática.";let btn=result.nextElementSibling;if(btn&&btn.dataset.discoveryButton)btn.remove();btn=document.createElement("button");btn.type="button";btn.className="btn home-secondary";btn.style.marginTop="10px";btn.textContent="Explorar áreas";btn.dataset.discoveryButton="true";btn.addEventListener("click",function(){if(typeof showView==="function")showView("explorar");});result.insertAdjacentElement("afterend",btn);});})();
-</script>
+
 </body></html>`);
   win.document.close();
  }
@@ -3412,5 +3407,43 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
 })();
 </script>
 
+<script>
+(function(){
+ const form=document.getElementById("homeDiscoveryForm");
+ if(!form || form.dataset.bound)return;
+ form.dataset.bound="1";
+ const descriptions={
+  finanzas:["Educación Financiera","Aprende sobre presupuesto, ahorro, planificación y decisiones económicas."],
+  contabilidad:["Contabilidad","Explora registros, operaciones, cuentas y comprensión de negocios."],
+  tributacion:["Tributación","Conoce comprobantes, impuestos y cultura tributaria ecuatoriana."],
+  tecnologia:["Tecnología Educativa","Explora herramientas digitales, aulas y experiencias interactivas."],
+  inclusion:["Inclusión Digital","Desarrolla competencias digitales, autonomía y participación segura."]
+ };
+ form.addEventListener("submit",function(event){
+  event.preventDefault();
+  const q=(document.getElementById("homeDiscoveryInput").value||"").trim().toLocaleLowerCase("es");
+  let key=null;
+  if(/contab|asiento|balance|cuenta|registro contable/.test(q))key="contabilidad";
+  else if(/tribut|impuesto|iva|ruc|declar/.test(q))key="tributacion";
+  else if(/presupuesto|ahorro|dinero|ingreso|gasto|finanz|deuda|cr[eé]dito/.test(q))key="finanzas";
+  else if(/tecnolog|digital|herramient|plataforma|computador/.test(q))key="tecnologia";
+  else if(/accesib|inclus|discapacidad/.test(q))key="inclusion";
+  const result=document.getElementById("homeDiscoveryResult");
+  let old=document.getElementById("homeDiscoveryMatch");if(old)old.remove();
+  if(!key){result.textContent="Todavía no identifico un área exacta. Prueba con Contabilidad, presupuesto, impuestos, tecnología o inclusión digital.";return;}
+  result.textContent="Encontramos un área relacionada con lo que quieres aprender:";
+  const data=descriptions[key],card=document.createElement("article");card.id="homeDiscoveryMatch";card.style.cssText="margin-top:12px;padding:16px;border:1px solid rgba(8,200,245,.4);border-radius:14px;background:#061225;color:#f5f8ff";
+  const title=document.createElement("h3");title.textContent=data[0];title.style.cssText="margin:0 0 7px;color:#08c8f5;font-size:1.05rem";
+  const desc=document.createElement("p");desc.textContent=data[1];desc.style.cssText="margin:0 0 12px;color:#d4deeb";
+  const button=document.createElement("button");button.type="button";button.className="btn home-primary";button.textContent="Entrar a "+data[0]+" ↗";
+  button.addEventListener("click",function(){
+   const target=document.querySelector('[data-topic-entry="'+key+'"]');
+   if(target)target.click();
+   else if(key==="tecnologia"||key==="inclusion"){const viewButton=document.querySelector('[data-go="'+key+'"]');if(viewButton)viewButton.click();}
+  });
+  card.append(title,desc,button);result.insertAdjacentElement("afterend",card);
+ });
+})();
+</script>
 </body>
 </html>
