@@ -11,6 +11,22 @@ const addRows=[
 ["Conocimiento que se convierte en","Knowledge that becomes","Conhecimento que se transforma em","Le savoir qui devient"],["acción.","action.","ação.","action."],
 ["Escribe un tema y descubre por qué área de NEXORA puedes comenzar.","Enter a topic to discover where to begin in NEXORA.","Digite um tema e descubra por qual área da NEXORA pode começar.","Saisissez un sujet pour découvrir par quel domaine de NEXORA commencer."]
 ];for(const [es,en,pt,fr] of addRows){dict.en[es]=en;dict.pt[es]=pt;dict.fr[es]=fr;}
+const addRows2=[
+["APRENDER CON SENTIDO · APLICAR CON CRITERIO","LEARN WITH PURPOSE · APPLY WITH JUDGMENT","APRENDER COM PROPÓSITO · APLICAR COM CRITÉRIO","APPRENDRE AVEC DU SENS · AGIR AVEC DISCERNEMENT"],
+["Del conocimiento ","From knowledge ","Do conhecimento ","Du savoir "],["a la acción.","to action.","à ação.","à l’action."],
+["Aprende conceptos, practica con situaciones cercanas a la realidad y demuestra lo que sabes hacer en educación financiera, contabilidad, tributación, tecnología e inclusión digital.","Learn concepts, practise with realistic situations and demonstrate what you can do in financial education, accounting, tax education, technology and digital inclusion.","Aprenda conceitos, pratique com situações próximas da realidade e demonstre o que sabe fazer em educação financeira, contabilidade, tributação, tecnologia e inclusão digital.","Apprenez des notions, entraînez-vous à partir de situations concrètes et démontrez vos compétences en éducation financière, comptabilité, fiscalité, technologie et inclusion numérique."],
+["COMPRENDER · APLICAR · TOMAR DECISIONES CON CRITERIO","UNDERSTAND · APPLY · MAKE INFORMED DECISIONS","COMPREENDER · APLICAR · TOMAR DECISÕES COM CRITÉRIO","COMPRENDRE · APPLIQUER · DÉCIDER AVEC DISCERNEMENT"],
+["REVISA LOS DATOS","CHECK THE VALUES","REVISE OS DADOS","VÉRIFIEZ LES DONNÉES"],
+["El precio debe ser mayor que cero y que el costo variable; los demás valores no pueden ser negativos.","The price must be greater than zero and the variable cost; all other values must be non-negative.","O preço deve ser maior que zero e que o custo variável; os demais valores não podem ser negativos.","Le prix doit être supérieur à zéro et au coût variable ; les autres valeurs ne peuvent pas être négatives."],
+["RESULTADO DEL ESCENARIO","SCENARIO RESULT","RESULTADO DO CENÁRIO","RÉSULTAT DU SCÉNARIO"],
+["Ingresos estimados","Estimated revenue","Receita estimada","Revenus estimés"],["Costos totales","Total costs","Custos totais","Coûts totaux"],
+["Punto de equilibrio","Break-even point","Ponto de equilíbrio","Seuil de rentabilité"],["unidades","units","unidades","unités"],["Resultado estimado","Estimated result","Resultado estimado","Résultat estimé"],
+["Con estos supuestos, el negocio cubre sus costos en el periodo.","Under these assumptions, the business covers its costs for the period.","Com essas premissas, o negócio cobre seus custos no período.","Selon ces hypothèses, l’activité couvre ses coûts pour la période."],
+["Con estos supuestos, el negocio no cubre sus costos en el periodo.","Under these assumptions, the business does not cover its costs for the period.","Com essas premissas, o negócio não cobre seus custos no período.","Selon ces hypothèses, l’activité ne couvre pas ses coûts pour la période."],
+["Punto de equilibrio: ","Break-even point: ","Ponto de equilíbrio: ","Seuil de rentabilité : "],["Resultado estimado: ","Estimated result: ","Resultado estimado: ","Résultat estimé : "],
+["Marcar como completada","Mark as completed","Marcar como concluída","Marquer comme terminée"],["Eliminar actividad","Delete activity","Excluir atividade","Supprimer l’activité"],
+["actividades pendientes · ","activities pending · ","atividades pendentes · ","activités en attente · "],["completadas","completed","concluídas","terminées"]
+];for(const [es,en,pt,fr] of addRows2){dict.en[es]=en;dict.pt[es]=pt;dict.fr[es]=fr;}
 const extra={
 title:["NEXORA 360","NEXORA 360","NEXORA 360","NEXORA 360"],
 subtitle:["Aprende. Decide. Demuestra.","Learn. Decide. Demonstrate.","Aprenda. Decida. Demonstre.","Apprendre. Décider. Démontrer."],
