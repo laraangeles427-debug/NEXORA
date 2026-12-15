@@ -31,6 +31,8 @@ const i18n = read("nexora-i18n.js");
 const accessibility = read("nexora-accessibility.js");
 const games = read("nexora-juega.js");
 const gamesCss = read("nexora-juega.css");
+const professionalTools = read("nexora-360-professional-tools.js");
+const professionalToolsCss = read("nexora-360-professional-tools.css");
 const classroom = read("aula.html");
 const sampleLesson = read("clase-finanzas.html");
 const certificateVerifier = read("verificar.html");
@@ -269,6 +271,15 @@ check("El posicionamiento principal de NEXORA se centra en comprender, aplicar y
 try { new vm.Script(accessibility, { filename: "nexora-accessibility.js" }); check("Sintaxis nexora-accessibility.js", true); } catch (error) { check("Sintaxis nexora-accessibility.js", false, error.message); }
 check("Acceso por teclado al asistente con atajo anunciado", html.includes('aria-keyshortcuts="Alt+Shift+N"') && accessibility.includes('event.altKey&&event.shiftKey&&String(event.key).toLowerCase()==="n"') && accessibility.includes("voiceToggle.click()"));
 check("El atajo no captura escritura ni activa automáticamente el micrófono", accessibility.includes("isEditing(event.target)") && accessibility.includes("voiceModeToggle.focus()") && !accessibility.includes("voiceModeToggle.click()"));
+
+try { new vm.Script(professionalTools, { filename: "nexora-360-professional-tools.js" }); check("Sintaxis del módulo de herramientas profesionales NEXORA 360", true); } catch (error) { check("Sintaxis del módulo de herramientas profesionales NEXORA 360", false, error.message); }
+check("NEXORA 360 integra libro diario, resumen del mayor y asientos balanceados", html.includes("nexora-360-professional-tools.js") && professionalTools.includes("Libro diario y mayor") && professionalTools.includes("debitAccount") && professionalTools.includes("creditAccount") && professionalTools.includes("Diferencia:"));
+check("NEXORA 360 incluye constructor de plan de negocio con punto de equilibrio", professionalTools.includes("Constructor de plan de negocio") && professionalTools.includes("Propuesta de valor") && professionalTools.includes("breakEven"));
+check("NEXORA 360 incluye tablero Kanban de tres estados", professionalTools.includes("Tarjetas Kanban") && ["todo","doing","done"].every(state => professionalTools.includes('"'+state+'"')));
+check("NEXORA 360 incluye límite personal mensual y alertas del 80 y 100 por ciento", professionalTools.includes("Mi límite personal") && professionalTools.includes("pct>=80") && professionalTools.includes("pct>=100"));
+check("Las herramientas usan almacenamiento local aislado por cuenta y avisan sus límites", professionalTools.includes("nexora360-professional-v1:") && professionalTools.includes("NEXORA_AUTH_STATE?.user?.id") && professionalTools.includes("se guardan en este dispositivo") && professionalTools.includes("No se conecta a cuentas bancarias"));
+check("Las herramientas nuevas usan etiquetas, estados accesibles y foco visible", professionalTools.includes('setAttribute("aria-live", "polite")') && professionalTools.includes('setAttribute("aria-label"') && professionalToolsCss.includes(":focus-visible"));
+check("La caché PWA incluye el módulo nuevo y renueva su versión", sw.includes("nexora-360-professional-tools.js") && sw.includes("nexora-360-professional-tools.css") && Number(sw.match(/nexora-shell-v(\\d+)/)?.[1] || 0) >= 71);
 
 check("Community feed tables have supporting foreign-key indexes", ["nexora_global_comments_user_id_idx","nexora_global_posts_user_id_idx","nexora_global_reports_comment_id_idx","nexora_global_reports_post_id_idx","nexora_global_reports_reporter_id_idx"].every(name=>communityIndexesMigration.includes(name)));
 
