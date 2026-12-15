@@ -226,7 +226,7 @@ check("La clasificación repite la consulta si se pulsa actualizar durante una c
 check("NEXORA Pulso repite la consulta si se solicita actualizar durante una carga", html.includes("La actualización está en curso") && html.includes("setTimeout(load,0)"));
 check("El feed global repite la consulta si se solicita actualizar durante una carga", html.includes("El feed se está actualizando") && html.includes("setTimeout(load,0)"));
 check("NEXORA Juega tiene acceso visible desde el menú y la guía", html.includes('data-view="play">NEXORA Juega') && html.includes('data-go="play">'));
-check("NEXORA Conecta y la experiencia global fuerzan la actualización del shell PWA reciente", Number(sw.match(/nexora-shell-v(\\d+)/)?.[1] || 0) >= 64);
+check("NEXORA Conecta y la experiencia global fuerzan la actualización del shell PWA reciente", Number(sw.match(/nexora-shell-v(\d+)/)?.[1] || 0) >= 64);
 
 
 check("El selector ofrece español, inglés, portugués y francés", html.includes('value="es">Español') && html.includes('value="en">English') && html.includes('value="pt">Português') && html.includes('value="fr">Français'));
@@ -235,7 +235,7 @@ check("La preferencia de idioma se conserva entre visitas", i18n.includes('local
 check("La lectura guiada anuncia controles enfocados y resultados de acciones", html.includes('id="voiceGuidedReadToggle"') && accessibility.includes("focusin") && accessibility.includes("aria-label"));
 check("La síntesis y el reconocimiento de voz se adaptan al idioma seleccionado", voice.includes("voiceLocale") && voice.includes("recognizer.lang = voiceLocale()") && voice.includes("utterance.lang = voiceLocale()"));
 check("La guía local responde preguntas básicas cuando la IA no está disponible", html.includes("nexoraLocalKnowledgeAnswer") && html.includes("latestNexoraAnswer=nexoraLocalKnowledgeAnswer(question)"));
-check("Los recursos de idioma y accesibilidad están en la caché PWA reciente", sw.includes("nexora-i18n.js") && sw.includes("nexora-accessibility.js") && Number(sw.match(/nexora-shell-v(\\d+)/)?.[1] || 0) >= 64);
+check("Los recursos de idioma y accesibilidad están en la caché PWA reciente", sw.includes("nexora-i18n.js") && sw.includes("nexora-accessibility.js") && Number(sw.match(/nexora-shell-v(\d+)/)?.[1] || 0) >= 64);
 check("El panel de accesibilidad cierra el párrafo antes de abrir las herramientas", html.includes("controles de teclado.</p>\n<section class=\"nx-access-studio\"") && !html.includes("</style>\n</p></div></section>\n\n<section class=\"view\" id=\"view-planes\""));
 
 check("El selector de idioma también está disponible en el aula, clase de muestra y verificador", [classroom,sampleLesson,certificateVerifier].every(page => page.includes('id="nxLanguageSelect"') && page.includes('value="pt">Português') && page.includes('value="fr">Français')));
