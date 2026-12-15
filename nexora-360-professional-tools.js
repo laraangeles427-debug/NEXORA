@@ -242,7 +242,8 @@
     if (nextPrefix === prefix) return;
     prefix = nextPrefix;
     journalRows = read("journal", []);
-    products = read("kardex-products", []);\n    movements = read("kardex-movements", []);
+    products = read("kardex-products", []);
+    movements = read("kardex-movements", []);
     limits = read("limits", {});
     renderJournal(); refreshProductOptions(); renderKardex(); renderLimit();
   });
