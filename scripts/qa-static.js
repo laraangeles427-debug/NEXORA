@@ -28,6 +28,9 @@ const communityCleanupMigration = read("supabase/migrations/202612150004_nexora_
 const communityFeedFunction = read("supabase/functions/nexora-community/index.ts");
 const i18n = read("nexora-i18n.js");
 const accessibility = read("nexora-accessibility.js");
+const classroom = read("aula.html");
+const sampleLesson = read("clase-finanzas.html");
+const certificateVerifier = read("verificar.html");
 const professionalCurriculum = read("curriculum-profesional-2026.js");
 const aiDocumentation = read("docs/configuracion-asistente-ia.md");
 const auditDocumentation = read("docs/auditoria-tecnica-y-accesibilidad.md");
@@ -230,6 +233,13 @@ check("La síntesis y el reconocimiento de voz se adaptan al idioma seleccionado
 check("La guía local responde preguntas básicas cuando la IA no está disponible", html.includes("nexoraLocalKnowledgeAnswer") && html.includes("latestNexoraAnswer=nexoraLocalKnowledgeAnswer(question)"));
 check("Los recursos de idioma y accesibilidad están en la caché PWA v63", sw.includes("nexora-i18n.js") && sw.includes("nexora-accessibility.js") && sw.includes("nexora-shell-v63"));
 check("El panel de accesibilidad cierra el párrafo antes de abrir las herramientas", html.includes("controles de teclado.</p>\n<section class=\"nx-access-studio\"") && !html.includes("</style>\n</p></div></section>\n\n<section class=\"view\" id=\"view-planes\""));
+
+check("El selector de idioma también está disponible en el aula, clase de muestra y verificador", [classroom,sampleLesson,certificateVerifier].every(page => page.includes('id="nxLanguageSelect"') && page.includes('value="pt">Português') && page.includes('value="fr">Français')));
+check("Las páginas secundarias comparten lectura guiada y capa de traducción", [classroom,sampleLesson,certificateVerifier].every(page => page.includes('id="voiceGuidedReadToggle"') && page.includes('nexora-i18n.js') && page.includes('nexora-accessibility.js')));
+check("El cambio de idioma puede regresar a español desde cualquier idioma", i18n.includes("reverse.es=reverse.es||{}") && i18n.includes('l==="es"?source'));
+check("La capa multilingüe traduce los resultados del simulador y el contador de tareas", i18n.includes("REVISA LOS DATOS") && i18n.includes("RESULTADO DEL ESCENARIO") && i18n.includes("activities pending"));
+check("El posicionamiento principal de NEXORA se centra en comprender, aplicar y decidir", html.includes("Del conocimiento") && html.includes("a la acción.") && html.includes("COMPRENDER · APLICAR · TOMAR DECISIONES CON CRITERIO"));
+
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
   console.log((item.ok ? "PASS" : "FAIL") + " · " + item.name + (item.detail ? " — " + item.detail : ""));
