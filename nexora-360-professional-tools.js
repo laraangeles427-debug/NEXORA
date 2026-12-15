@@ -1,5 +1,5 @@
 /* NEXORA 360 · Herramientas profesionales locales
- * Libro diario/mayor didáctico, plan de negocio, tablero Kanban y límite personal.
+ * Libro diario/mayor didáctico, plan de negocio, Kardex de inventario y límite personal.
  * Los datos permanecen en este navegador; no son registros contables oficiales.
  */
 (() => {
@@ -69,7 +69,7 @@
   section.setAttribute("aria-labelledby", "nx360ProTitle");
   section.append(el("div", "nx360-pro-eyebrow", "APLICACIÓN PRÁCTICA · HERRAMIENTAS DE GESTIÓN"));
   section.append(el("h2", "nx360-pro-title", "De la idea al control"));
-  const intro = el("p", "nx360-pro-intro", "Organiza operaciones, construye un proyecto, coordina tareas y aprende a controlar tus recursos. Los registros son didácticos y se guardan en este dispositivo.");
+  const intro = el("p", "nx360-pro-intro", "Organiza operaciones, construye un proyecto, controla inventarios y aprende a controlar tus recursos. Los registros son didácticos y se guardan en este dispositivo.");
   section.append(intro);
 
   // 01 · Libro diario y vista resumida del mayor.
@@ -177,42 +177,24 @@
   bSave.addEventListener("click",()=>{if(!latestBusiness){bStatus.textContent="Primero completa y calcula el plan.";return}if(write("business-plan",latestBusiness))bStatus.textContent="Plan guardado en este dispositivo.";else bStatus.textContent="No se pudo guardar el plan."});
   business.append(bForm,bResult,bSave,bStatus,el("p","nx360-pro-note","Estimación simplificada: no incluye impuestos, depreciación, inventarios, financiamiento ni estacionalidad. No es una recomendación de inversión ni sustituye un estudio de mercado."));
 
-  // 03 · Tablero Kanban personal.
-  const kanban = card("09", "ORGANIZACIÓN", "Tarjetas Kanban", "Visualiza tus tareas y muévelas entre Por hacer, En proceso y Hecho.");
-  const kForm = el("form","nx360-pro-form nx360-pro-kanban-form");
-  const kTitle = field("Nueva tarea","nx360KTitle","text",{maxLength:100,placeholder:"Ej. Preparar el análisis de costos"});
-  const kPriority = field("Prioridad","nx360KPriority","select",{options:[["normal","Normal"],["alta","Alta"],["urgente","Urgente"]]});
-  kForm.append(kTitle.label,kPriority.label,button("Añadir tarjeta","nx360-pro-button","submit"));
-  const kStatus = status();
-  const kBoard = el("div","nx360-pro-board");
-  kanban.append(kForm,kStatus,kBoard,el("p","nx360-pro-note","Tablero personal local. Las tarjetas no se asignan a otras personas ni se sincronizan con un aula docente."));
-  let tasks = read("kanban",[]);
-  function renderKanban(){
-    kBoard.replaceChildren();
-    const columns=[["todo","Por hacer"],["doing","En proceso"],["done","Hecho"]];
-    columns.forEach(([key,label])=>{
-      const col=el("section","nx360-pro-column");col.setAttribute("aria-label",label);
-      const head=el("div","nx360-pro-column-head");head.append(el("h3","",label),el("span","",String(tasks.filter(t=>t.status===key).length)));
-      col.append(head);
-      const list=el("div","nx360-pro-column-list");
-      tasks.filter(t=>t.status===key).forEach(task=>{
-        const item=el("article","nx360-pro-task");
-        const title=el("strong","",task.title); item.append(title,el("small","", "Prioridad: "+({normal:"Normal",alta:"Alta",urgente:"Urgente"}[task.priority]||"Normal")));
-        const move=el("label","nx360-pro-move-label","Mover tarjeta");
-        const select=document.createElement("select");select.setAttribute("aria-label","Estado de "+task.title);
-        columns.forEach(([value,text])=>{const option=document.createElement("option");option.value=value;option.textContent=text;select.append(option)});
-        select.value=task.status;select.addEventListener("change",()=>{task.status=select.value;write("kanban",tasks);renderKanban()});
-        move.append(select);item.append(move);
-        const remove=button("Eliminar","nx360-pro-remove");remove.addEventListener("click",()=>{tasks=tasks.filter(t=>t.id!==task.id);write("kanban",tasks);renderKanban()});item.append(remove);
-        list.append(item);
-      });
-      if(!list.childElementCount)list.append(el("p","nx360-pro-empty","Sin tarjetas."));
-      col.append(list);kBoard.append(col);
-    });
-    kStatus.textContent=tasks.length+" tarjeta(s) en el tablero.";
-  }
-  kForm.addEventListener("submit",event=>{event.preventDefault();if(!kForm.reportValidity())return;tasks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title:kTitle.input.value.trim(),priority:kPriority.input.value,status:"todo"});tasks=tasks.slice(-90);write("kanban",tasks);kTitle.input.value="";renderKanban()});
-
+  // 03 · Kardex de inventario con valoración por promedio ponderado.
+  const kardex=card("09","CONTABILIDAD","Kardex de inventario","Controla las existencias de cada producto. Registra entradas y salidas y consulta el costo promedio ponderado.");
+  const pForm=el("form","nx360-pro-form nx360-pro-kardex-product-form"),pCode=field("Código del producto","nx360PCode","text",{maxLength:30,placeholder:"Ej. PROD-001"}),pName=field("Nombre del producto","nx360PName","text",{maxLength:100,placeholder:"Ej. Cuaderno universitario"});
+  pForm.append(pCode.label,pName.label,button("Añadir producto","nx360-pro-button","submit"));const pStatus=status(),mForm=el("form","nx360-pro-form nx360-pro-kardex-movement-form");
+  const mDate=field("Fecha del movimiento","nx360MDate","date",{value:localDate()}),mProduct=field("Producto","nx360MProduct","select",{options:[]}),mType=field("Tipo de movimiento","nx360MType","select",{options:[["entrada","Entrada"],["salida","Salida"]]}),mDetail=field("Detalle / documento","nx360MDetail","text",{maxLength:100,placeholder:"Ej. Compra factura 001-001-25"}),mQuantity=field("Cantidad de unidades","nx360MQuantity","number",{min:0.001,step:0.001,placeholder:"0"}),mCost=field("Costo unitario de entrada ($)","nx360MCost","number",{min:0.0001,step:0.0001,placeholder:"0.00",required:false});
+  [mDate,mProduct,mType,mDetail,mQuantity,mCost].forEach(x=>mForm.append(x.label));mType.input.addEventListener("change",()=>{mCost.label.hidden=mType.input.value!=="entrada";mCost.input.required=mType.input.value==="entrada"});mForm.append(button("Registrar movimiento","nx360-pro-button","submit"));
+  const kStatus=status(),stockSummary=el("div","nx360-pro-summary"),stockWrap=el("div","nx360-pro-table-wrap"),stockTable=document.createElement("table");stockTable.className="nx360-pro-table";
+  const stockHead=document.createElement("thead"),stockHeadRow=document.createElement("tr");["Código","Producto","Existencias","Costo promedio","Valor del inventario"].forEach(t=>stockHeadRow.append(el("th","",t)));stockHead.append(stockHeadRow);stockTable.append(stockHead);const stockBody=document.createElement("tbody");stockTable.append(stockBody);stockWrap.append(stockTable);
+  const ledgerTitle=el("h3","nx360-pro-subtitle","Tarjeta Kardex · historial de movimientos"),ledgerWrap=el("div","nx360-pro-table-wrap"),ledgerTable=document.createElement("table");ledgerTable.className="nx360-pro-table";
+  const ledgerHead=document.createElement("thead"),ledgerHeadRow=document.createElement("tr");["Fecha","Detalle","Entrada (unid.)","Costo unit. entrada","Salida (unid.)","Costo unit. salida","Saldo (unid.)","Costo promedio","Saldo ($)"].forEach(t=>ledgerHeadRow.append(el("th","",t)));ledgerHead.append(ledgerHeadRow);ledgerTable.append(ledgerHead);const ledgerBody=document.createElement("tbody");ledgerTable.append(ledgerBody);ledgerWrap.append(ledgerTable);
+  kardex.append(pForm,pStatus,mForm,kStatus,stockSummary,stockWrap,ledgerTitle,ledgerWrap,el("p","nx360-pro-note","Método aplicado: promedio ponderado móvil. En cada entrada se recalcula el costo promedio; las salidas se valoran con ese promedio. Es un recurso didáctico: no sustituye un sistema de inventario oficial ni contempla impuestos, devoluciones, deterioros o ajustes."));
+  let products=read("kardex-products",[]),movements=read("kardex-movements",[]);
+  function refreshProductOptions(){const selected=mProduct.input.value;mProduct.input.replaceChildren();products.forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.code+" · "+p.name;mProduct.input.append(o)});if(products.some(p=>p.id===selected))mProduct.input.value=selected;mForm.hidden=!products.length;if(!products.length)kStatus.textContent="Primero añade un producto para habilitar el registro de movimientos."}
+  function renderKardex(){stockBody.replaceChildren();ledgerBody.replaceChildren();let units=0,value=0;products.forEach(p=>{const v=p.stock*p.averageCost;units+=p.stock;value+=v;const tr=document.createElement("tr");[p.code,p.name,Number(p.stock.toFixed(3)).toLocaleString("es-EC"),money(p.averageCost),money(v)].forEach(x=>tr.append(el("td","",String(x))));stockBody.append(tr)});if(!products.length){const tr=document.createElement("tr"),td=el("td","","Aún no hay productos en el inventario.");td.colSpan=5;tr.append(td);stockBody.append(tr)}stockSummary.replaceChildren(el("div","nx360-pro-stat","Productos: "+products.length),el("div","nx360-pro-stat","Unidades disponibles: "+Number(units.toFixed(3)).toLocaleString("es-EC")),el("div","nx360-pro-stat nx360-pro-balanced","Valor del inventario: "+money(value)));const rows=movements.filter(x=>x.productId===mProduct.input.value).slice().reverse();rows.forEach(x=>{const tr=document.createElement("tr");[x.date,x.detail||"—",x.type==="entrada"?x.quantity:"—",x.type==="entrada"?money(x.unitCost):"—",x.type==="salida"?x.quantity:"—",x.type==="salida"?money(x.unitCost):"—",x.balance,money(x.averageCostAfter),money(x.balanceValue)].forEach(v=>tr.append(el("td","",String(v))));ledgerBody.append(tr)});if(!rows.length){const tr=document.createElement("tr"),td=el("td","","Selecciona un producto con movimientos para consultar su tarjeta Kardex.");td.colSpan=9;tr.append(td);ledgerBody.append(tr)}kStatus.textContent=movements.length+" movimiento(s) registrados. Los saldos se calculan por producto."}
+  pForm.addEventListener("submit",e=>{e.preventDefault();if(!pForm.reportValidity())return;const code=pCode.input.value.trim(),name=pName.input.value.trim();if(products.some(p=>p.code.toLocaleLowerCase("es")===code.toLocaleLowerCase("es"))){pStatus.textContent="Ese código ya existe. Utiliza uno diferente.";return}const next=[...products,{id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),code,name,stock:0,averageCost:0}].slice(-100);if(!write("kardex-products",next)){pStatus.textContent="No se pudo guardar el producto.";return}products=next;pCode.input.value="";pName.input.value="";pStatus.textContent="Producto añadido. Registra una entrada para cargar existencias.";refreshProductOptions();renderKardex()});
+  mProduct.input.addEventListener("change",renderKardex);
+  mForm.addEventListener("submit",e=>{e.preventDefault();if(!mForm.reportValidity())return;const p=products.find(x=>x.id===mProduct.input.value),q=Number(mQuantity.input.value),type=mType.input.value,cost=type==="entrada"?Number(mCost.input.value):p?.averageCost;if(!p||!Number.isFinite(q)||q<=0||!Number.isFinite(cost)||(type==="entrada"&&cost<=0)){kStatus.textContent="Revisa el producto, la cantidad y el costo unitario de la entrada.";return}if(type==="salida"&&q>p.stock){kStatus.textContent="No hay existencias suficientes. Disponible: "+p.stock+" unidades.";return}const oldValue=p.stock*p.averageCost,newStock=type==="entrada"?p.stock+q:p.stock-q,newAverage=type==="entrada"?(oldValue+q*cost)/newStock:(newStock===0?0:p.averageCost),movement={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),productId:p.id,date:mDate.input.value,type,detail:mDetail.input.value.trim(),quantity:Number(q.toFixed(3)),unitCost:Number(cost.toFixed(4)),balance:Number(newStock.toFixed(3)),averageCostAfter:Number(newAverage.toFixed(4)),balanceValue:Number((newStock*newAverage).toFixed(2))},nextProducts=products.map(x=>x.id===p.id?{...x,stock:movement.balance,averageCost:movement.averageCostAfter}:x),nextMovements=[...movements,movement].slice(-1000);if(!write("kardex-products",nextProducts)||!write("kardex-movements",nextMovements)){kStatus.textContent="No se pudo guardar el movimiento. Revisa el almacenamiento del navegador.";return}products=nextProducts;movements=nextMovements;mDetail.input.value="";mQuantity.input.value="";mCost.input.value="";refreshProductOptions();renderKardex()});
+  mType.input.dispatchEvent(new Event("change"));
   // 04 · Límite personal de gastos.
   const limit = card("10", "EDUCACIÓN FINANCIERA", "Mi límite personal", "Define un máximo mensual y registra gastos para observar cuánto presupuesto queda disponible.");
   const lForm=el("form","nx360-pro-form nx360-pro-limit-form");
@@ -248,9 +230,9 @@
   lForm.addEventListener("submit",event=>{event.preventDefault();if(!lForm.reportValidity())return;const month=lMonth.input.value,amount=Number(lAmount.input.value);if(!Number.isFinite(amount)||amount<=0){lStatus.textContent="Ingresa un importe válido.";return}const record=limits[month]||{limit:Number(lLimit.input.value),expenses:[]};record.limit=Number(lLimit.input.value);record.expenses.push({date:localDate(),description:lDesc.input.value.trim(),categoryLabel:lCategory.input.selectedOptions[0].textContent,amount:Number(amount.toFixed(2))});limits[month]=record;if(!write("limits",limits)){lStatus.textContent="No se pudo guardar el gasto.";return}lDesc.input.value="";lAmount.input.value="";renderLimit()});
   limit.append(lForm,lSummary,lList,lStatus,el("p","nx360-pro-note","Herramienta educativa de organización personal. No se conecta a cuentas bancarias, no bloquea compras y no ofrece asesoría financiera."));
 
-  section.append(journal,business,kanban,limit);
+  section.append(journal,business,kardex,limit);
   root.append(section);
-  renderJournal(); renderKanban(); renderLimit();
+  renderJournal(); refreshProductOptions(); renderKardex(); renderLimit();
 
   // Reasigna el espacio local cuando Supabase confirma o cambia la sesión.
   // Nunca copia datos de invitado a una cuenta: evita mezclar información entre estudiantes.
@@ -260,8 +242,9 @@
     if (nextPrefix === prefix) return;
     prefix = nextPrefix;
     journalRows = read("journal", []);
-    tasks = read("kanban", []);
+    products = read("kardex-products", []);
+    movements = read("kardex-movements", []);
     limits = read("limits", {});
-    renderJournal(); renderKanban(); renderLimit();
+    renderJournal(); refreshProductOptions(); renderKardex(); renderLimit();
   });
 })();
