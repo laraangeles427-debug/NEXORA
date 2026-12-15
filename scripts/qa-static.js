@@ -26,6 +26,8 @@ const communityFunction = read("supabase/functions/nexora-community-pulse/index.
 const communityFeedMigration = read("supabase/migrations/202612150003_nexora_global_feed_comments_ratings.sql");
 const communityCleanupMigration = read("supabase/migrations/202612150004_nexora_community_account_cleanup.sql");
 const communityFeedFunction = read("supabase/functions/nexora-community/index.ts");
+const i18n = read("nexora-i18n.js");
+const accessibility = read("nexora-accessibility.js");
 const professionalCurriculum = read("curriculum-profesional-2026.js");
 const aiDocumentation = read("docs/configuracion-asistente-ia.md");
 const auditDocumentation = read("docs/auditoria-tecnica-y-accesibilidad.md");
@@ -219,6 +221,15 @@ check("La eliminación de una cuenta elimina sus publicaciones y comentarios aso
 check("El navegador no contiene claves privadas ni acceso directo a tablas de moderación", !html.includes("SUPABASE_SERVICE_ROLE_KEY") && !html.includes("nexora_global_reports"));
 check("NEXORA Conecta fuerza la actualización del shell PWA v62", sw.includes("nexora-shell-v62"));
 
+
+check("El selector ofrece español, inglés, portugués y francés", html.includes('value="es">Español') && html.includes('value="en">English') && html.includes('value="pt">Português') && html.includes('value="fr">Français'));
+check("La capa de idiomas traduce interfaz, atributos y contenidos NEXORA 360", i18n.includes("MutationObserver") && i18n.includes("placeholder") && i18n.includes("data-nx-i18n") && i18n.includes("fr"));
+check("La preferencia de idioma se conserva entre visitas", i18n.includes('localStorage.getItem("nexora360_language")') && i18n.includes('localStorage.setItem("nexora360_language",l)'));
+check("La lectura guiada anuncia controles enfocados y resultados de acciones", html.includes('id="voiceGuidedReadToggle"') && accessibility.includes("focusin") && accessibility.includes("aria-label"));
+check("La síntesis y el reconocimiento de voz se adaptan al idioma seleccionado", voice.includes("voiceLocale") && voice.includes("recognizer.lang = voiceLocale()") && voice.includes("utterance.lang = voiceLocale()"));
+check("La guía local responde preguntas básicas cuando la IA no está disponible", html.includes("nexoraLocalKnowledgeAnswer") && html.includes("latestNexoraAnswer=nexoraLocalKnowledgeAnswer(question)"));
+check("Los recursos de idioma y accesibilidad están en la caché PWA v63", sw.includes("nexora-i18n.js") && sw.includes("nexora-accessibility.js") && sw.includes("nexora-shell-v63"));
+check("El panel de accesibilidad cierra el párrafo antes de abrir las herramientas", html.includes("controles de teclado.</p>\n<section class=\"nx-access-studio\"") && !html.includes("</style>\n</p></div></section>\n\n<section class=\"view\" id=\"view-planes\""));
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
   console.log((item.ok ? "PASS" : "FAIL") + " · " + item.name + (item.detail ? " — " + item.detail : ""));
