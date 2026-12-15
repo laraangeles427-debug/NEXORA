@@ -120,7 +120,7 @@
       el("div","nx360-pro-stat", "Haber: " + money(creditTotal)),
       el("div","nx360-pro-stat nx360-pro-balanced", "Diferencia: " + money(Math.abs(debitTotal-creditTotal)))
     );
-    if (!journalRows.length) jBody.append(el("tr","","")).firstChild?.append(el("td","", "Aún no hay asientos registrados."));
+    if (!journalRows.length) { const emptyRow = document.createElement("tr"); const emptyCell = el("td", "", "Aún no hay asientos registrados."); emptyCell.colSpan = 5; emptyRow.append(emptyCell); jBody.append(emptyRow); }
     if (!ledger.size) jLedger.append(el("p","nx360-pro-empty","El mayor aparecerá cuando registres el primer asiento."));
     [...ledger.values()].sort((a,b)=>a.name.localeCompare(b.name,"es")).forEach(row => {
       const item = el("div","nx360-pro-ledger-item");
