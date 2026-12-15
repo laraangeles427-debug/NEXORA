@@ -174,3 +174,26 @@ NEXORA no debe presentarse como producto internacionalmente certificado hasta co
 - Render confirma los nombres de variables configuradas, no la validez del secreto ni el saldo/facturación de OpenAI. Los valores secretos no se consultaron.
 - No se declara cumplimiento WCAG 2.2 AA, auditoría de penetración ni aprobación jurídica/pedagógica independiente.
 - NEXORA continúa en estado **prototipo avanzado en validación**; no está autorizada como lanzamiento público.
+
+
+## Anexo de verificación — 15-12-2026, actualización de feria
+
+### Correcciones y evidencia de publicación
+- Se corrigió el salto de línea literal que impedía ejecutar `scripts/qa-static.js`. La corrección quedó integrada en `main` mediante el PR #87.
+- GitHub Actions completó **162/162 comprobaciones estáticas correctas** en el commit `bb6ab241a3c41ac0f23d1f0802542d61d0ed0062`.
+- GitHub Pages completó la publicación de ese commit y Render confirmó el servicio `nexora-ai-server` como `live`.
+- Se incorporó una auditoría de dependencias npm al flujo de calidad mediante el PR #88. En GitHub Actions, ejecutada con Node 24, la auditoría del árbol resuelto reportó **0 vulnerabilidades (0 altas y 0 críticas)**. Sin embargo, los registros de instalación de Render siguen mostrando el resumen `1 high severity vulnerability`; la discrepancia entre el resultado de npm audit en CI y el resumen de npm install en Render debe investigarse antes de afirmar que el riesgo de dependencias está cerrado.
+- El commit `96255666af443fc0a82a457b1e8238820fb2ff7b` completó despliegue en Render y GitHub Pages. El servidor inició y quedó `live`.
+- Supabase reporta como activas las funciones `nexora-assessments` v19, `nexora-community` v3, `nexora-community-pulse` v1, `nexora-account-delete` v2 y `nexora-verify-certificate` v1. La base registra 21 migraciones hasta `20261215230050`.
+
+### Estado de los avisos de seguridad y rendimiento
+- Supabase mantiene un aviso de seguridad: **protección contra contraseñas filtradas desactivada**. No se cambió el plan ni la configuración de Auth; su habilitación depende de las opciones disponibles en el plan y debe decidirse con la institución o persona adulta responsable.
+- Supabase informa RLS activado sin políticas en cuatro tablas de comunidad/valoraciones. Se mantiene la denegación de acceso directo a clientes de navegador; no se deben abrir esas tablas para eliminar el aviso sin revisar y rediseñar los flujos de servidor.
+- Supabase muestra siete índices sin uso observado. Son avisos informativos; no se eliminan sin tráfico representativo y análisis de consultas.
+- No se detectaron errores de aplicación ni respuestas HTTP 5xx en los registros consultados durante la ventana posterior al despliegue; el servicio registró inicio correcto. La consulta de métricas no tuvo muestras de tráfico, por lo que no demuestra disponibilidad continua ni carga real.
+
+### Alcance real de la preparación para feria
+- **Aprobado:** sintaxis, consistencia estructural y 162 controles estáticos; publicación de GitHub Pages; despliegue activo de Render; existencia y estado ACTIVE de las funciones Edge consultadas.
+- **Pendiente de prueba manual:** registro e inicio de sesión, aislamiento entre dos cuentas, recorrido completo de clases y evaluaciones, persistencia del progreso, emisión y verificación de constancias, uso real del asistente IA, flujo de Comunidad, instalación PWA y operación desde móvil.
+- **Pendiente de revisión externa:** validación pedagógica docente, revisión institucional/jurídica de privacidad para adolescentes, prueba con lector de pantalla y auditoría WCAG 2.2 AA.
+- El aviso de protección de contraseñas filtradas y la discrepancia del aviso npm de Render deben cerrarse o explicarse antes de un lanzamiento público. Para la feria, presentar NEXORA como **prototipo avanzado funcional en validación**, no como producto certificado ni servicio comercial terminado.
