@@ -1185,7 +1185,39 @@ body{background:var(--nx-black)}
   <p id="nxPulseStatus" class="nx-circle-status" role="status" aria-live="polite">Inicia sesión para participar. Los resultados se muestran de forma agregada.</p>
   <p class="nx-pulse-privacy">Un voto por persona y tema. Puedes cambiar tu respuesta. Las respuestas individuales no se muestran; los resultados aparecen cuando hay al menos tres participantes por tema.</p>
  </section>
- <div class="nx-circle-workspace">
+ 
+<section class="nx-global-feed" aria-labelledby="nxGlobalFeedTitle" id="nxGlobalFeed">
+ <div class="nx-feed-heading"><div><span class="nexora-community-kicker">NEXORA CONECTA · IDEAS QUE CRUZAN FRONTERAS</span><h3 id="nxGlobalFeedTitle">Feed global</h3><p>Un punto de encuentro para aprender, compartir experiencias y conversar sobre conocimiento útil.</p></div><span class="nx-feed-live">COMUNIDAD EDUCATIVA</span></div>
+ <div class="nx-feed-layout">
+  <div class="nx-feed-main">
+   <form id="nxFeedPostForm" class="nx-feed-compose">
+    <div class="nx-feed-compose-top"><strong>Comparte una idea con la comunidad</strong><span>Tu aporte aparecerá después de la revisión.</span></div>
+    <label for="nxFeedCategory">Área del aporte</label>
+    <select id="nxFeedCategory" required><option>Educación financiera</option><option>Contabilidad</option><option>Tributación</option><option>Emprendimiento</option><option>Tecnología educativa</option><option>Inclusión digital</option></select>
+    <label for="nxFeedTitle">Título</label><input id="nxFeedTitle" maxlength="100" minlength="5" placeholder="¿Qué idea quieres compartir?" required>
+    <label for="nxFeedBody">Tu publicación</label><textarea id="nxFeedBody" maxlength="1800" minlength="20" rows="5" placeholder="Explica tu idea, pregunta o experiencia de aprendizaje..." required></textarea>
+    <div class="nx-feed-compose-bottom"><small>No incluyas datos personales, teléfonos, correos ni enlaces. Máximo 3 publicaciones por hora.</small><button class="btn" type="submit" id="nxFeedPublish">Enviar a revisión ↗</button></div>
+   </form>
+   <div class="nx-feed-toolbar"><div><strong>Conversaciones recientes</strong><span id="nxFeedCount">Cargando feed…</span></div><div class="nx-feed-toolbar-actions"><label class="nx-feed-sr" for="nxFeedFilter">Filtrar por área</label><select id="nxFeedFilter"><option value="all">Todas las áreas</option><option>Educación financiera</option><option>Contabilidad</option><option>Tributación</option><option>Emprendimiento</option><option>Tecnología educativa</option><option>Inclusión digital</option></select><button class="btn secondary" id="nxFeedRefresh" type="button">Actualizar ↻</button></div></div>
+   <p id="nxFeedStatus" class="nx-feed-status" role="status" aria-live="polite">Inicia sesión y acepta el aviso de privacidad vigente para participar.</p>
+   <div id="nxFeedPosts" class="nx-feed-posts" aria-live="polite"></div>
+  </div>
+  <aside class="nx-feed-side">
+   <section class="nx-feed-rating">
+    <span class="nx-feed-side-kicker">TU VOZ MEJORA NEXORA</span><h4>¿Cómo calificarías tu experiencia?</h4><p>Tu valoración nos ayuda a priorizar mejoras reales.</p>
+    <div class="nx-feed-rating-summary"><strong id="nxRatingAverage">—</strong><span><span id="nxRatingStars" aria-hidden="true">☆☆☆☆☆</span><small id="nxRatingCount">Todavía no hay valoraciones</small></span></div>
+    <form id="nxRatingForm"><fieldset class="nx-feed-stars"><legend>Selecciona de 1 a 5 estrellas</legend><div id="nxRatingChoices" class="nx-feed-star-buttons"><button type="button" data-rating="1" aria-label="1 estrella" aria-pressed="false">★</button><button type="button" data-rating="2" aria-label="2 estrellas" aria-pressed="false">★</button><button type="button" data-rating="3" aria-label="3 estrellas" aria-pressed="false">★</button><button type="button" data-rating="4" aria-label="4 estrellas" aria-pressed="false">★</button><button type="button" data-rating="5" aria-label="5 estrellas" aria-pressed="false">★</button></div></fieldset>
+     <label for="nxRatingFeedback">¿Qué te gustó o qué mejorarías? (opcional)</label><textarea id="nxRatingFeedback" maxlength="700" rows="4" placeholder="Tu opinión nos ayuda a mejorar..."></textarea><button class="btn" id="nxRatingSubmit" type="submit">Enviar valoración</button>
+    </form><p id="nxRatingStatus" class="nx-feed-status" role="status" aria-live="polite">Una valoración por cuenta. Puedes actualizarla cuando quieras.</p>
+    <p class="nx-feed-smallprint">La puntuación se agrega al promedio. Las opiniones escritas se revisan antes de cualquier publicación y no muestran tu identidad.</p>
+   </section>
+   <section class="nx-feed-community-rules"><span class="nx-feed-side-kicker">CONVIVENCIA DIGITAL</span><h4>Una comunidad segura</h4><ul><li>Respeta las ideas y a las personas.</li><li>Comparte información responsable y verificable.</li><li>No publiques datos personales ni de terceros.</li><li>Reporta contenido inapropiado.</li></ul><p>Las publicaciones y comentarios pasan por revisión antes de hacerse visibles.</p></section>
+  </aside>
+ </div>
+ <dialog id="nxFeedReportDialog" class="nx-feed-dialog"><form id="nxFeedReportForm" method="dialog"><div class="nx-feed-dialog-head"><strong>Reportar contenido</strong><button type="button" id="nxFeedReportClose" aria-label="Cerrar">×</button></div><p>Cuéntanos qué debemos revisar. Tu reporte es privado.</p><label for="nxFeedReportReason">Motivo</label><select id="nxFeedReportReason" required><option value="inappropriate">Contenido inapropiado</option><option value="personal_data">Datos personales</option><option value="harassment">Acoso o falta de respeto</option><option value="misinformation">Información posiblemente engañosa</option><option value="spam">Spam o publicidad</option><option value="other">Otro motivo</option></select><label for="nxFeedReportDetails">Detalles (opcional)</label><textarea id="nxFeedReportDetails" maxlength="500" rows="3" placeholder="Describe brevemente el problema..."></textarea><button class="btn" type="submit">Enviar reporte</button><p id="nxFeedReportStatus" role="status" aria-live="polite"></p></form></dialog>
+</section>
+
+<div class="nx-circle-workspace">
   <div><span class="nexora-community-kicker">TU MESA DE IDEAS</span><h4>Tu mesa personal de ideas</h4><p>Prepara una explicación o propuesta para compartir en clase. Este espacio continúa siendo privado y se guarda solo en tu dispositivo.</p><label for="nxCircleTopic">Tema de trabajo</label><select id="nxCircleTopic"><option value="Finanzas y emprendimiento">Finanzas y emprendimiento</option><option value="Contabilidad">Contabilidad</option><option value="Tributación">Tributación</option><option value="Tecnología educativa">Tecnología educativa</option><option value="Inclusión digital">Inclusión digital</option></select><label for="nxCircleContribution">Tu aporte</label><textarea id="nxCircleContribution" maxlength="1200" rows="5" placeholder="Mi propuesta / explicación / pregunta es..."></textarea><div class="nx-circle-actions"><button class="btn" type="button" id="nxCircleSave">Guardar borrador</button><button class="btn secondary" type="button" id="nxCircleCopy">Copiar aporte</button><button class="btn secondary" type="button" id="nxCircleClear">Limpiar</button></div><p id="nxCircleStatus" class="nx-circle-status" role="status" aria-live="polite">Tu borrador se guarda únicamente en este dispositivo. No se publica.</p></div>
   <aside class="nx-circle-guide"><span class="nx-circle-guide-icon">🤝</span><h4>Acuerdos de la comunidad</h4><ol><li>Escucha y respeta opiniones diferentes.</li><li>Explica tus ideas con argumentos y ejemplos.</li><li>No compartas contraseñas, teléfonos, direcciones ni datos privados.</li><li>Evita burlas, insultos y publicaciones que expongan a otras personas.</li><li>En actividades escolares, comparte tus aportes con tu docente o equipo por los canales autorizados.</li></ol><p>La clasificación comunitaria es voluntaria y se activa por separado.</p></aside>
  </div>
@@ -3603,6 +3635,16 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
 .nexora-authorship-footer .nx-auth-rights{color:#71869d;font-size:.56rem;margin-top:5px;max-width:900px;margin-left:auto;margin-right:auto}
 .nexora-authorship-footer .nx-auth-code{color:#71869d;font-size:.56rem;letter-spacing:.04em;margin-top:3px}
 @media(max-width:600px){.nexora-authorship-footer{padding:16px 10px 20px;font-size:.58rem}.nexora-authorship-footer .nx-auth-line{font-size:.56rem}.nexora-authorship-footer .nx-auth-rights{font-size:.53rem}}
+
+/* NEXORA CONECTA — feed global, comentarios, reportes y valoración */
+.nx-global-feed{margin:26px 0 18px;padding:clamp(16px,3vw,26px);border:1px solid rgba(8,200,245,.3);border-radius:21px;background:radial-gradient(ellipse at 5% 0,rgba(8,200,245,.1),transparent 42%),linear-gradient(145deg,rgba(8,24,45,.94),rgba(3,12,25,.96));}
+.nx-feed-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}.nx-feed-heading h3{font-size:clamp(1.6rem,3vw,2.25rem);margin:5px 0}.nx-feed-heading p{color:var(--muted);font-size:.9rem;margin:0;max-width:680px}.nx-feed-live{flex:0 0 auto;padding:7px 10px;border:1px solid rgba(8,200,245,.25);border-radius:99px;color:#8feaff;font-size:.61rem;letter-spacing:.1em;font-weight:850}
+.nx-feed-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.75fr);gap:16px;align-items:start}.nx-feed-main,.nx-feed-side{min-width:0}.nx-feed-compose,.nx-feed-rating,.nx-feed-community-rules{padding:17px;border:1px solid rgba(8,200,245,.18);border-radius:15px;background:rgba(3,11,24,.68)}.nx-feed-compose-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.nx-feed-compose-top strong{color:#f2f8ff}.nx-feed-compose-top span,.nx-feed-smallprint,.nx-feed-compose-bottom small{font-size:.72rem;color:#91a8bf;line-height:1.5}
+.nx-feed-compose label,.nx-feed-rating label,.nx-feed-dialog label{display:block;margin:11px 0 5px;color:#c5d5e5;font-size:.78rem;font-weight:750}.nx-feed-compose input,.nx-feed-compose select,.nx-feed-compose textarea,.nx-feed-rating textarea,.nx-feed-dialog select,.nx-feed-dialog textarea{width:100%;min-width:0;padding:10px 11px;border:1px solid rgba(8,200,245,.22);border-radius:9px;background:#030b19;color:#f2f8ff;font:inherit;font-size:.85rem}.nx-feed-compose textarea,.nx-feed-rating textarea,.nx-feed-dialog textarea{resize:vertical;min-height:85px}.nx-feed-compose-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}.nx-feed-compose-bottom small{max-width:430px}.nx-feed-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 9px}.nx-feed-toolbar>div:first-child{display:grid;gap:3px}.nx-feed-toolbar strong{color:#edf8ff;font-size:.95rem}.nx-feed-toolbar span{font-size:.7rem;color:#8199b2}.nx-feed-toolbar-actions{display:flex;gap:8px;align-items:center}.nx-feed-toolbar select{max-width:180px;padding:8px;border:1px solid rgba(8,200,245,.22);border-radius:8px;background:#030b19;color:#dceaf6;font-size:.75rem}.nx-feed-status{font-size:.77rem;color:#9db2c7;min-height:1.3em;margin:10px 0}.nx-feed-posts{display:grid;gap:12px}.nx-feed-post{padding:16px;border:1px solid rgba(8,200,245,.16);border-radius:14px;background:linear-gradient(145deg,rgba(9,27,48,.93),rgba(4,14,28,.95));min-width:0}.nx-feed-post.pending{border-style:dashed;border-color:rgba(241,184,91,.45)}.nx-feed-post-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.nx-feed-author{display:flex;gap:9px;align-items:center;min-width:0}.nx-feed-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:rgba(8,200,245,.12);border:1px solid rgba(8,200,245,.25);color:#8ceaff;font-weight:900}.nx-feed-author strong{display:block;color:#edf8ff;font-size:.79rem}.nx-feed-author small{display:block;color:#7f98b1;font-size:.66rem;margin-top:3px}.nx-feed-category{padding:5px 8px;border-radius:99px;border:1px solid rgba(8,200,245,.22);color:#9aeaff;font-size:.63rem;white-space:nowrap}.nx-feed-post h4{font-size:1.05rem;margin:13px 0 6px;color:#f5f9ff}.nx-feed-post-body{color:#bfd0e1;font-size:.86rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.nx-feed-post-actions{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px;padding-top:10px;border-top:1px solid rgba(8,200,245,.1)}.nx-feed-action{border:0;background:transparent;color:#8bdff2;font-size:.72rem;padding:6px 0;cursor:pointer}.nx-feed-action:hover{text-decoration:underline}.nx-feed-pending-label{font-size:.66rem;color:#f4c77e;border:1px solid rgba(241,184,91,.25);padding:4px 8px;border-radius:99px}.nx-feed-comments{margin-top:12px;padding:12px;border-radius:11px;background:rgba(1,8,18,.45);border:1px solid rgba(8,200,245,.1)}.nx-feed-comments>strong{font-size:.74rem;color:#d8e8f5}.nx-feed-comment-list{display:grid;gap:9px;margin:10px 0}.nx-feed-comment{padding:9px 10px;border-left:2px solid rgba(8,200,245,.42);background:rgba(8,200,245,.035);border-radius:0 8px 8px 0}.nx-feed-comment.pending{border-left-color:#dba85e}.nx-feed-comment-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.nx-feed-comment-head strong{font-size:.7rem;color:#c8eaf7}.nx-feed-comment-head small{font-size:.63rem;color:#8199b2}.nx-feed-comment p{font-size:.78rem;color:#b8c9d9;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}.nx-feed-comment-form{display:flex;gap:7px;margin-top:10px}.nx-feed-comment-form input{flex:1;min-width:0;padding:9px;border:1px solid rgba(8,200,245,.2);border-radius:8px;background:#030b19;color:#f5f9ff;font-size:.78rem}.nx-feed-comment-form button{padding:8px 11px;border-radius:8px;border:1px solid rgba(8,200,245,.4);background:rgba(8,200,245,.1);color:#9aeaff;font-size:.72rem;font-weight:800}.nx-feed-side{display:grid;gap:12px}.nx-feed-rating h4,.nx-feed-community-rules h4{font-size:1.05rem;margin:8px 0}.nx-feed-rating>p,.nx-feed-community-rules>p{font-size:.78rem;color:#9fb3c8;line-height:1.5}.nx-feed-side-kicker{font-size:.63rem;letter-spacing:.14em;color:#08c8f5;font-weight:850}.nx-feed-rating-summary{display:flex;align-items:center;gap:12px;margin:15px 0;padding:12px;border:1px solid rgba(8,200,245,.16);border-radius:11px;background:rgba(8,200,245,.045)}.nx-feed-rating-summary>strong{font-size:2rem;color:#eafaff}.nx-feed-rating-summary>span{display:grid;gap:2px}.nx-feed-rating-summary small{font-size:.67rem;color:#829bb4}.nx-feed-rating-summary #nxRatingStars{color:#ffc96b;letter-spacing:.12em}.nx-feed-stars{border:0;padding:0;margin:12px 0}.nx-feed-stars legend{font-size:.74rem;color:#b7c9da;margin-bottom:6px}.nx-feed-star-buttons{display:flex;gap:6px}.nx-feed-star-buttons button{border:1px solid rgba(8,200,245,.2);border-radius:9px;background:rgba(8,200,245,.04);color:#637b92;font-size:1.55rem;width:40px;height:40px;cursor:pointer}.nx-feed-star-buttons button[aria-pressed="true"],.nx-feed-star-buttons button.active{color:#ffc96b;background:rgba(255,201,107,.1);border-color:rgba(255,201,107,.45)}.nx-feed-rating .btn{width:100%;margin-top:10px}.nx-feed-community-rules ul{padding-left:18px;color:#b4c7d9;font-size:.76rem;line-height:1.6}.nx-feed-community-rules li{margin:5px 0}.nx-feed-dialog{width:min(440px,calc(100% - 28px));border:1px solid rgba(8,200,245,.32);border-radius:16px;padding:19px;background:#07172b;color:#eef7ff;box-shadow:0 25px 80px #0009}.nx-feed-dialog::backdrop{background:rgba(0,5,14,.78);backdrop-filter:blur(3px)}.nx-feed-dialog-head{display:flex;justify-content:space-between;align-items:center}.nx-feed-dialog-head strong{font-size:1.05rem}.nx-feed-dialog-head button{border:0;background:transparent;color:#9edff1;font-size:1.5rem;cursor:pointer}.nx-feed-dialog p{font-size:.8rem;color:#a9bfd3}.nx-feed-dialog .btn{width:100%;margin-top:12px}.nx-feed-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:850px){.nx-feed-layout{grid-template-columns:1fr}.nx-feed-side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.nx-feed-heading{display:block}.nx-feed-live{display:inline-block;margin-top:10px}.nx-feed-side{grid-template-columns:1fr}.nx-feed-toolbar{align-items:flex-start;flex-direction:column}.nx-feed-toolbar-actions{width:100%}.nx-feed-toolbar-actions select{flex:1;max-width:none}.nx-feed-compose-bottom{align-items:stretch;flex-direction:column}.nx-feed-compose-bottom .btn{width:100%}.nx-feed-post-head{align-items:flex-start}.nx-feed-category{white-space:normal;text-align:center}.nx-feed-rating-summary{margin:12px 0}}
+@media(prefers-reduced-motion:reduce){.nx-feed-post,.nx-feed-action{transition:none}}
+
 </style>
 <script id="nexora-authorship-footer-script">
 (function(){
@@ -3635,5 +3677,85 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
  document.addEventListener("DOMContentLoaded",()=>{let lang="es";try{lang=localStorage.getItem("nexora360_language")||"es"}catch(_){}const selector=$("nxLanguageSelect");if(selector){selector.value=lang;selector.addEventListener("change",()=>{language(selector.value);evidenceRender()})}language(lang);tasksRender();evidenceRender();$("nx360Calculate")?.addEventListener("click",calculate);$("nx360Save")?.addEventListener("click",()=>{if(!latest)return;const items=safeRead(evidenceKey);items.push({date:new Intl.DateTimeFormat("es-EC",{dateStyle:"medium"}).format(new Date()),breakEven:latest.breakEven,profit:Number(latest.profit.toFixed(2))});localStorage.setItem(evidenceKey,JSON.stringify(items.slice(-30)));evidenceRender();$("nx360Save").disabled=true});$("nx360TaskForm")?.addEventListener("submit",e=>{e.preventDefault();const input=$("nx360TaskInput"),value=input.value.trim();if(!value)return;const items=safeRead(taskKey);items.push({text:value,done:false});localStorage.setItem(taskKey,JSON.stringify(items.slice(-40)));input.value="";tasksRender()})});
 })();
 </script>
+
+<script id="nexora-conecta-client">
+(function(){
+ const $=id=>document.getElementById(id);
+ const root=$("nxGlobalFeed");
+ if(!root||root.dataset.bound)return;
+ root.dataset.bound="1";
+ const postsBox=$("nxFeedPosts"),status=$("nxFeedStatus"),refresh=$("nxFeedRefresh"),postForm=$("nxFeedPostForm"),ratingForm=$("nxRatingForm");
+ const reportDialog=$("nxFeedReportDialog"),reportForm=$("nxFeedReportForm");
+ let busy=false,selectedRating=0,currentReport=null,lastData=null;
+ const auth=()=>({db:window.NEXORA_AUTH_STATE?.client||null,user:window.NEXORA_AUTH_STATE?.user||null});
+ const node=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el};
+ const date=value=>{try{return new Intl.DateTimeFormat("es-EC",{dateStyle:"medium",timeStyle:"short"}).format(new Date(value))}catch(_){return ""}};
+ async function call(action,payload={}){
+  const {db,user}=auth();if(!db||!user)throw new Error("Inicia sesión para participar en NEXORA Conecta.");
+  const {data,error}=await db.functions.invoke("nexora-community",{body:{action,...payload}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);return data||{};
+ }
+ function setBusy(value){busy=value;refresh.disabled=value;postForm.querySelectorAll("button,input,select,textarea").forEach(el=>el.disabled=value);ratingForm.querySelectorAll("button,textarea").forEach(el=>el.disabled=value)}
+ function reportButton(type,id){const b=node("button","nx-feed-action","⚑ Reportar");b.type="button";b.addEventListener("click",()=>{currentReport={type,id};$("nxFeedReportStatus").textContent="";$("nxFeedReportDetails").value="";reportDialog.showModal()});return b}
+ function render(data){
+  lastData=data;const filter=$("nxFeedFilter").value;
+  const list=(data.posts||[]).filter(p=>filter==="all"||p.category===filter);
+  postsBox.replaceChildren();$("nxFeedCount").textContent=(data.posts||[]).filter(p=>p.status==="published").length+" publicaciones visibles";
+  if(!list.length){const empty=node("div","nx-feed-post","Todavía no hay publicaciones en esta área. Sé parte de las primeras conversaciones.");postsBox.append(empty)}
+  for(const post of list){
+   const card=node("article","nx-feed-post"+(post.status==="pending"?" pending":""));
+   const head=node("div","nx-feed-post-head"),author=node("div","nx-feed-author"),avatar=node("span","nx-feed-avatar",(post.author_alias||"N").slice(0,1)),identity=node("div");
+   identity.append(node("strong","",post.author_alias||"Participante NEXORA"),node("small","",date(post.created_at)));
+   author.append(avatar,identity);head.append(author,node("span","nx-feed-category",post.category));card.append(head);
+   if(post.status==="pending")card.append(node("span","nx-feed-pending-label","En revisión · solo tú puedes verlo"));
+   card.append(node("h4","",post.title),node("p","nx-feed-post-body",post.body));
+   const actions=node("div","nx-feed-post-actions"),left=node("div","");
+   if(post.status==="published"){left.append(reportButton("post",post.id));actions.append(left,node("span","nx-feed-count-comments",(data.comments||[]).filter(c=>c.post_id===post.id&&c.status==="published").length+" comentarios"))}
+   else{const del=node("button","nx-feed-action","Eliminar borrador pendiente");del.type="button";del.addEventListener("click",()=>removePending("post",post.id));left.append(del);actions.append(left,node("span","nx-feed-pending-label","Pendiente de moderación"))}
+   card.append(actions);
+   if(post.status==="published"){
+    const comments=node("div","nx-feed-comments");comments.append(node("strong","","Conversación"));
+    const commentList=node("div","nx-feed-comment-list");
+    (data.comments||[]).filter(c=>c.post_id===post.id).forEach(comment=>{
+     const item=node("div","nx-feed-comment"+(comment.status==="pending"?" pending":"")),cHead=node("div","nx-feed-comment-head");
+     cHead.append(node("strong","",comment.author_alias||"Participante NEXORA"),node("small","",comment.status==="pending"?"En revisión":date(comment.created_at)));
+     item.append(cHead,node("p","",comment.body));
+     if(comment.status==="published")item.append(reportButton("comment",comment.id));
+     else{const del=node("button","nx-feed-action","Eliminar comentario pendiente");del.type="button";del.addEventListener("click",()=>removePending("comment",comment.id));item.append(del)}
+     commentList.append(item);
+    });
+    if(!commentList.childElementCount)commentList.append(node("p","nx-feed-smallprint","Sé la primera persona en aportar a esta conversación."));
+    comments.append(commentList);
+    const form=node("form","nx-feed-comment-form"),input=node("input",""),button=node("button","","Comentar");
+    input.type="text";input.maxLength=900;input.minLength=2;input.required=true;input.placeholder="Escribe un comentario respetuoso…";input.setAttribute("aria-label","Escribe un comentario");
+    button.type="submit";form.append(input,button);form.addEventListener("submit",async e=>{e.preventDefault();if(busy)return;button.disabled=true;try{const result=await call("create_comment",{post_id:post.id,content:input.value});status.textContent=result.message||"Comentario enviado a revisión.";input.value="";await load()}catch(err){status.textContent=err.message||"No se pudo enviar el comentario."}finally{button.disabled=false}});
+    comments.append(form);card.append(comments);
+   }
+   postsBox.append(card);
+  }
+  const summary=data.ratingSummary||{count:0,average:0};$("nxRatingAverage").textContent=summary.count?summary.average.toFixed(1)+"/5":"—";$("nxRatingStars").textContent=summary.count?"★".repeat(Math.round(summary.average))+"☆".repeat(5-Math.round(summary.average)):"☆☆☆☆☆";$("nxRatingCount").textContent=summary.count+" valoraciones";
+  if(data.myRating){selectedRating=Number(data.myRating.rating)||0;$("nxRatingFeedback").value=data.myRating.feedback||"";$("nxRatingStatus").textContent=data.myRating.feedback_status==="pending"?"Tu opinión escrita está en revisión. Puedes actualizar tu valoración.":"Ya has valorado NEXORA. Puedes actualizarla cuando quieras."}else{$("nxRatingStatus").textContent="Una valoración por cuenta. Puedes actualizarla cuando quieras."}
+  renderStars();
+ }
+ function renderStars(){root.querySelectorAll("[data-rating]").forEach(b=>{const n=Number(b.dataset.rating);b.setAttribute("aria-pressed",String(n===selectedRating));b.classList.toggle("active",n<=selectedRating)})}
+ async function load(){
+  if(busy)return;setBusy(true);status.textContent="Cargando feed global y participación…";
+  try{const data=await call("list");render(data);status.textContent="Feed actualizado. Las publicaciones y comentarios enviados por estudiantes se muestran después de su revisión."}
+  catch(error){postsBox.replaceChildren(node("div","nx-feed-post","No se pudo cargar el feed. Inicia sesión y confirma el aviso de privacidad vigente para participar."));status.textContent=error.message||"No se pudo cargar NEXORA Conecta.";console.error("NEXORA Conecta",error)}
+  finally{setBusy(false)}
+ }
+ async function removePending(type,id){if(!confirm("¿Quieres eliminar este contenido pendiente?"))return;try{await call(type==="post"?"delete_own_pending_post":"delete_own_pending_comment",{id});status.textContent="Contenido pendiente eliminado.";await load()}catch(e){status.textContent=e.message||"No se pudo eliminar."}}
+ postForm.addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const category=$("nxFeedCategory").value,title=$("nxFeedTitle").value.trim(),content=$("nxFeedBody").value.trim(),submit=$("nxFeedPublish");submit.disabled=true;status.textContent="Enviando tu publicación…";try{const result=await call("create_post",{category,title,content});postForm.reset();status.textContent=result.message||"Tu publicación está en revisión.";await load()}catch(error){status.textContent=error.message||"No se pudo enviar la publicación."}finally{submit.disabled=false}});
+ refresh.addEventListener("click",load);$("nxFeedFilter").addEventListener("change",()=>{if(lastData)render(lastData)});
+ root.querySelectorAll("[data-rating]").forEach(b=>b.addEventListener("click",()=>{selectedRating=Number(b.dataset.rating);renderStars()}));
+ ratingForm.addEventListener("submit",async e=>{e.preventDefault();if(busy)return;if(!selectedRating){$("nxRatingStatus").textContent="Selecciona de una a cinco estrellas.";return}const submit=$("nxRatingSubmit");submit.disabled=true;try{const result=await call("rate",{rating:selectedRating,feedback:$("nxRatingFeedback").value.trim()});$("nxRatingStatus").textContent=result.message||"Valoración enviada.";if(lastData){lastData.ratingSummary=result.ratingSummary;lastData.myRating={rating:selectedRating,feedback:$("nxRatingFeedback").value.trim(),feedback_status:result.feedbackStatus==="pending"?"pending":"published"};render(lastData)} }catch(error){$("nxRatingStatus").textContent=error.message||"No se pudo guardar tu valoración."}finally{submit.disabled=false}});
+ $("nxFeedReportClose").addEventListener("click",()=>reportDialog.close());
+ reportForm.addEventListener("submit",async e=>{e.preventDefault();if(!currentReport)return;const button=reportForm.querySelector('button[type="submit"]');button.disabled=true;$("nxFeedReportStatus").textContent="Enviando reporte…";try{const payload={reason:$("nxFeedReportReason").value,details:$("nxFeedReportDetails").value.trim()};payload[currentReport.type+"_id"]=currentReport.id;const result=await call("report",payload);$("nxFeedReportStatus").textContent=result.message||"Reporte enviado.";setTimeout(()=>reportDialog.close(),900)}catch(error){$("nxFeedReportStatus").textContent=error.message||"No se pudo enviar el reporte."}finally{button.disabled=false}});
+ document.querySelectorAll('[data-view="comunidad"]').forEach(link=>link.addEventListener("click",load));
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("view-comunidad")?.classList.contains("active"))load()});
+ load();
+})();
+</script>
+
 </body>
 </html>
