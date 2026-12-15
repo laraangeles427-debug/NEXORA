@@ -151,3 +151,26 @@ El registro detallado y el criterio de cierre de las diez prioridades se encuent
 ## Criterio de liberación
 
 NEXORA no debe presentarse como producto internacionalmente certificado hasta completar pruebas funcionales autenticadas, validación pedagógica, auditoría de accesibilidad con tecnologías de apoyo, configuración de seguridad pendiente y revisión de privacidad para menores. El estado correcto de comunicación es **prototipo avanzado en validación**.
+
+
+## Anexo de revisión — 15-12-2026
+
+### Cambios y verificaciones posteriores
+- Se incorporó un acceso rápido de teclado al panel de NEXORA mediante **Alt + Mayús + N**. El atajo no captura escritura dentro de campos editables y no activa el micrófono; la persona decide si inicia la conversación y concede el permiso del navegador.
+- Se amplió el QA estático para revisar la sintaxis del módulo de accesibilidad y las condiciones básicas del atajo.
+- Se añadió el blueprint rector de producto y arquitectura en `docs/blueprint-producto-y-arquitectura.md`, que organiza Academy, evaluación ampliable, NEXORA 360, contabilidad, plan de negocio, Kanban, accesibilidad, seguridad y puertas de lanzamiento.
+- Se añadieron cinco índices de soporte a claves foráneas de las tablas de comunidad/reportes. La migración aplicada en Supabase quedó registrada como `20261215230050_nexora_community_foreign_key_indexes` y el archivo de Git quedó alineado con esa versión.
+- Consulta posterior de Supabase: dejaron de aparecer avisos de claves foráneas sin índice. Los índices recién creados pueden aparecer temporalmente como no utilizados hasta que exista carga de consultas representativa; no deben eliminarse por esa sola observación.
+- El workflow de QA estático y la publicación de GitHub Pages terminaron correctamente para el commit `dafbd8faf727f4b01931cb72497e4499996c5721`.
+- El servicio Render `nexora-ai-server` quedó desplegado con el commit anterior y comenzó un despliegue automático del commit más reciente. El plan observado es Free. Se verificó la presencia de los nombres de variables requeridas (`OPENAI_API_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`), sin leer ni exponer sus valores.
+
+### Hallazgos vigentes de Supabase
+- **Protección de contraseñas filtradas desactivada:** continúa como advertencia de seguridad. La organización conectada está en plan Free; la habilitación depende de las opciones del plan y de la configuración de Auth. No se cambió el plan ni se alteró esta configuración.
+- **RLS sin políticas en cuatro tablas de comunidad/valoraciones:** se conserva como denegación por defecto para clientes de navegador. Antes de cambiarlo hay que revisar los flujos de las funciones de servidor; no se deben abrir tablas por intentar silenciar el aviso.
+- **Índices no utilizados:** Supabase marca varios índices como no utilizados en el momento de la consulta. Se requiere observar tráfico real antes de retirar índices; esto no es una falla funcional por sí sola.
+
+### Límites de validación
+- El QA aprobado es estático. No demuestra por sí solo funcionamiento completo en navegador, compatibilidad con NVDA/VoiceOver/TalkBack, precisión de la IA, saldo vigente de OpenAI API ni emisión real de una constancia.
+- Render confirma los nombres de variables configuradas, no la validez del secreto ni el saldo/facturación de OpenAI. Los valores secretos no se consultaron.
+- No se declara cumplimiento WCAG 2.2 AA, auditoría de penetración ni aprobación jurídica/pedagógica independiente.
+- NEXORA continúa en estado **prototipo avanzado en validación**; no está autorizada como lanzamiento público.
