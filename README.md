@@ -77,6 +77,10 @@ La interfaz se publica mediante GitHub Pages desde la rama principal. El servido
 
 NEXORA debe presentarse como un **prototipo educativo en evolución**, no como una plataforma financiera profesional ni como un emisor de certificaciones oficiales.
 
+## Actualización de la aplicación
+
+El aviso de actualización permanece oculto cuando la versión instalada está al día. Solo aparece cuando el service worker detecta una nueva versión lista para activar. Si la persona elige «Después», el aviso se oculta durante esa sesión; vuelve a comprobarse al abrir o recargar la aplicación. Al elegir «Actualizar ahora», se activa la nueva versión y la página se recarga una sola vez.
+
 ## Ejecutar localmente
 
 Para revisar las páginas estáticas, con Python instalado:
