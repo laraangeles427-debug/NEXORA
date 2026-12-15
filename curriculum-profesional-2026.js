@@ -45,7 +45,7 @@ window.NEXORA_PROFESSIONAL_CURRICULA_2026 = {
   ],
   "contabilidad": [
     [
-      "Ciclo contable integral",
+      "Revisión avanzada del ciclo contable",
       "El ciclo contable transforma documentos fuente en registros, mayores, balance de comprobación y estados financieros de un período.",
       "Ordena documentos, identifica cuentas, registra débitos y créditos, mayoriza, verifica saldos y prepara un balance de comprobación.",
       "Una microempresa entrega facturas, recibos, depósitos y pagos del mes para organizar sus registros.",
@@ -119,7 +119,7 @@ window.NEXORA_PROFESSIONAL_CURRICULA_2026 = {
       "Lista de revisión: período, comprobantes emitidos y recibidos, anulaciones, notas de crédito, registros, declaraciones y pagos. Toda diferencia debe explicarse y respaldarse."
     ],
     [
-      "Proyecto integrador: expediente tributario educativo",
+      "Proyecto aplicado de cumplimiento tributario",
       "Un expediente tributario educativo organiza datos del contribuyente ficticio, operaciones, fuentes oficiales, cálculos ilustrativos y preguntas pendientes de validación.",
       "Define el caso y período, consulta fuentes oficiales fechadas, documenta operaciones, calcula solo lo que el caso permite y registra límites y pendientes.",
       "Un equipo presenta el expediente de una pequeña empresa ficticia y explica cómo verificó sus obligaciones sin afirmar que realizó una declaración real.",

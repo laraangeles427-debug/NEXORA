@@ -293,7 +293,7 @@ window.NEXORA_CURRICULA_2026 = {
         "Demostrar un proceso claro, verificable y prudente de análisis tributario.",
         "Entregable: ficha ficticia, matriz de obligaciones, conciliación, cálculos ilustrativos, calendario consultado, enlaces oficiales y límites del análisis. No se envía ninguna declaración."
       ]
-    ],
+  ],
   "tecnologia": [
     [
       "Dispositivos digitales",

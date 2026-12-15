@@ -8,7 +8,7 @@ NEXORA es un prototipo de plataforma web educativa que reúne Educación Financi
 
 ## Estado funcional actualizado — 06-12-2026
 
-- **Currículo:** 100 niveles definidos: 20 por cada una de las cinco áreas. Los niveles 1–15 corresponden a formación inicial y los niveles 16–20 a especialización aplicada.
+- **Currículo:** 100 niveles definidos: 20 por cada una de las cinco áreas. Finanzas, Contabilidad y Tributación combinan tres niveles introductorios, doce contenidos de formación inicial y cinco de especialización; Tecnología Educativa e Inclusión Digital organizan quince contenidos iniciales y cinco de especialización. En todos los casos, la ruta completa comprende veinte niveles.
 - **Banco de evaluaciones:** 800 preguntas activas en Supabase, ocho por combinación de área y nivel.
 - **Evaluaciones:** Edge Function `nexora-assessments` desplegada en versión 19. Admite los 20 niveles y verifica en el servidor que cada estudiante apruebe la fase o nivel previo de la misma área.
 - **Pruebas de integración estática (06-12-2026):** 66/66 comprobaciones aprobadas. Se alineó la interfaz con las seis preguntas de la evaluación ordinaria y se corrigió el panel de progreso de las cinco rutas. Estas pruebas no sustituyen un recorrido manual autenticado.\n- **Registro de resultados:** la entrega se finaliza mediante una función transaccional de PostgreSQL. La sesión no se marca como enviada si el resultado no se guarda; los reenvíos de la misma entrega recuperan el resultado y no crean intentos duplicados.
@@ -76,6 +76,10 @@ Ejecuta `npm test` para comprobar sintaxis de scripts, destinos de navegación, 
 La interfaz se publica mediante GitHub Pages desde la rama principal. El servidor del asistente se gestiona por separado y necesita su propio despliegue y comprobaciones de salud.
 
 NEXORA debe presentarse como un **prototipo educativo en evolución**, no como una plataforma financiera profesional ni como un emisor de certificaciones oficiales.
+
+## Actualización de la aplicación
+
+El aviso de actualización permanece oculto cuando la versión instalada está al día. Solo aparece cuando el service worker detecta una nueva versión lista para activar. Si la persona elige «Después», el aviso se oculta durante esa sesión; vuelve a comprobarse al abrir o recargar la aplicación. Al elegir «Actualizar ahora», se activa la nueva versión y la página se recarga una sola vez.
 
 ## Ejecutar localmente
 

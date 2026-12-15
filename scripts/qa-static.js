@@ -43,6 +43,20 @@ try {
     [...baseRoutes[area], ...specialistRoutes[area]].every((item) => Array.isArray(item) && item.length === 6)
   );
   check("Cinco currículos completos con 20 niveles y seis campos por clase", routeCountsValid);
+  const initialLevels = { finanzas: 3, contabilidad: 3, tributacion: 3, tecnologia: 0, inclusion: 0 };
+  const uniqueLessonsValid = areas.every((area) => {
+    const lessons = [...(baseRoutes[area] || []), ...(specialistRoutes[area] || [])];
+    const titles = lessons.map((item) => String(item?.[0] || "").trim().toLocaleLowerCase("es"));
+    const fullLessons = lessons.map((item) => JSON.stringify(item));
+    return lessons.length + initialLevels[area] === 20 &&
+      titles.every(Boolean) && new Set(titles).size === lessons.length &&
+      new Set(fullLessons).size === lessons.length;
+  });
+  check("Cada ruta suma 20 niveles efectivos sin títulos ni lecciones idénticas", uniqueLessonsValid);
+  check("Integración de niveles iniciales y especialización según el diseño de cada área",
+    html.includes('const offset=(area==="tecnologia"||area==="inclusion")?0:3;') &&
+    html.includes("Object.entries(professionalCurricula)") && html.includes("curricula[area]=[...(curricula[area]||[]),...items]") &&
+    html.includes("NEXORA_PROFESSIONAL_CURRICULA_2026"));
 } catch (error) {
   check("Cinco currículos completos con 20 niveles y seis campos por clase", false, error.message);
 }
@@ -104,6 +118,7 @@ check("Sin mensajes de ruta en preparación", !html.includes("recorrido de aula 
 check("Documentación curricular actual", curriculum.includes("100 niveles") && !/75 niveles|600 preguntas/i.test(curriculum));
 check("README sin cifras curriculares antiguas", !/75 niveles|600 preguntas|arquitectura-curricular-75/i.test(readme));
 check("Service worker con caché versionada", /nexora-shell-v[0-9]+/.test(sw));
+check("El aviso de actualización solo aparece cuando existe una versión pendiente", !html.includes('id="updateAppManual"') && html.includes('id="appUpdateBanner"') && html.includes("updateDismissed") && html.includes("registration.waiting"));
 check("Consistencia de cinco áreas y 20 niveles", html.includes("TUS CINCO CAMINOS") && html.includes("100 niveles de las cinco áreas") && !/tres áreas|tres caminos|nueve niveles|tres niveles disponibles/i.test(html));
 check("Currículo base sin comentario desactualizado", !/75 niveles/i.test(baseCurriculum) && baseCurriculum.includes("niveles 1–15"));
 check("Evaluación con seis preguntas aleatorias", assessment.includes("slice(0, 6)") && assessment.includes("answers.length < 6"));
