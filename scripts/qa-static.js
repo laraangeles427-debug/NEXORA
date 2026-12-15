@@ -239,7 +239,7 @@ try { new vm.Script(games, { filename: "nexora-juega.js" }); check("Sintaxis del
 check("Los retos de clasificación no permiten avanzar con una respuesta incorrecta", games.includes('if(ok){state.xp+=10;const next=') && games.includes('Intentar de nuevo ↻') && !games.includes('if(!p.querySelector(".nxj-primary"))p.append(next)'));
 check("La sopa de letras valida continuidad y dirección horizontal o vertical", games.includes("adjacent=Math.abs(dr)+Math.abs(dc)===1") && games.includes("wordState.direction") && games.includes("dr!==wordState.direction.dr||dc!==wordState.direction.dc"));
 check("Los simuladores exigen números válidos dentro de los límites antes de calcular", games.includes("input.required=true") && games.includes("!Number.isFinite(value)||!input.checkValidity()") && games.includes("raw===\"\""));
-check("La corrección de NEXORA Juega renueva la caché PWA", Number(sw.match(/nexora-shell-v(\\d+)/)?.[1] || 0) >= 67);
+check("La corrección de NEXORA Juega renueva la caché PWA", Number(sw.match(/nexora-shell-v(\d+)/)?.[1] || 0) >= 67);
 check("NEXORA Conecta y la experiencia global fuerzan la actualización del shell PWA reciente", Number(sw.match(/nexora-shell-v(\d+)/)?.[1] || 0) >= 64);
 
 
