@@ -17,7 +17,7 @@ NEXORA es un prototipo de plataforma web educativa que reúne Educación Financi
 - **Experiencia móvil:** se añadieron reglas específicas para navegación, formularios, tarjetas, rutas de aprendizaje, evaluaciones, perfil y clasificación en pantallas pequeñas.
 - **Accesibilidad:** controles de tamaño de texto y contraste, lectura sintetizada, dictado y navegación por voz cuando el navegador lo admite; hay comandos para abrir secciones y leer el contenido visible.
 - **Herramientas personales:** presupuesto didáctico, registro de movimientos y seguimiento del progreso.
-- **Motivación:** perfil, experiencia, insignias, clasificación voluntaria y seguimiento de avance.
+- **Motivación:** perfil, experiencia, insignias, clasificación voluntaria y seguimiento de avance.\n- **Comunidad:** la clasificación compartida está conectada a Supabase. Cualquier cuenta autenticada puede consultar a quienes aceptaron participar; solo se publica el alias y las métricas de aprendizaje. Los aportes de los círculos son borradores locales: todavía no existe un muro público de publicaciones ni mensajería entre estudiantes.
 - **Planes:** la modalidad Estudiante es gratuita en el prototipo. Profesor, Empresa y Premium continúan en preparación/validación; la web no procesa pagos ni activa suscripciones.
 - **Aplicación web progresiva:** manifiesto y service worker para instalación y disponibilidad limitada sin conexión. Las funciones que requieren servidor necesitan internet.
 
