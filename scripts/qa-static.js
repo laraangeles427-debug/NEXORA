@@ -55,7 +55,7 @@ try {
   check("Cada ruta suma 20 niveles efectivos sin títulos ni lecciones idénticas", uniqueLessonsValid);
   check("Integración de niveles iniciales y especialización según el diseño de cada área",
     html.includes('const offset=(area==="tecnologia"||area==="inclusion")?0:3;') &&
-    html.includes("professionalCurricula[area]") &&
+    html.includes("Object.entries(professionalCurricula)") && html.includes("curricula[area]=[...(curricula[area]||[]),...items]") &&
     html.includes("NEXORA_PROFESSIONAL_CURRICULA_2026"));
 } catch (error) {
   check("Cinco currículos completos con 20 niveles y seis campos por clase", false, error.message);
