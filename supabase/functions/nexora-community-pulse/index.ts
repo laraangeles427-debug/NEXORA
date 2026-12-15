@@ -47,6 +47,11 @@ Deno.serve(async (req: Request) => {
   }
 
   const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  const { data: consent, error: consentError } = await admin.from("nexora_privacy_consents")
+    .select("policy_version").eq("user_id", user.id).eq("policy_version", "2026-12-05-v3").maybeSingle();
+  if (consentError) return response({ error: "No se pudo verificar el aviso de privacidad." }, 503, origin);
+  if (!consent) return response({ error: "Acepta el aviso de privacidad vigente antes de participar." }, 403, origin);
+
   const { data: rows, error } = await admin.from("nexora_community_votes")
     .select("prompt_id,choice_key")
     .in("prompt_id", promptIds);
