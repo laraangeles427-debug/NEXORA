@@ -189,7 +189,7 @@ check("La función SQL privilegiada anterior fue retirada", communityHardeningMi
 check("La función de Comunidad valida la sesión con Supabase Auth", communityFunction.includes("verify_jwt=true") && communityFunction.includes("authClient.auth.getUser(token)") && communityFunction.includes("Authorization"));
 check("La función de Comunidad limita los temas a los retos publicados", communityFunction.includes("cashflow-priority") && communityFunction.includes("finance-habit") && communityFunction.includes("promptIds.length > 2"));
 check("La función de Comunidad devuelve únicamente resultados agregados", communityFunction.includes("vote_count") && communityFunction.includes("total_votes") && communityFunction.includes("select(\"prompt_id,choice_key\")") && !communityFunction.includes("holder_name"));
-check("Los resultados de Pulso requieren un mínimo de tres respuestas", communityFunction.includes("totalVotes >= 3"));
+check("Los resultados de Pulso requieren un mínimo de tres respuestas", communityFunction.includes("if (totalVotes < 3) continue;"));
 check("La función de Comunidad usa CORS limitado al origen oficial", communityFunction.includes("https://laraangeles427-debug.github.io") && !communityFunction.includes('"Access-Control-Allow-Origin": "*"'));
 check("La función de Comunidad exige una sesión autenticada y usa la clave privada solo en servidor", communityFunction.includes("SUPABASE_SERVICE_ROLE_KEY") && communityFunction.includes("auth.getUser(token)") && !html.includes("SUPABASE_SERVICE_ROLE_KEY"));
 check("La participación exige el aviso de privacidad v3 vigente", communityFunction.includes('eq("policy_version", "2026-12-05-v3")') && communityHardeningMigration.includes("policy_version = '2026-12-05-v3'"));
