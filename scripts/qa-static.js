@@ -28,6 +28,8 @@ const communityCleanupMigration = read("supabase/migrations/202612150004_nexora_
 const communityFeedFunction = read("supabase/functions/nexora-community/index.ts");
 const i18n = read("nexora-i18n.js");
 const accessibility = read("nexora-accessibility.js");
+const games = read("nexora-juega.js");
+const gamesCss = read("nexora-juega.css");
 const classroom = read("aula.html");
 const sampleLesson = read("clase-finanzas.html");
 const certificateVerifier = read("verificar.html");
@@ -226,6 +228,14 @@ check("La clasificación repite la consulta si se pulsa actualizar durante una c
 check("NEXORA Pulso repite la consulta si se solicita actualizar durante una carga", html.includes("La actualización está en curso") && html.includes("setTimeout(load,0)"));
 check("El feed global repite la consulta si se solicita actualizar durante una carga", html.includes("El feed se está actualizando") && html.includes("setTimeout(load,0)"));
 check("NEXORA Juega tiene acceso visible desde el menú y la guía", html.includes('data-view="play">NEXORA Juega') && html.includes('data-go="play">'));
+check("NEXORA Juega integra cinco mundos y 25 retos progresivos", ["finanzas","contabilidad","tributacion","tecnologia","inclusion"].every(key => games.includes('key:"'+key+'"')) && (games.match(/type:"(?:cards|quiz|word|simulator|classify|decision)"/g)||[]).length >= 25);
+check("NEXORA Juega ofrece cartas, adivinanzas, sopa de letras, clasificación y simuladores", ["renderCards","renderQuiz","renderWord","renderClassify","renderSimulator"].every(name => games.includes("function "+name)) && games.includes("Sopa de letras") && games.includes("mayorización"));
+check("NEXORA Juega conserva progreso por mundo y desbloquea niveles en orden", games.includes("nexora_juega_progress_v1") && games.includes("function isOpen(area,i)") && games.includes("completed(area.key).includes(i-1)") && games.includes("state.done[activeArea.key]"));
+check("NEXORA Juega incluye ejercicios contables de nómina, libro diario, mayor y arqueo", ["Libro diario","Mayorización","libro mayor","nómina didáctica","arqueo de caja"].every(term => games.toLowerCase().includes(term.toLowerCase())));
+check("NEXORA Juega explica que los cálculos tributarios y laborales son didácticos", games.includes("ejercicio didáctico") && games.includes("no determina por sí solo el tratamiento tributario") && games.includes("no es una liquidación laboral oficial"));
+check("Los recursos de NEXORA Juega están enlazados y precargados en la PWA", html.includes("nexora-juega.css") && html.includes("nexora-juega.js") && sw.includes("nexora-juega.css") && sw.includes("nexora-juega.js") && Number(sw.match(/nexora-shell-v(\d+)/)?.[1] || 0) >= 65);
+check("NEXORA Juega dispone de estilos móviles y foco visible", gamesCss.includes("@media(max-width:480px)") && gamesCss.includes(":focus-visible"));
+try { new vm.Script(games, { filename: "nexora-juega.js" }); check("Sintaxis del motor NEXORA Juega", true); } catch (error) { check("Sintaxis del motor NEXORA Juega", false, error.message); }
 check("NEXORA Conecta y la experiencia global fuerzan la actualización del shell PWA reciente", Number(sw.match(/nexora-shell-v(\d+)/)?.[1] || 0) >= 64);
 
 
