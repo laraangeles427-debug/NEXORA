@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#030b19">
-<link rel="manifest" href="./manifest.webmanifest">\n<link rel="stylesheet" href="./nexora-juega.css">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./nexora-juega.css">
 <link rel="icon" href="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png" type="image/png" sizes="1254x1254">
 <link rel="apple-touch-icon" href="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png">
 <meta name="description" content="NEXORA es un sitio web educativo que conecta educación financiera, contabilidad, tributación, tecnología educativa e inclusión digital mediante aprendizaje práctico y accesible.">
@@ -467,6 +468,14 @@ body{background:var(--nx-black)}
 .home-secondary{background:rgba(6,22,42,.48)!important;border:1px solid rgba(117,203,255,.38)!important;color:#e8f7ff!important}
 .home-note{display:flex;align-items:center;gap:9px;margin-top:27px;color:#91a9c3;font-size:.88rem}
 .home-note-mark{color:#08c8f5;text-shadow:0 0 15px #08c8f5}
+
+.nx-fair-callout{display:flex;align-items:center;gap:15px;max-width:560px;margin:22px 0 0;padding:15px 17px;border:1px solid rgba(8,200,245,.42);border-radius:15px;background:linear-gradient(110deg,rgba(8,200,245,.12),rgba(7,24,45,.82));box-shadow:0 12px 30px rgba(0,0,0,.16)}
+.nx-fair-mark{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(8,200,245,.5);border-radius:12px;color:#08c8f5;font-size:1.2rem}
+.nx-fair-copy{min-width:0;flex:1}.nx-fair-copy strong{display:block;color:#f4fbff;font-size:.88rem;letter-spacing:.08em}.nx-fair-copy p{margin:3px 0 0;color:#a9bfd3;font-size:.84rem;line-height:1.5}
+.nx-fair-cta{flex:0 0 auto;border:1px solid rgba(8,200,245,.48);border-radius:10px;padding:9px 12px;background:rgba(8,200,245,.1);color:#eafaff;font-weight:750;font-size:.8rem}
+@media(max-width:850px){.nx-fair-callout{margin:22px auto 0;text-align:left}.nx-fair-cta{white-space:nowrap}}
+@media(max-width:480px){.nx-fair-callout{gap:10px;padding:12px}.nx-fair-mark{width:36px;height:36px;flex-basis:36px}.nx-fair-copy p{font-size:.77rem}.nx-fair-cta{font-size:.72rem;padding:8px}}
+
 .nexora-universe{position:relative;width:min(100%,570px);aspect-ratio:1;justify-self:center;display:grid;place-items:center;isolation:isolate}
 .universe-halo{position:absolute;width:70%;height:70%;border-radius:50%;background:radial-gradient(circle,rgba(0,160,255,.19),rgba(0,217,245,.055) 45%,transparent 72%);filter:blur(10px);animation:universePulse 5s ease-in-out infinite}
 .universe-ring{position:absolute;border:1px solid rgba(71,204,255,.23);border-radius:50%;transform:rotate(-22deg) scaleY(.58);box-shadow:0 0 24px rgba(0,185,255,.05)}
@@ -684,7 +693,6 @@ body{background:var(--nx-black)}
 </head>
 <body class="nexora-intro-active">
 <a class="skip-link" href="#main">Saltar al contenido principal</a>
-<a class="skip-link" href="#main">Saltar al contenido principal</a>
 <section id="nexoraIntro" class="nexora-intro" aria-label="Introducción a NEXORA">
 <section class="nx-discovery nx-cosmos" aria-labelledby="nx-discovery-title">
  <div class="nx-cosmos-stars" aria-hidden="true"></div>
@@ -757,6 +765,11 @@ body{background:var(--nx-black)}
      <button class="btn home-secondary" data-go="explorar">Comenzar ahora</button>
     </div>
     <div class="home-note"><span class="home-note-mark">✦</span> Aprende a tu ritmo. Avanza a tu manera.</div>
+    <aside class="nx-fair-callout" aria-label="NEXORA en la feria">
+     <span class="nx-fair-mark" aria-hidden="true">✦</span>
+     <div class="nx-fair-copy"><strong>NEXORA · NOS VEMOS EN LA FERIA</strong><p>Explora cinco áreas, prueba experiencias interactivas y descubre cómo el conocimiento se convierte en acción.</p></div>
+     <button class="nx-fair-cta" type="button" data-go="explorar">Descubrir ↗</button>
+    </aside>
 <section class="home-discovery" aria-labelledby="homeDiscoveryTitle" style="margin-top:24px;padding:18px;border:1px solid rgba(8,200,245,.35);border-radius:16px;background:rgba(6,18,37,.72);text-align:left">
 <h2 id="homeDiscoveryTitle" style="font-size:1.2rem;margin:0 0 8px;color:#f5f8ff">¿Qué quieres aprender hoy?</h2>
 <p style="margin:0 0 12px;color:#b0c0d5">Escribe un tema y descubre por qué área de NEXORA puedes comenzar.</p>
