@@ -1,4 +1,4 @@
-const CACHE_NAME = "nexora-shell-v57";
+const CACHE_NAME = "nexora-shell-v58";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -62,7 +62,11 @@ self.addEventListener("fetch", event => {
           caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
         }
         return response;
-      }).catch(() => caches.match("./index.html"));
+      }).catch(() => {
+        if (request.destination === "image") return caches.match("./nexora-app-icon.svg");
+        if (request.destination === "style" || request.destination === "script" || request.destination === "font") return Response.error();
+        return caches.match("./index.html");
+      });
     })
   );
 });
