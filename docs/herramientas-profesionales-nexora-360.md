@@ -27,7 +27,7 @@
 - Límite: no se conecta a bancos, no bloquea compras y no debe utilizarse para registrar credenciales, cuentas ni información sensible.
 
 ## 5. Almacenamiento y privacidad
-- Los datos se almacenan en localStorage del navegador y la clave de almacenamiento incorpora el identificador de la cuenta cuando la sesión está disponible.
+- Los datos se almacenan en localStorage del navegador. La herramienta comienza en el espacio de invitado y cambia al espacio del identificador de cuenta cuando NEXORA confirma la sesión mediante su evento de autenticación. Al cerrar sesión vuelve al espacio de invitado; nunca mezcla ni migra automáticamente los datos de invitado a una cuenta.
 - Los datos no se sincronizan entre dispositivos ni se respaldan en Supabase.
 - En equipos compartidos, cada estudiante debe cerrar sesión y evitar guardar datos personales sensibles. El almacenamiento local puede borrarse al limpiar los datos del navegador.
 - Las herramientas se construyen con etiquetas HTML, controles etiquetados, mensajes aria-live, navegación por teclado y estilos de foco visible. Esto no constituye una certificación WCAG ni una prueba con NVDA, JAWS, VoiceOver o TalkBack.
