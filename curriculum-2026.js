@@ -96,6 +96,30 @@ window.NEXORA_CURRICULA_2026 = {
       "Diseñas para un caso ficticio un plan de ingresos variables, gastos esenciales, ahorro y prevención de sobreendeudamiento.",
       "Comunicar una decisión financiera responsable, verificable y ajustada al contexto.",
       "Entrega una hoja de cálculo con datos ficticios, fórmulas visibles, escenarios y una conclusión que explique qué información falta."
+    ],
+    [
+      "Seguridad y prevención de fraudes financieros",
+      "Los fraudes financieros pueden utilizar suplantación de identidad, enlaces engañosos, falsas inversiones o solicitudes urgentes de dinero. La prevención empieza por verificar quién solicita la información y por qué canal.",
+      "Comprueba el dominio y el remitente, evita compartir claves o códigos, activa medidas de seguridad disponibles y consulta directamente a la entidad por sus canales oficiales.",
+      "Una persona recibe un mensaje que promete duplicar sus ahorros si entrega un código de verificación. Identifica las señales de fraude y decide no compartirlo.",
+      "Reconocer señales de alerta y proteger información y recursos financieros.",
+      "Ante un mensaje sospechoso, no abras enlaces ni entregues códigos. Conserva la evidencia y contacta a la entidad mediante su sitio o número oficial."
+    ],
+    [
+      "Derechos del usuario de servicios financieros",
+      "Las personas usuarias tienen derechos relacionados con información clara, condiciones transparentes, protección de datos y canales para presentar consultas o reclamos, según la normativa aplicable.",
+      "Lee contratos, tarifas, tasas, comisiones y condiciones; conserva comprobantes y utiliza los canales formales de atención cuando exista una inconformidad.",
+      "Una entidad aplica una comisión que no reconoces. Revisas el contrato y el estado de cuenta, solicitas una explicación y guardas el número de reclamo.",
+      "Analizar información contractual y documentar una consulta o reclamo de manera responsable.",
+      "Los derechos y procedimientos dependen del producto y de la entidad supervisora. Verifica siempre la información oficial vigente antes de iniciar un trámite."
+    ],
+    [
+      "Finanzas familiares y decisiones compartidas",
+      "La planificación familiar considera ingresos, gastos esenciales, responsabilidades de cuidado, metas compartidas y cambios imprevistos. La información debe tratarse con respeto y sin imponer decisiones.",
+      "Construye un presupuesto consensuado, identifica gastos prioritarios, acuerda metas realistas y revisa periódicamente los compromisos.",
+      "En un hogar existen ingresos variables y un gasto educativo próximo. La familia compara alternativas, distribuye responsabilidades y establece un plan revisable.",
+      "Aplicar criterios de planificación y comunicación para tomar decisiones económicas compartidas.",
+      "Un presupuesto familiar es una herramienta de organización, no una regla única. Debe adaptarse a la realidad, privacidad y necesidades de cada hogar."
     ]
   ],
   "contabilidad": [
@@ -194,6 +218,30 @@ window.NEXORA_CURRICULA_2026 = {
       "Resuelves el caso de una microempresa durante un mes y explicas cómo cada comprobante llega a los estados financieros.",
       "Completar un proceso ordenado y comunicar sus límites y hallazgos.",
       "El marco contable aplicable depende de la entidad y su clasificación. En Ecuador revisa la normativa de la SCVS y las NIIF vigentes a 2026."
+    ],
+    [
+      "Conciliación bancaria",
+      "La conciliación bancaria compara el saldo contable de bancos con el estado emitido por la entidad financiera e identifica diferencias temporales, errores o movimientos pendientes.",
+      "Compara movimientos y fechas, identifica depósitos en tránsito, cheques pendientes, comisiones y errores; documenta cada diferencia antes de ajustar.",
+      "El estado bancario muestra una comisión de $5 que no aparece en libros y un depósito registrado que aún no se refleja en el banco.",
+      "Explicar diferencias entre registros contables y bancarios con evidencia suficiente.",
+      "No ajustes una diferencia sin identificar su causa y soporte. La conciliación debe conservar fecha, período, responsable y documentos revisados."
+    ],
+    [
+      "Activos fijos y depreciación",
+      "Los activos fijos son recursos utilizados durante más de un período. Su reconocimiento, medición y depreciación dependen del marco contable y de las políticas aplicables.",
+      "Identifica el costo atribuible, fecha de disponibilidad para uso, vida útil estimada, valor residual y método permitido; conserva el cálculo y su justificación.",
+      "Una microempresa adquiere un equipo para utilizarlo durante varios años. Reúne factura, fecha de puesta en servicio y política contable antes de calcular la depreciación.",
+      "Reconocer los datos necesarios para documentar el tratamiento de un activo fijo.",
+      "Los métodos y estimaciones deben ajustarse al marco aplicable. Un ejercicio didáctico no sustituye la política contable aprobada de una entidad."
+    ],
+    [
+      "Soportes y archivo de documentación contable",
+      "La documentación soporte permite rastrear una operación desde su origen hasta los registros e informes. Un archivo ordenado facilita revisiones, conciliaciones y control interno.",
+      "Clasifica documentos por período y tipo, utiliza nombres consistentes, protege datos personales y conserva trazabilidad de modificaciones y autorizaciones.",
+      "Durante una revisión se solicita el soporte de una compra registrada meses atrás. El equipo localiza el comprobante, la autorización y el asiento relacionado.",
+      "Organizar evidencia contable para que los registros sean verificables y recuperables.",
+      "Define responsables, permisos y plazos de conservación conforme a las obligaciones legales y políticas institucionales; no elimines documentos por conveniencia."
     ]
   ],
   "tributacion": [
@@ -292,6 +340,30 @@ window.NEXORA_CURRICULA_2026 = {
         "El equipo presenta el expediente de una microempresa ficticia y explica qué comprobó en el SRI, qué cálculos realizó y qué puntos requieren revisión profesional.",
         "Demostrar un proceso claro, verificable y prudente de análisis tributario.",
         "Entregable: ficha ficticia, matriz de obligaciones, conciliación, cálculos ilustrativos, calendario consultado, enlaces oficiales y límites del análisis. No se envía ninguna declaración."
+      ],
+      [
+        "Deberes formales y conservación documental",
+        "Los contribuyentes deben cumplir deberes formales que pueden incluir inscripción, actualización de información, emisión y conservación de comprobantes y presentación de declaraciones, según su régimen y actividad.",
+        "Identifica el deber aplicable, el período, el documento que lo respalda y el canal oficial para verificar requisitos y plazos.",
+        "Una persona emprendedora cambia su actividad económica. Antes de continuar, revisa si debe actualizar su información y qué documentos debe conservar.",
+        "Relacionar los deberes formales con la actividad y situación del contribuyente.",
+        "Las obligaciones varían por régimen, actividad y normativa vigente. Confirma los requisitos en el SRI y conserva evidencia de las consultas."
+      ],
+      [
+        "Intereses, multas y regularización tributaria",
+        "El incumplimiento de obligaciones puede generar intereses, multas u otras consecuencias previstas en la normativa. Los valores y procedimientos dependen del caso y de las reglas vigentes.",
+        "Identifica la obligación y el período, consulta la normativa aplicable y utiliza las herramientas oficiales para determinar los pasos de regularización.",
+        "Un contribuyente descubre que omitió una declaración. No estima una multa de memoria: revisa el período, la obligación y la información oficial del SRI.",
+        "Reconocer las consecuencias del incumplimiento y buscar información oficial antes de actuar.",
+        "No utilices porcentajes o valores desactualizados. Este contenido es educativo y no calcula sanciones reales ni reemplaza asesoría tributaria."
+      ],
+      [
+        "Ética y responsabilidad tributaria",
+        "La responsabilidad tributaria exige registrar operaciones reales, emitir y conservar comprobantes válidos y evitar prácticas destinadas a ocultar ingresos o alterar información.",
+        "Distingue errores de conductas intencionales, conserva soportes, corrige registros mediante procedimientos autorizados y consulta a un profesional ante dudas relevantes.",
+        "Un negocio propone no registrar una parte de sus ventas para reducir impuestos. Evalúas los riesgos y explicas por qué debe documentarse la operación real.",
+        "Promover decisiones transparentes y responsables en el cumplimiento de obligaciones tributarias.",
+        "La información tributaria debe ser completa y verificable. Nunca alteres comprobantes ni presentes datos falsos para obtener un beneficio."
       ]
     ],
   "tecnologia": [
