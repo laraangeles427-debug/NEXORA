@@ -8,7 +8,7 @@
   if (!root || document.getElementById("nx360-professional-tools")) return;
 
   const userId = String(window.NEXORA_AUTH_STATE?.user?.id || "guest").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 80) || "guest";
-  const prefix = "nexora360-professional-v1:" + userId + ":";
+  let prefix = "nexora360-professional-v1:" + userId + ":";
   const read = (key, fallback) => {
     try {
       const value = JSON.parse(localStorage.getItem(prefix + key) || "null");
@@ -251,4 +251,17 @@
   section.append(journal,business,kanban,limit);
   root.append(section);
   renderJournal(); renderKanban(); renderLimit();
+
+  // Reasigna el espacio local cuando Supabase confirma o cambia la sesión.
+  // Nunca copia datos de invitado a una cuenta: evita mezclar información entre estudiantes.
+  window.addEventListener("nexora:auth-ready", () => {
+    const activeId = String(window.NEXORA_AUTH_STATE?.user?.id || "guest").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 80) || "guest";
+    const nextPrefix = "nexora360-professional-v1:" + activeId + ":";
+    if (nextPrefix === prefix) return;
+    prefix = nextPrefix;
+    journalRows = read("journal", []);
+    tasks = read("kanban", []);
+    limits = read("limits", {});
+    renderJournal(); renderKanban(); renderLimit();
+  });
 })();
