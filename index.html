@@ -737,7 +737,7 @@ body{background:var(--nx-black)}
 <span class="nav-menu-label">APRENDIZAJE</span>
 <button data-view="aprender">Aulas virtuales</button><button data-view="simulacros">Evaluaciones</button>
 <span class="nav-menu-label">EXPERIENCIAS</span>
-<button data-view="laboratorio">NEXORA Lab</button><button data-view="comunidad">Comunidad</button>
+<button data-view="laboratorio">NEXORA Lab</button><button data-view="comunidad">Comunidad</button><button data-view="play">NEXORA Juega · Juegos</button>
 <span class="nav-menu-label">CUENTA Y RECURSOS</span>
 <button data-view="accesibilidad">Accesibilidad</button><button data-view="perfil">Mi perfil</button><button data-view="planes">Planes</button><button data-view="asesoria">Herramientas</button>
 
@@ -833,7 +833,8 @@ body{background:var(--nx-black)}
   <button class="nx-space-card" data-go="explorar"><span class="nx-space-art"><span>✧</span></span><span class="nx-space-copy"><span class="nx-badge">01 · APRENDE</span><strong>NEXORA ACADEMIA</strong><small>Elige una de las cinco áreas y avanza por sus experiencias de aprendizaje.</small><b>Explorar las áreas ↗</b></span></button>
   <button class="nx-space-card" data-go="laboratorio"><span class="nx-space-art"><span>⚗</span></span><span class="nx-space-copy"><span class="nx-badge">02 · EXPERIMENTA</span><strong>NEXORA LAB</strong><small>Simuladores y laboratorios para probar decisiones y aplicar conceptos.</small><b>Entrar al laboratorio ↗</b></span></button>
   <button class="nx-space-card" data-go="comunidad"><span class="nx-space-art"><span>♧</span></span><span class="nx-space-copy"><span class="nx-badge">03 · COMPARTE</span><strong>NEXORA COMUNIDAD</strong><small>Participación, clasificación voluntaria y crecimiento compartido.</small><b>Entrar a la comunidad ↗</b></span></button>
-  <button class="nx-space-card" data-go="accesibilidad"><span class="nx-space-art"><span>◉</span></span><span class="nx-space-copy"><span class="nx-badge">04 · PERSONALIZA</span><strong>NEXORA ACCESO</strong><small>Voz, contraste, tamaño de texto y opciones de accesibilidad.</small><b>Configurar mi experiencia ↗</b></span></button>
+  <button class="nx-space-card" data-go="play"><span class="nx-space-art"><span>🎮</span></span><span class="nx-space-copy"><span class="nx-badge">04 · JUEGA</span><strong>NEXORA JUEGA</strong><small>Retos relámpago, memoria, decisiones y misiones interactivas.</small><b>Entrar a la zona de juegos ↗</b></span></button>
+  <button class="nx-space-card" data-go="accesibilidad"><span class="nx-space-art"><span>◉</span></span><span class="nx-space-copy"><span class="nx-badge">05 · PERSONALIZA</span><strong>NEXORA ACCESO</strong><small>Voz, contraste, tamaño de texto y opciones de accesibilidad.</small><b>Configurar mi experiencia ↗</b></span></button>
  </div>
  <article class="nx-personal-card nx-play-extra" style="margin-top:22px"><div class="nx-assistant-bubble"><span class="nx-assistant-avatar">♜</span><div><span class="nx-badge">EXPERIENCIA COMPLEMENTARIA</span><h3>NEXORA Juega · Refuerza lo aprendido.</h3></div></div><p>Un espacio adicional de retos cortos y preguntas aleatorias para practicar, repasar conceptos y aprender de los errores. No sustituye las clases ni las evaluaciones oficiales.</p><div class="nx-inline-actions"><button class="btn secondary" data-go="play">Practicar con desafíos ↗</button></div></article>
  <div class="nx-section-head" style="margin-top:42px"><div><span class="nx-kicker">CONOCE LA PLATAFORMA</span><h2>Una plataforma para <span class="accent">aprender y transformar.</span></h2></div><p>NEXORA conecta conocimiento, tecnología y oportunidades para la vida diaria.</p></div>
@@ -2429,7 +2430,7 @@ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition
 (function(){
  const $=id=>document.getElementById(id), opt=$("leaderboardOptIn"), status=$("leaderboardStatus"), table=$("leaderboardTable"), refresh=$("refreshLeaderboard");
  if(!opt||!status||!table||!refresh)return;
- let loading=false;
+ let loading=false,refreshQueued=false;
  function stats(){
   const progress=typeof readLearningProgress==="function"?readLearningProgress():{};
   const entries=Object.values(progress),xp=entries.reduce((n,e)=>n+Math.max(0,Number(e.bestPercent)||0)+Math.max(0,(Number(e.attempts)||0)-1)*5,0);
@@ -2460,7 +2461,7 @@ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition
   await loadRanking();
  }
  async function loadRanking(){
-  if(loading)return;loading=true;
+  if(loading){refreshQueued=true;setStatus("La clasificación ya se está consultando. Se volverá a actualizar al terminar.");return;}loading=true;refresh.disabled=true;const refreshLabel=refresh.textContent;refresh.textContent="Actualizando…";setStatus("Consultando la clasificación más reciente…");
   try{
    const db=client(),u=user();
    if(!db||!u){setStatus("Inicia sesión para participar en la clasificación comunitaria.");table.replaceChildren();opt.checked=false;return;}
@@ -2486,7 +2487,7 @@ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition
     const points=document.createElement("span");points.className="leaderboard-xp";points.textContent=Number(row.xp||0)+" XP";line.append(place,who,points);table.append(line);
    });
   }catch(e){console.error("NEXORA ranking",e);setStatus("No pude cargar la clasificación. Comprueba tu conexión e inténtalo de nuevo.");}
-  finally{loading=false;}
+  finally{loading=false;refresh.disabled=false;refresh.textContent=refreshLabel;if(refreshQueued){refreshQueued=false;setTimeout(loadRanking,0);}}
  }
  opt.addEventListener("change",()=>saveParticipation(opt.checked));
  refresh.addEventListener("click",loadRanking);
@@ -3517,7 +3518,7 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
   {id:"cashflow-priority",title:"Un negocio vende, pero no tiene efectivo para pagar sus obligaciones. ¿Qué revisarías primero?",options:[["cash-flow","Su flujo de caja y fechas de cobro/pago"],["sales","El total de ventas del mes"],["inventory","El valor de su inventario"],["profit","La utilidad registrada"]]},
   {id:"finance-habit",title:"¿Qué hábito ayuda más a tomar decisiones responsables con el dinero?",options:[["record-expenses","Registrar ingresos y gastos"],["save-leftover","Ahorrar solo lo que sobra"],["plan-purchases","Planificar compras y prioridades"],["ignore-balance","Evitar revisar los saldos"]]}
  ];
- let busy=false;
+ let busy=false,refreshQueued=false;
  const auth=()=>({db:window.NEXORA_AUTH_STATE?.client||null,user:window.NEXORA_AUTH_STATE?.user||null});
  function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
  function render(votes,results,userVotes){
@@ -3546,7 +3547,7 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
   }
  }
  async function load(){
-  if(busy)return;busy=true;refresh.disabled=true;status.textContent="Actualizando la participación…";
+  if(busy){refreshQueued=true;status.textContent="La actualización está en curso. Se repetirá la consulta al terminar.";return;}busy=true;refresh.disabled=true;status.textContent="Consultando las respuestas más recientes…";
   const {db,user}=auth();
   try{
    if(!db||!user){render([],[],null);status.textContent="Inicia sesión para responder los retos comunitarios. Las respuestas no muestran tu identidad.";return;}
@@ -3561,7 +3562,7 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
    status.textContent="Participación lista. Puedes elegir una respuesta o cambiar la que ya diste.";
   }catch(error){
    render([],[],null);status.textContent="No se pudo cargar NEXORA Pulso. Comprueba tu sesión e inténtalo nuevamente.";console.error("NEXORA Pulso",error);
-  }finally{busy=false;refresh.disabled=false;cards.querySelectorAll("button").forEach(button=>button.disabled=!auth().user);}
+  }finally{busy=false;refresh.disabled=false;cards.querySelectorAll("button").forEach(button=>button.disabled=!auth().user);if(refreshQueued){refreshQueued=false;setTimeout(load,0);}}
  }
  async function vote(promptId,choiceKey){
   if(busy)return;
@@ -3706,7 +3707,7 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
  root.dataset.bound="1";
  const postsBox=$("nxFeedPosts"),status=$("nxFeedStatus"),refresh=$("nxFeedRefresh"),postForm=$("nxFeedPostForm"),ratingForm=$("nxRatingForm");
  const reportDialog=$("nxFeedReportDialog"),reportForm=$("nxFeedReportForm");
- let busy=false,selectedRating=0,currentReport=null,lastData=null;
+ let busy=false,refreshQueued=false,selectedRating=0,currentReport=null,lastData=null;
  const auth=()=>({db:window.NEXORA_AUTH_STATE?.client||null,user:window.NEXORA_AUTH_STATE?.user||null});
  const node=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el};
  const date=value=>{try{return new Intl.DateTimeFormat("es-EC",{dateStyle:"medium",timeStyle:"short"}).format(new Date(value))}catch(_){return ""}};
@@ -3759,10 +3760,10 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
  }
  function renderStars(){root.querySelectorAll("[data-rating]").forEach(b=>{const n=Number(b.dataset.rating);b.setAttribute("aria-pressed",String(n===selectedRating));b.classList.toggle("active",n<=selectedRating)})}
  async function load(){
-  if(busy)return;setBusy(true);status.textContent="Cargando feed global y participación…";
+  if(busy){refreshQueued=true;status.textContent="El feed se está actualizando. Se repetirá la consulta al terminar.";return;}setBusy(true);status.textContent="Consultando las publicaciones y comentarios más recientes…";
   try{const data=await call("list");render(data);status.textContent="Feed actualizado. Las publicaciones y comentarios enviados por estudiantes se muestran después de su revisión."}
   catch(error){postsBox.replaceChildren(node("div","nx-feed-post","No se pudo cargar el feed. Inicia sesión y confirma el aviso de privacidad vigente para participar."));status.textContent=error.message||"No se pudo cargar NEXORA Conecta.";console.error("NEXORA Conecta",error)}
-  finally{setBusy(false)}
+  finally{setBusy(false);if(refreshQueued){refreshQueued=false;setTimeout(load,0);}}
  }
  async function removePending(type,id){if(!confirm("¿Quieres eliminar este contenido pendiente?"))return;try{await call(type==="post"?"delete_own_pending_post":"delete_own_pending_comment",{id});status.textContent="Contenido pendiente eliminado.";await load()}catch(e){status.textContent=e.message||"No se pudo eliminar."}}
  postForm.addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const category=$("nxFeedCategory").value,title=$("nxFeedTitle").value.trim(),content=$("nxFeedBody").value.trim(),submit=$("nxFeedPublish");submit.disabled=true;status.textContent="Enviando tu publicación…";try{const result=await call("create_post",{category,title,content});postForm.reset();status.textContent=result.message||"Tu publicación está en revisión.";await load()}catch(error){status.textContent=error.message||"No se pudo enviar la publicación."}finally{submit.disabled=false}});
