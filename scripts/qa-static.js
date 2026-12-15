@@ -20,6 +20,7 @@ const verifyFunction = read("supabase/functions/nexora-verify-certificate/index.
 const baseCurriculum = read("curriculum-2026.js");
 const manifest = read("manifest.webmanifest");
 const denyMigration = read("supabase/migrations/202612050009_nexora_explicit_client_denials_and_index_cleanup.sql");
+const communityMigration = read("supabase/migrations/202612150001_nexora_community_pulse.sql");
 const professionalCurriculum = read("curriculum-profesional-2026.js");
 const aiDocumentation = read("docs/configuracion-asistente-ia.md");
 const auditDocumentation = read("docs/auditoria-tecnica-y-accesibilidad.md");
@@ -175,6 +176,18 @@ check("La emisión de constancias exige un intento aprobado con al menos 70 por 
 check("Las distinciones de área e integral exigen la ruta completa de veinte y cien niveles", assessment.includes('Array.from({ length: 17 }') && assessment.includes('areas.flatMap(item => routeLevels.map') && html.includes("100 niveles de las cinco áreas"));
 check("La clasificación se puede consultar sin aceptar aparecer en ella", html.includes("Cualquier cuenta autenticada puede consultar la liga") && !html.includes('if(!opt.checked){setStatus("Activa la casilla si deseas aparecer. Es opcional.");table.replaceChildren();return;}') && html.includes('.eq("opted_in",true)'));
 check("La clasificación publica alias y métricas, no correos electrónicos", html.includes('select("user_id,display_name,xp,level,streak,badges")') && html.includes("Tu alias, nivel, racha e insignias son visibles solo si decides participar"));
+
+
+check("NEXORA Pulso crea una tabla de respuestas por participante y tema", communityMigration.includes("create table if not exists public.nexora_community_votes") && communityMigration.includes("primary key (user_id, prompt_id)"));
+check("NEXORA Pulso valida temas y opciones permitidas en la base de datos", communityMigration.includes("nexora_community_votes_valid_choice") && communityMigration.includes("'cashflow-priority'") && communityMigration.includes("'finance-habit'"));
+check("Las respuestas de Pulso tienen RLS y solo cada persona puede leer su voto", communityMigration.includes("enable row level security") && communityMigration.includes("nexora_community_votes_select_own") && communityMigration.includes("auth.uid() = user_id"));
+check("La tabla Pulso no concede acceso anónimo", communityMigration.includes("revoke all on table public.nexora_community_votes from public, anon"));
+check("El agregado comunitario usa función segura y no devuelve identidades", communityMigration.includes("security definer") && communityMigration.includes("returns table(prompt_id text, choice_key text, vote_count bigint, total_votes bigint)") && !communityMigration.includes("returns table(user_id"));
+check("Los resultados de Pulso requieren un mínimo de tres respuestas", communityMigration.includes("where totals.total_votes >= 3"));
+check("La función agregada solo puede ejecutarse con sesión autenticada", communityMigration.includes("auth.uid() is not null") && communityMigration.includes("grant execute on function public.nexora_community_pulse(text[]) to authenticated"));
+check("La interfaz de Comunidad ofrece dos retos colaborativos con opciones cerradas", html.includes("cashflow-priority") && html.includes("finance-habit") && html.includes("nxPulseCards"));
+check("Cada participante puede cambiar su voto sin exponer datos de perfil", html.includes('upsert({user_id:user.id,prompt_id:promptId,choice_key:choiceKey') && html.includes("db.rpc(\"nexora_community_pulse\"") && !html.includes("nxCircleContribution").includes("nexora_community_votes"));
+check("NEXORA conserva la mesa de ideas como borrador privado local", html.includes("nexora_community_draft_v1") && html.includes("Tu mesa personal de ideas") && html.includes("borradores locales"));
 
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
