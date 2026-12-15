@@ -25,7 +25,7 @@ a{color:var(--cyan)}@media(max-width:480px){dl{grid-template-columns:1fr;gap:2px
 </head>
 <body>
 <main>
-  <div class="brand" aria-label="NEXORA">NEXORA</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div class="brand" aria-label="NEXORA">NEXORA</div><div class="nx-subpage-tools" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><label for="nxLanguageSelect" style="font-size:.8rem;color:#b8c8dc">Idioma <select id="nxLanguageSelect" aria-label="Elegir idioma" style="margin-left:5px;padding:7px 9px;border:1px solid #08c8f5;border-radius:8px;background:#061225;color:#f5f8ff"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option><option value="fr">Français</option></select></label><button type="button" id="voiceGuidedReadToggle" aria-pressed="false" style="padding:8px 10px;border:1px solid #08c8f5;border-radius:8px;background:#061225;color:#f5f8ff;font-size:.75rem">Activar lectura guiada de controles</button></div></div>
   <p class="eyebrow">Registro público de constancias</p>
   <h1>Verifica una constancia</h1>
   <p>Introduce el código que aparece en el documento. La consulta muestra únicamente información limitada para comprobar el registro.</p>
@@ -80,5 +80,6 @@ form.addEventListener("submit",event=>{event.preventDefault();verify(input.value
 const params=new URLSearchParams(location.search),initial=params.get("code");
 if(initial){input.value=initial;verify(initial);}
 </script>
+<script src="./nexora-i18n.js"></script><script src="./nexora-accessibility.js"></script>
 </body>
 </html>

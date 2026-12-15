@@ -12,6 +12,7 @@
   const status = $("voiceStatus");
   const modeStatus = $("voiceModeStatus");
   const accessModeStatus = $("voiceModeAccessStatus");
+  const voiceLocale = () => ({es:"es-EC",en:"en-US",pt:"pt-BR",fr:"fr-FR"}[document.documentElement.lang] || "es-EC");
   const updateModeStatus = message => {
     if (modeStatus) modeStatus.textContent = message;
     if (accessModeStatus) accessModeStatus.textContent = message;
@@ -31,7 +32,9 @@
     }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(String(text || ""));
-    utterance.lang = "es-EC";
+    utterance.lang = voiceLocale();
+    const matchingVoice = window.speechSynthesis.getVoices().find(voice => voice.lang.toLowerCase().startsWith(utterance.lang.slice(0,2)));
+    if (matchingVoice) utterance.voice = matchingVoice;
     utterance.rate = 0.9;
     utterance.onend = () => { if (active && done) done(); };
     utterance.onerror = () => { if (active && done) done(); };
@@ -53,7 +56,7 @@
   }
 
   function normalizeCommand(value) {
-    return String(value || "").toLocaleLowerCase("es-EC")
+    return String(value || "").toLocaleLowerCase()
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
   }
@@ -77,27 +80,27 @@
   function handleVoiceCommand(transcript) {
     const phrase = normalizeCommand(transcript);
     const routes = [
-      { view: "inicio", names: ["inicio", "pagina principal", "volver al inicio", "pagina de inicio"] },
-      { view: "explorar", names: ["explorar", "explorar nexora", "areas", "areas de aprendizaje"] },
-      { view: "historia", names: ["conocer nexora", "historia", "nuestra historia"] },
+      { view: "inicio", names: ["inicio", "pagina principal", "volver al inicio", "pagina de inicio", "home", "start", "accueil", "início"] },
+      { view: "explorar", names: ["explorar", "explorar nexora", "areas", "areas de aprendizaje", "explore", "explore nexora", "explorer", "explorer nexora"] },
+      { view: "historia", names: ["conocer nexora", "historia", "nuestra historia", "about nexora", "about", "à propos", "notre histoire"] },
       { view: "nexora", names: ["guia nexora", "guia"] },
-      { view: "aprender", names: ["aulas", "aulas virtuales", "aprender", "mis clases"] },
+      { view: "aprender", names: ["aulas", "aulas virtuales", "aprender", "mis clases", "classrooms", "learn", "courses", "salas de aula", "apprendre", "cours"] },
       { view: "laboratorio", names: ["laboratorio", "laboratorios"] },
-      { view: "comunidad", names: ["comunidad"] },
-      { view: "accesibilidad", names: ["accesibilidad", "opciones de accesibilidad"] },
+      { view: "comunidad", names: ["comunidad", "community", "comunidade", "communauté"] },
+      { view: "accesibilidad", names: ["accesibilidad", "opciones de accesibilidad", "accessibility", "acessibilidade", "accessibilité"] },
       { view: "perfil", names: ["perfil", "mi perfil", "mis avances", "mi progreso"] },
       { view: "planes", names: ["planes", "modalidades"] },
       { view: "asesoria", names: ["herramientas", "asesoria", "asistente"] },
       { view: "privacidad", names: ["privacidad", "aviso de privacidad"] }
     ];
     const areas = [
-      { names: ["educacion financiera", "finanzas"], selector: '[data-topic-entry="finanzas"]', label: "Educación Financiera" },
-      { names: ["contabilidad"], selector: '[data-topic-entry="contabilidad"]', label: "Contabilidad" },
-      { names: ["tributacion"], selector: '[data-topic-entry="tributacion"]', label: "Tributación" },
-      { names: ["tecnologia educativa", "tecnologia"], selector: '[data-go="tecnologia"]', label: "Tecnología Educativa" },
-      { names: ["inclusion digital", "inclusion"], selector: '[data-go="inclusion"]', label: "Inclusión Digital" }
+      { names: ["educacion financiera", "finanzas", "financial education", "educação financeira", "éducation financière"], selector: '[data-topic-entry="finanzas"]', label: "Educación Financiera" },
+      { names: ["contabilidad", "accounting", "comptabilidade", "comptabilité"], selector: '[data-topic-entry="contabilidad"]', label: "Contabilidad" },
+      { names: ["tributacion", "tax education", "taxes", "tributação", "fiscalité"], selector: '[data-topic-entry="tributacion"]', label: "Tributación" },
+      { names: ["tecnologia educativa", "tecnologia", "educational technology", "technology", "tecnologia educacional", "technologies éducatives"], selector: '[data-go="tecnologia"]', label: "Tecnología Educativa" },
+      { names: ["inclusion digital", "inclusion", "digital inclusion", "inclusão digital", "inclusion numérique"], selector: '[data-go="inclusion"]', label: "Inclusión Digital" }
     ];
-    const prefix = /^(?:por favor )?(?:abre|abrir|ir a|ve a|muestrame|mostrar|quiero ir a|llevame a) /;
+    const prefix = /^(?:por favor )?(?:abre|abrir|ir a|ve a|muestrame|mostrar|quiero ir a|llevame a|open|go to|show me|ouvrir|aller a|abra|ir para) /;
     const explicitBack = phrase === "volver al inicio" || phrase === "regresar al inicio";
     const target = prefix.test(phrase) ? phrase.replace(prefix, "") : phrase;
     const area = areas.find(item => item.names.includes(target));
@@ -121,7 +124,7 @@
       speakCommand("Abriendo " + route.names[0] + ".");
       return true;
     }
-    if (["leer seccion", "leer esta seccion", "leer pantalla", "lee la pagina"].includes(phrase)) {
+    if (["leer seccion", "leer esta seccion", "leer pantalla", "lee la pagina", "read section", "read this page", "lire la section", "ler secao"].includes(phrase)) {
       speakCommand(readCurrentSection());
       return true;
     }
@@ -134,7 +137,7 @@
       speakCommand("Puedes decir: abrir inicio, abrir explorar, abrir aulas, abrir laboratorio, abrir perfil, abrir accesibilidad, abrir planes, o leer sección.");
       return true;
     }
-    if (["detener conversacion", "apagar microfono", "cerrar microfono"].includes(phrase)) {
+    if (["detener conversacion", "apagar microfono", "cerrar microfono", "stop conversation", "turn off microphone", "arrêter la conversation", "parar conversa"].includes(phrase)) {
       stopListening();
       status.textContent = "Micrófono apagado.";
       updateModeStatus("Modo de voz desactivado. Puedes seguir utilizando NEXORA con teclado, lector de pantalla o texto.");
@@ -148,7 +151,7 @@
     if (!active || waitingAnswer || listening || !Recognition) return;
     try {
       recognizer = new Recognition();
-      recognizer.lang = "es-EC";
+      recognizer.lang = voiceLocale();
       recognizer.continuous = false;
       recognizer.interimResults = false;
       recognizer.maxAlternatives = 1;
@@ -216,7 +219,8 @@
     active = true;
     waitingAnswer = false;
     status.textContent = "Activando conversación. Te escucharé después de la bienvenida.";
-    say("Hola, soy NEXORA. El modo de conversación está activado. Puedes hacer tu pregunta después de la señal.", () => scheduleListening(350));
+    const welcome = {es:"Hola, soy NEXORA. El modo de conversación está activado. Puedes hacer tu pregunta después de la señal.",en:"Hello, I am NEXORA. Voice conversation is on. Ask your question after the tone.",pt:"Olá, sou a NEXORA. A conversa por voz está ativada. Faça sua pergunta após o sinal.",fr:"Bonjour, je suis NEXORA. La conversation vocale est activée. Posez votre question après le signal."}[document.documentElement.lang] || "Hola, soy NEXORA. El modo de conversación está activado.";
+    say(welcome, () => scheduleListening(350));
   }
 
   /* Sustituye el comportamiento de un solo clic por una conversación continua. */

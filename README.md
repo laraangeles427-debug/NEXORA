@@ -20,7 +20,7 @@ NEXORA es un prototipo de plataforma web educativa que reúne Educación Financi
 - **Herramientas personales:** presupuesto didáctico, registro de movimientos y seguimiento del progreso.
 - **NEXORA 360:** espacio integrado para aprender, aplicar y evidenciar habilidades. Incluye un simulador didáctico de microempresa (ingresos, costos, punto de equilibrio y resultado estimado), una agenda personal de actividades (Student OS), un pasaporte de evidencias y un mapa de recursos públicos verificados de Ecuador.
 - **Alcance del pasaporte y Student OS:** las tareas y evidencias de NEXORA 360 se almacenan localmente en el dispositivo; no se sincronizan entre equipos ni equivalen a certificados oficiales. La simulación no calcula impuestos y no sustituye asesoría profesional.
-- **Idiomas:** selector español/inglés disponible en NEXORA 360. El currículo y el resto de las secciones existentes permanecen en español mientras se completa una traducción revisada.
+- **Idiomas:** selector de español, inglés, portugués y francés disponible en la navegación principal, NEXORA 360 y páginas auxiliares. El currículo y el resto de las secciones existentes permanecen en español mientras se completa una traducción revisada.
 - **Red de oportunidades y comunidad:** NEXORA 360 enlaza a recursos institucionales verificables de Ecuador. No se anuncian vacantes, becas, perfiles de docentes ni directorios de egresados como servicios propios hasta contar con fuentes vigentes, consentimiento y un mecanismo real de gestión.
 - **Motivación:** perfil, experiencia, insignias, clasificación voluntaria y seguimiento de avance.
 - **Comunidad:** clasificación voluntaria por alias y NEXORA Pulso, con retos de participación y resultados agregados mediante una función de servidor autenticada; los votos individuales no se exponen. La mesa de ideas sigue siendo un borrador privado local. No existe muro público de publicaciones ni mensajería entre estudiantes.
@@ -85,6 +85,15 @@ Ejecuta `npm test` para comprobar sintaxis de scripts, destinos de navegación, 
 - **Reportes y convivencia:** se pueden reportar publicaciones o comentarios por spam, datos personales, acoso, contenido inapropiado, información posiblemente engañosa u otros motivos. Se aplican límites de envío y controles básicos para evitar publicar datos de contacto.
 - **Valoración:** cada cuenta puede registrar una calificación de 1 a 5 estrellas. El promedio es agregado; las opiniones escritas quedan privadas y pendientes de revisión.
 - **Privacidad y alcance:** para participar se exige sesión, aviso de privacidad v3 vigente y confirmación de autorización. La moderación de contenido pendiente se gestiona desde el entorno administrativo de Supabase; todavía no existe un panel de moderación dentro del sitio. Los filtros automáticos no sustituyen la revisión humana.
+
+## Experiencia global, idiomas y accesibilidad — revisión 16-12-2026
+
+- **Idiomas de interfaz:** español, inglés, portugués y francés. La preferencia se conserva en el dispositivo y el selector cambia los textos de interfaz que cuentan con traducción revisada, incluidos navegación, herramientas principales, NEXORA 360 y controles de accesibilidad.
+- **Alcance de traducción:** los textos de interfaz y las descripciones seleccionadas están traducidos; los 100 niveles del currículo, bancos de preguntas y algunos textos dinámicos de módulos aún conservan su idioma original en español. No se presenta el sitio completo como traducido hasta terminar la revisión pedagógica de esos materiales.
+- **Lectura guiada de controles:** opción voluntaria que lee en voz alta nombres accesibles al enfocar controles y anuncia mensajes de estado después de acciones. Utiliza las voces disponibles en el navegador/dispositivo y se adapta al idioma seleccionado. No sustituye un lector de pantalla ni una auditoría WCAG.
+- **Conversación por voz:** el idioma de reconocimiento y síntesis se adapta a español, inglés, portugués o francés cuando el navegador ofrece soporte. La disponibilidad depende del navegador, sistema operativo, conexión y permisos del micrófono.
+- **Continuidad sin IA:** si el servicio de IA no responde, NEXORA ofrece una guía local educativa sobre conceptos básicos de activos, pasivos, presupuesto, IVA, asientos contables, punto de equilibrio y seguridad digital. Esta guía no es un modelo de IA ni reemplaza las clases completas o asesoría profesional.
+- **Modo sin conexión:** la caché PWA incluye la capa de idiomas y accesibilidad. Las aulas y recursos ya almacenados pueden seguir disponibles; autenticación, sincronización, comunidad y asistente remoto necesitan internet.
 
 ## Publicación
 
