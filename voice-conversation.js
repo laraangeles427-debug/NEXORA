@@ -100,7 +100,7 @@
       { names: ["tecnologia educativa", "tecnologia", "educational technology", "technology", "tecnologia educacional", "technologies éducatives"], selector: '[data-go="tecnologia"]', label: "Tecnología Educativa" },
       { names: ["inclusion digital", "inclusion", "digital inclusion", "inclusão digital", "inclusion numérique"], selector: '[data-go="inclusion"]', label: "Inclusión Digital" }
     ];
-    const prefix = /^(?:por favor )?(?:abre|abrir|ir a|ve a|muestrame|mostrar|quiero ir a|llevame a) /;
+    const prefix = /^(?:por favor )?(?:abre|abrir|ir a|ve a|muestrame|mostrar|quiero ir a|llevame a|open|go to|show me|ouvrir|aller a|abra|ir para) /;
     const explicitBack = phrase === "volver al inicio" || phrase === "regresar al inicio";
     const target = prefix.test(phrase) ? phrase.replace(prefix, "") : phrase;
     const area = areas.find(item => item.names.includes(target));
