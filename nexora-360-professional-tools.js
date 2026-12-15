@@ -231,6 +231,7 @@
     lSummary.replaceChildren();lList.replaceChildren();
     const month=lMonth.input.value||localMonth();
     const record=limits[month]||{limit:Number(lLimit.input.value)||100,expenses:[]};
+    lLimit.input.value=String(record.limit);
     const spent=record.expenses.reduce((sum,x)=>sum+x.amount,0),remaining=record.limit-spent,pct=record.limit>0?spent/record.limit*100:0;
     const amount=el("div","nx360-pro-limit-amount",money(remaining)+" disponibles");
     const detail=el("p","",money(spent)+" utilizados de "+money(record.limit)+" · "+Math.min(999,Math.round(pct))+"% del límite");
