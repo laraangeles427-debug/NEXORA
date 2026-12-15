@@ -21,6 +21,8 @@ const baseCurriculum = read("curriculum-2026.js");
 const manifest = read("manifest.webmanifest");
 const denyMigration = read("supabase/migrations/202612050009_nexora_explicit_client_denials_and_index_cleanup.sql");
 const communityMigration = read("supabase/migrations/202612150001_nexora_community_pulse.sql");
+const communityHardeningMigration = read("supabase/migrations/202612150002_nexora_community_pulse_edge_rpc.sql");
+const communityFunction = read("supabase/functions/nexora-community-pulse/index.ts");
 const professionalCurriculum = read("curriculum-profesional-2026.js");
 const aiDocumentation = read("docs/configuracion-asistente-ia.md");
 const auditDocumentation = read("docs/auditoria-tecnica-y-accesibilidad.md");
@@ -159,6 +161,7 @@ check("Menú principal organizado por funciones", html.includes("APRENDIZAJE") &
 check("Menú accesible con cierre por teclado y clic exterior", html.includes('event.key==="Escape"') && html.includes("closeNexoraMenu"));
 check("Etiqueta accesible del menú se mantiene actualizada al navegar", html.includes('setAttribute("aria-label","Abrir menú de secciones y herramientas")') && !html.includes('setAttribute("aria-label","Abrir menú de más funciones")'));
 check("Documentación identifica el aviso de privacidad v3", read("README.md").includes("aviso v3 (05-12-2026)"));
+check("README usa saltos de línea reales y fecha de estado vigente", !read("README.md").includes("\\n-") && read("README.md").includes("Estado funcional actualizado — 15-12-2026"));
 check("NEXORA Lab identifica correctamente la hoja de ruta", html.includes("NEXORA · PRÓXIMAMENTE") && html.includes("El laboratorio seguirá creciendo.") && html.includes("lab-roadmap-grid") && !html.includes("NEXUS · PRÓXIMAMENTE"));
 check("Las experiencias futuras no se presentan como funciones activas", html.includes("Se mostrarán aquí cuando estén listas para utilizarse.") && html.includes("EN DESARROLLO") && html.includes("EN PLANIFICACIÓN"));
 check("El Lab evita duplicar las misiones de presupuesto y tributación", !html.includes("MISIÓN 04 · EDUCACIÓN FINANCIERA</span><h3>Mi presupuesto</h3>") && !html.includes("MISIÓN 05 · TRIBUTACIÓN</span><h3>Desafío tributario</h3>"));
@@ -180,15 +183,20 @@ check("La clasificación publica alias y métricas, no correos electrónicos", h
 
 check("NEXORA Pulso crea una tabla de respuestas por participante y tema", communityMigration.includes("create table if not exists public.nexora_community_votes") && communityMigration.includes("primary key (user_id, prompt_id)"));
 check("NEXORA Pulso valida temas y opciones permitidas en la base de datos", communityMigration.includes("nexora_community_votes_valid_choice") && communityMigration.includes("'cashflow-priority'") && communityMigration.includes("'finance-habit'"));
-check("Las respuestas de Pulso tienen RLS y solo cada persona puede leer su voto", communityMigration.includes("enable row level security") && communityMigration.includes("nexora_community_votes_select_own") && communityMigration.includes("auth.uid() = user_id"));
+check("Las respuestas de Pulso tienen RLS y solo cada persona puede leer su voto", communityMigration.includes("enable row level security") && communityHardeningMigration.includes("nexora_community_votes_select_own") && communityHardeningMigration.includes("(select auth.uid()) = user_id"));
 check("La tabla Pulso no concede acceso anónimo", communityMigration.includes("revoke all on table public.nexora_community_votes from public, anon"));
-check("El agregado comunitario usa función segura y no devuelve identidades", communityMigration.includes("security definer") && communityMigration.includes("returns table(prompt_id text, choice_key text, vote_count bigint, total_votes bigint)") && !communityMigration.includes("returns table(user_id"));
-check("Los resultados de Pulso requieren un mínimo de tres respuestas", communityMigration.includes("where totals.total_votes >= 3"));
-check("La función agregada solo puede ejecutarse con sesión autenticada", communityMigration.includes("auth.uid() is not null") && communityMigration.includes("grant execute on function public.nexora_community_pulse(text[]) to authenticated"));
+check("La función SQL privilegiada anterior fue retirada", communityHardeningMigration.includes("drop function if exists public.nexora_community_pulse(text[])"));
+check("La función de Comunidad valida la sesión con Supabase Auth", communityFunction.includes("verify_jwt=true") && communityFunction.includes("authClient.auth.getUser(token)") && communityFunction.includes("Authorization"));
+check("La función de Comunidad limita los temas a los retos publicados", communityFunction.includes("cashflow-priority") && communityFunction.includes("finance-habit") && communityFunction.includes("promptIds.length > 2"));
+check("La función de Comunidad devuelve únicamente resultados agregados", communityFunction.includes("vote_count") && communityFunction.includes("total_votes") && communityFunction.includes("select(\"prompt_id,choice_key\")") && !communityFunction.includes("holder_name"));
+check("Los resultados de Pulso requieren un mínimo de tres respuestas", communityFunction.includes("if (totalVotes < 3) continue;"));
+check("La función de Comunidad usa CORS limitado al origen oficial", communityFunction.includes("https://laraangeles427-debug.github.io") && !communityFunction.includes('"Access-Control-Allow-Origin": "*"'));
+check("La función de Comunidad exige una sesión autenticada y usa la clave privada solo en servidor", communityFunction.includes("SUPABASE_SERVICE_ROLE_KEY") && communityFunction.includes("auth.getUser(token)") && !html.includes("SUPABASE_SERVICE_ROLE_KEY"));
+check("La participación exige el aviso de privacidad v3 vigente", communityFunction.includes('eq("policy_version", "2026-12-05-v3")') && communityHardeningMigration.includes("policy_version = '2026-12-05-v3'"));
 check("La interfaz de Comunidad ofrece dos retos colaborativos con opciones cerradas", html.includes("cashflow-priority") && html.includes("finance-habit") && html.includes("nxPulseCards"));
-check("Cada participante puede cambiar su voto sin exponer datos de perfil", html.includes('upsert({user_id:user.id,prompt_id:promptId,choice_key:choiceKey') && html.includes('nexora_community_pulse') && html.includes("los resultados aparecen cuando hay al menos tres participantes por tema"));
+check("Cada participante puede cambiar su voto y consultar el pulso agregado", html.includes('upsert({user_id:user.id,prompt_id:promptId,choice_key:choiceKey') && html.includes('functions.invoke("nexora-community-pulse"') && html.includes("los resultados aparecen cuando hay al menos tres participantes por tema"));
 check("NEXORA conserva la mesa de ideas como borrador privado local", html.includes("nexora_community_draft_v1") && html.includes("Tu mesa personal de ideas") && html.includes("los votos individuales no se muestran"));
-check("La nueva experiencia de comunidad fuerza la actualización del shell PWA", sw.includes("nexora-shell-v59") && !sw.includes("nexora-shell-v58"));
+check("La nueva integración autenticada de Comunidad fuerza la actualización del shell PWA", sw.includes("nexora-shell-v60") && !sw.includes("nexora-shell-v59"));
 
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {

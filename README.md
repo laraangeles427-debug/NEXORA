@@ -6,18 +6,20 @@ NEXORA es un prototipo de plataforma web educativa que reúne Educación Financi
 
 > **Estado:** prototipo educativo en evolución. La publicación web y la existencia de contenidos o datos no equivalen a una validación pedagógica integral, certificación de seguridad ni acreditación oficial.
 
-## Estado funcional actualizado — 06-12-2026
+## Estado funcional actualizado — 15-12-2026
 
 - **Currículo:** 100 niveles definidos: 20 por cada una de las cinco áreas. Finanzas, Contabilidad y Tributación combinan tres niveles introductorios, doce contenidos de formación inicial y cinco de especialización; Tecnología Educativa e Inclusión Digital organizan quince contenidos iniciales y cinco de especialización. En todos los casos, la ruta completa comprende veinte niveles.
 - **Banco de evaluaciones:** 800 preguntas activas en Supabase, ocho por combinación de área y nivel.
 - **Evaluaciones:** Edge Function `nexora-assessments` desplegada en versión 19. Admite los 20 niveles y verifica en el servidor que cada estudiante apruebe la fase o nivel previo de la misma área.
-- **Pruebas estáticas automatizadas (14-12-2026):** 90/90 comprobaciones aprobadas tras incorporar controles específicos para certificados, clasificación y participación colaborativa de NEXORA Pulso. Se alineó la interfaz con las seis preguntas de la evaluación ordinaria y se corrigió el panel de progreso de las cinco rutas. Estas pruebas no sustituyen un recorrido manual autenticado.\n- **Registro de resultados:** la entrega se finaliza mediante una función transaccional de PostgreSQL. La sesión no se marca como enviada si el resultado no se guarda; los reenvíos de la misma entrega recuperan el resultado y no crean intentos duplicados.
+- **Pruebas estáticas automatizadas (15-12-2026):** 96/96 comprobaciones aprobadas tras incorporar controles específicos para certificados, clasificación y participación colaborativa de NEXORA Pulso. Se alineó la interfaz con las seis preguntas de la evaluación ordinaria y se corrigió el panel de progreso de las cinco rutas. Estas pruebas no sustituyen un recorrido manual autenticado.
+- **Registro de resultados:** la entrega se finaliza mediante una función transaccional de PostgreSQL. La sesión no se marca como enviada si el resultado no se guarda; los reenvíos de la misma entrega recuperan el resultado y no crean intentos duplicados.
 - **Certificados:** la emisión se valida y registra en el servidor, con código único y página pública de verificación que muestra datos limitados. El PDF A4 horizontal incluye el código y el enlace de comprobación. No es un título ni una acreditación oficial.
 - **Privacidad:** aviso v3 (05-12-2026) informa el envío de texto del asistente a OpenAI y el procesamiento de audio por el proveedor de reconocimiento del navegador. Las cuentas con consentimiento anterior deben aceptar la nueva versión; la interfaz y los servicios de evaluación/IA la verifican. La aceptación se registra en una tabla con RLS. Las cuentas antiguas sin registro deben aceptar el aviso al volver a entrar; la interfaz bloquea la navegación y el servidor rechaza evaluaciones hasta registrar la aceptación. Se añadió una función autenticada para eliminar la cuenta y los datos asociados.
 - **Experiencia móvil:** se añadieron reglas específicas para navegación, formularios, tarjetas, rutas de aprendizaje, evaluaciones, perfil y clasificación en pantallas pequeñas.
 - **Accesibilidad:** controles de tamaño de texto y contraste, lectura sintetizada, dictado y navegación por voz cuando el navegador lo admite; hay comandos para abrir secciones y leer el contenido visible.
 - **Herramientas personales:** presupuesto didáctico, registro de movimientos y seguimiento del progreso.
-- **Motivación:** perfil, experiencia, insignias, clasificación voluntaria y seguimiento de avance.\n- **Comunidad:** clasificación voluntaria por alias y NEXORA Pulso, con retos de participación y resultados agregados; los votos individuales no se exponen. La mesa de ideas sigue siendo un borrador privado local. No existe muro público de publicaciones ni mensajería entre estudiantes.
+- **Motivación:** perfil, experiencia, insignias, clasificación voluntaria y seguimiento de avance.
+- **Comunidad:** clasificación voluntaria por alias y NEXORA Pulso, con retos de participación y resultados agregados mediante una función de servidor autenticada; los votos individuales no se exponen. La mesa de ideas sigue siendo un borrador privado local. No existe muro público de publicaciones ni mensajería entre estudiantes.
 - **Planes:** la modalidad Estudiante es gratuita en el prototipo. Profesor, Empresa y Premium continúan en preparación/validación; la web no procesa pagos ni activa suscripciones.
 - **Aplicación web progresiva:** manifiesto y service worker para instalación y disponibilidad limitada sin conexión. Las funciones que requieren servidor necesitan internet.
 
@@ -57,6 +59,7 @@ Ejecuta `npm test` para comprobar sintaxis de scripts, destinos de navegación, 
 - `curriculum-2026.js` y `curriculum-profesional-2026.js`: contenidos curriculares de las rutas 1–15 y 16–20.
 - `supabase/functions/nexora-assessments/index.ts`: inicio, progresión, evaluación y recuperación de resultados.
 - `supabase/functions/nexora-account-delete/index.ts`: eliminación autenticada de cuenta.
+- `supabase/functions/nexora-community-pulse/index.ts`: consulta autenticada de resultados agregados de NEXORA Pulso, sin exponer votos individuales.
 - `supabase/functions/nexora-verify-certificate/index.ts` y `verificar.html`: verificación pública de constancias con titular enmascarado.
 - `supabase/migrations/`: cambios de esquema y funciones transaccionales.
 - `aula.html` y `clase-finanzas.html`: páginas complementarias de aprendizaje.

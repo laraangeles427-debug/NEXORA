@@ -3449,12 +3449,12 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
    if(!db||!user){render([],[],null);status.textContent="Inicia sesión para responder los retos comunitarios. Las respuestas no muestran tu identidad.";return;}
    const [mine,pulse]=await Promise.all([
     db.from("nexora_community_votes").select("prompt_id,choice_key").eq("user_id",user.id),
-    db.rpc("nexora_community_pulse",{p_prompt_ids:prompts.map(item=>item.id)})
+    db.functions.invoke("nexora-community-pulse",{body:{prompt_ids:prompts.map(item=>item.id)}})
    ]);
    if(mine.error)throw mine.error;
    if(pulse.error)throw pulse.error;
    const own=Object.fromEntries((mine.data||[]).map(row=>[row.prompt_id,row.choice_key]));
-   render(mine.data||[],pulse.data||[],own);
+   render(mine.data||[],pulse.data?.results||[],own);
    status.textContent="Participación lista. Puedes elegir una respuesta o cambiar la que ya diste.";
   }catch(error){
    render([],[],null);status.textContent="No se pudo cargar NEXORA Pulso. Comprueba tu sesión e inténtalo nuevamente.";console.error("NEXORA Pulso",error);
