@@ -23,6 +23,9 @@ const denyMigration = read("supabase/migrations/202612050009_nexora_explicit_cli
 const communityMigration = read("supabase/migrations/202612150001_nexora_community_pulse.sql");
 const communityHardeningMigration = read("supabase/migrations/202612150002_nexora_community_pulse_edge_rpc.sql");
 const communityFunction = read("supabase/functions/nexora-community-pulse/index.ts");
+const communityFeedMigration = read("supabase/migrations/202612150003_nexora_global_feed_comments_ratings.sql");
+const communityCleanupMigration = read("supabase/migrations/202612150004_nexora_community_account_cleanup.sql");
+const communityFeedFunction = read("supabase/functions/nexora-community/index.ts");
 const professionalCurriculum = read("curriculum-profesional-2026.js");
 const aiDocumentation = read("docs/configuracion-asistente-ia.md");
 const auditDocumentation = read("docs/auditoria-tecnica-y-accesibilidad.md");
@@ -203,6 +206,18 @@ check("El Student OS guarda tareas locales y permite completarlas", html.include
 check("El pasaporte distingue evidencias locales de certificados oficiales", html.includes("nexora360_evidence_v1") && html.includes("no es un certificado oficial") && html.includes("ni se sincroniza entre dispositivos"));
 check("El mapa de oportunidades enlaza a recursos institucionales de Ecuador", html.includes("bce.fin.ec/economiatricolor") && html.includes("sri.gob.ec/educacion-civico-tributaria") && html.includes("educacionfinanciera.superbancos.gob.ec"));
 check("El selector de idioma declara el alcance de la traducción de NEXORA 360", html.includes('id="nxLanguageSelect"') && html.includes('value="en"') && html.includes("nexora360_language") && readme.includes("currículo y el resto de las secciones existentes permanecen en español"));
+
+
+check("NEXORA Conecta incluye feed global, publicación, comentarios y valoración", html.includes('id="nxGlobalFeed"') && html.includes('id="nxFeedPostForm"') && html.includes('id="nxRatingForm"') && html.includes('nx-feed-comment-form'));
+check("El feed inicia con contenido editorial y protege las tablas mediante RLS y privilegios mínimos", communityFeedMigration.includes("'Equipo NEXORA'") && communityFeedMigration.includes("enable row level security") && communityFeedMigration.includes("revoke all on table public.nexora_global_posts from public, anon, authenticated"));
+check("Las publicaciones y comentarios de estudiantes esperan moderación antes de mostrarse", communityFeedFunction.includes('status: "pending"') && communityFeedFunction.includes('eq("status", "published")') && html.includes("pasan por revisión antes de hacerse visibles"));
+check("NEXORA Conecta exige sesión, consentimiento vigente y confirmación de autorización", communityFeedFunction.includes('auth.getUser(token)') && communityFeedFunction.includes('eq("policy_version", "2026-12-05-v3")') && communityFeedFunction.includes('eq("age_authorization_confirmed", true)'));
+check("La comunidad bloquea datos de contacto y aplica límites de participación", communityFeedFunction.includes("containsContactDetails") && communityFeedFunction.includes("rateLimit") && communityFeedFunction.includes('"reporter_id"'));
+check("Los reportes permiten señalar spam, datos personales, acoso y contenido inapropiado", communityFeedFunction.includes("reportReasons") && communityFeedFunction.includes("nexora_global_reports") && html.includes('id="nxFeedReportDialog"'));
+check("La valoración permite una puntuación por cuenta y calcula un promedio agregado", communityFeedMigration.includes("user_id uuid primary key") && communityFeedFunction.includes('onConflict: "user_id"') && communityFeedFunction.includes("ratingSummary"));
+check("La eliminación de una cuenta elimina sus publicaciones y comentarios asociados", communityCleanupMigration.includes("on delete cascade") && communityFeedMigration.includes("on delete cascade"));
+check("El navegador no contiene claves privadas ni acceso directo a tablas de moderación", !html.includes("SUPABASE_SERVICE_ROLE_KEY") && !html.includes("nexora_global_reports"));
+check("NEXORA Conecta fuerza la actualización del shell PWA v62", sw.includes("nexora-shell-v62"));
 
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
