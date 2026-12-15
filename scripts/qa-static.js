@@ -222,7 +222,7 @@ check("Los reportes permiten señalar spam, datos personales, acoso y contenido 
 check("La valoración permite una puntuación por cuenta y calcula un promedio agregado", communityFeedMigration.includes("user_id uuid primary key") && communityFeedFunction.includes('onConflict: "user_id"') && communityFeedFunction.includes("ratingSummary"));
 check("La eliminación de una cuenta elimina sus publicaciones y comentarios asociados", communityCleanupMigration.includes("on delete cascade") && communityFeedMigration.includes("on delete cascade"));
 check("El navegador no contiene claves privadas ni acceso directo a tablas de moderación", !html.includes("SUPABASE_SERVICE_ROLE_KEY") && !html.includes("nexora_global_reports"));
-check("NEXORA Conecta fuerza la actualización del shell PWA v62", sw.includes("nexora-shell-v62"));
+check("NEXORA Conecta y la experiencia global fuerzan la actualización del shell PWA v63", sw.includes("nexora-shell-v63"));
 
 
 check("El selector ofrece español, inglés, portugués y francés", html.includes('value="es">Español') && html.includes('value="en">English') && html.includes('value="pt">Português') && html.includes('value="fr">Français'));
