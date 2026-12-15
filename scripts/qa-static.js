@@ -187,7 +187,8 @@ check("Los resultados de Pulso requieren un mínimo de tres respuestas", communi
 check("La función agregada solo puede ejecutarse con sesión autenticada", communityMigration.includes("auth.uid() is not null") && communityMigration.includes("grant execute on function public.nexora_community_pulse(text[]) to authenticated"));
 check("La interfaz de Comunidad ofrece dos retos colaborativos con opciones cerradas", html.includes("cashflow-priority") && html.includes("finance-habit") && html.includes("nxPulseCards"));
 check("Cada participante puede cambiar su voto sin exponer datos de perfil", html.includes('upsert({user_id:user.id,prompt_id:promptId,choice_key:choiceKey') && html.includes('nexora_community_pulse') && html.includes("los resultados aparecen cuando hay al menos tres participantes por tema"));
-check("NEXORA conserva la mesa de ideas como borrador privado local", html.includes("nexora_community_draft_v1") && html.includes("Tu mesa personal de ideas") && html.includes("borradores locales"));
+check("NEXORA conserva la mesa de ideas como borrador privado local", html.includes("nexora_community_draft_v1") && html.includes("Tu mesa personal de ideas") && html.includes("los votos individuales no se muestran"));
+check("La nueva experiencia de comunidad fuerza la actualización del shell PWA", sw.includes("nexora-shell-v59") && !sw.includes("nexora-shell-v58"));
 
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
