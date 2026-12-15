@@ -18,7 +18,7 @@ NEXORA es un prototipo de plataforma web educativa que reúne Educación Financi
 - **Experiencia móvil:** se añadieron reglas específicas para navegación, formularios, tarjetas, rutas de aprendizaje, evaluaciones, perfil y clasificación en pantallas pequeñas.
 - **Accesibilidad:** controles de tamaño de texto y contraste, lectura sintetizada, dictado y navegación por voz cuando el navegador lo admite; hay comandos para abrir secciones y leer el contenido visible.
 - **Herramientas personales:** presupuesto didáctico, registro de movimientos y seguimiento del progreso.
-- **NEXORA 360:** espacio integrado para aprender, aplicar y evidenciar habilidades. Incluye un simulador didáctico de microempresa (ingresos, costos, punto de equilibrio y resultado estimado), una agenda personal de actividades (Student OS), un pasaporte de evidencias y un mapa de recursos públicos verificados de Ecuador.
+- **NEXORA 360:** espacio integrado para aprender, aplicar y evidenciar habilidades. Incluye un simulador didáctico de microempresa (ingresos, costos, punto de equilibrio y resultado estimado), una agenda personal de actividades (Student OS), un pasaporte de evidencias y un mapa de recursos públicos verificados de Ecuador.\n- **Herramientas profesionales de NEXORA 360 (nueva versión):** libro diario didáctico con asientos simples de doble partida y resumen del mayor; constructor de plan de negocio con propuesta de valor, cliente, costos y punto de equilibrio; tablero Kanban de tres estados; y control de límite personal mensual con alertas al 80 % y 100 %. Los registros se guardan localmente y se aíslan por identificador de cuenta cuando hay sesión. No se presentan como contabilidad oficial, gestión colaborativa ni datos bancarios sincronizados.
 - **Alcance del pasaporte y Student OS:** las tareas y evidencias de NEXORA 360 se almacenan localmente en el dispositivo; no se sincronizan entre equipos ni equivalen a certificados oficiales. La simulación no calcula impuestos y no sustituye asesoría profesional.
 - **Idiomas:** selector de español, inglés, portugués y francés disponible en la navegación principal, NEXORA 360 y páginas auxiliares. El currículo y el resto de las secciones existentes permanecen en español mientras se completa una traducción revisada.
 - **Red de oportunidades y comunidad:** NEXORA 360 enlaza a recursos institucionales verificables de Ecuador. No se anuncian vacantes, becas, perfiles de docentes ni directorios de egresados como servicios propios hasta contar con fuentes vigentes, consentimiento y un mecanismo real de gestión.
@@ -67,7 +67,7 @@ Ejecuta `npm test` para comprobar sintaxis de scripts, destinos de navegación, 
 - `supabase/functions/nexora-verify-certificate/index.ts` y `verificar.html`: verificación pública de constancias con titular enmascarado.
 - `supabase/migrations/`: cambios de esquema y funciones transaccionales.
 - `aula.html` y `clase-finanzas.html`: páginas complementarias de aprendizaje.
-- `voice-conversation.js`: interacción de voz continua cuando es compatible.
+- `voice-conversation.js`: interacción de voz continua cuando es compatible.\n- `nexora-360-professional-tools.js` y `nexora-360-professional-tools.css`: herramientas locales de contabilidad didáctica, plan de negocio, Kanban y límite personal.
 - `sw.js` y `manifest.webmanifest`: comportamiento PWA.
 - `server.js`: API del asistente educativo NEXORA.
 - `package.json`: dependencias del servidor.
