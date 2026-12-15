@@ -16,10 +16,11 @@
 - Conserva el borrador en el navegador.
 - Límite: no sustituye estudio de mercado, flujo de caja completo, análisis de sensibilidad, tratamiento tributario ni asesoría profesional.
 
-## 3. Tarjetas Kanban
-- Permite crear tareas con prioridad y moverlas entre Por hacer, En proceso y Hecho.
-- Permite eliminar tarjetas y conserva el tablero localmente.
-- Límite: es un tablero individual. No hay asignación colaborativa, sincronización docente ni notificaciones.
+## 3. Kardex de inventario
+- Permite crear productos con código único y registrar entradas y salidas con fecha y detalle del documento.
+- Calcula las existencias, el costo promedio ponderado móvil y el valor del inventario después de cada movimiento.
+- Impide registrar salidas superiores a las existencias disponibles y conserva el historial por producto.
+- Límite: es una herramienta didáctica local. No contempla todos los ajustes, devoluciones, impuestos ni reportes de un sistema de inventario oficial.
 
 ## 4. Límite personal
 - Configura un máximo mensual, registra gastos por categoría y calcula saldo disponible.
