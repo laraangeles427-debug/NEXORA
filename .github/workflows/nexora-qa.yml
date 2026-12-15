@@ -20,6 +20,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Match Render Node.js runtime for dependency audit
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Audit production dependencies
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit
+          npm audit --json > /tmp/nexora-npm-audit.json || true
+          node --input-type=commonjs -e 'const r=require("/tmp/nexora-npm-audit.json"); console.log("Production dependency audit:", JSON.stringify(r.metadata?.vulnerabilities || {})); for (const [name,v] of Object.entries(r.vulnerabilities || {})) console.log(JSON.stringify({name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable,via:v.via}));'
+      - name: Restore Node.js 22 for project checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Check server and voice JavaScript syntax
         run: node --check server.js && node --check voice-conversation.js && node --check scripts/qa-static.js
       - name: Run NEXORA static QA
