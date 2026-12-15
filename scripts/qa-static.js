@@ -25,6 +25,7 @@ const communityHardeningMigration = read("supabase/migrations/202612150002_nexor
 const communityFunction = read("supabase/functions/nexora-community-pulse/index.ts");
 const communityFeedMigration = read("supabase/migrations/202612150003_nexora_global_feed_comments_ratings.sql");
 const communityCleanupMigration = read("supabase/migrations/202612150004_nexora_community_account_cleanup.sql");
+const communityIndexesMigration = read("supabase/migrations/20261215230500_nexora_community_foreign_key_indexes.sql");
 const communityFeedFunction = read("supabase/functions/nexora-community/index.ts");
 const i18n = read("nexora-i18n.js");
 const accessibility = read("nexora-accessibility.js");
@@ -268,6 +269,8 @@ check("El posicionamiento principal de NEXORA se centra en comprender, aplicar y
 try { new vm.Script(accessibility, { filename: "nexora-accessibility.js" }); check("Sintaxis nexora-accessibility.js", true); } catch (error) { check("Sintaxis nexora-accessibility.js", false, error.message); }
 check("Acceso por teclado al asistente con atajo anunciado", html.includes('aria-keyshortcuts="Alt+Shift+N"') && accessibility.includes('event.altKey&&event.shiftKey&&String(event.key).toLowerCase()==="n"') && accessibility.includes("voiceToggle.click()"));
 check("El atajo no captura escritura ni activa automáticamente el micrófono", accessibility.includes("isEditing(event.target)") && accessibility.includes("voiceModeToggle.focus()") && !accessibility.includes("voiceModeToggle.click()"));
+
+check("Community feed tables have supporting foreign-key indexes", ["nexora_global_comments_user_id_idx","nexora_global_posts_user_id_idx","nexora_global_reports_comment_id_idx","nexora_global_reports_post_id_idx","nexora_global_reports_reporter_id_idx"].every(name=>communityIndexesMigration.includes(name)));
 
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
