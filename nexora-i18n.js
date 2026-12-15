@@ -40,6 +40,14 @@ const addRows3=[
 ["Objetivo:","Objective:","Objetivo:","Objectif:"],["Verifica una constancia","Verify a learning record","Verificar uma declaração","Vérifier une attestation"],
 ["Introduce el código que aparece en el documento. La consulta muestra únicamente información limitada para comprobar el registro.","Enter the code shown on the document. The lookup displays only limited information needed to verify the record.","Digite o código exibido no documento. A consulta mostra apenas informações limitadas para verificar o registro.","Saisissez le code indiqué sur le document. La recherche affiche uniquement les informations limitées nécessaires à la vérification."]
 ];for(const [es,en,pt,fr] of addRows3){dict.en[es]=en;dict.pt[es]=pt;dict.fr[es]=fr;}
+const addRows4=[
+["Lectura guiada activada. Al enfocar un botón, enlace o campo, NEXORA leerá su nombre.","Guided reading is on. When you focus a button, link or field, NEXORA will read its name.","A leitura guiada está ativada. Ao focar um botão, link ou campo, a NEXORA lerá seu nome.","La lecture guidée est activée. Lorsque vous sélectionnez un bouton, un lien ou un champ, NEXORA en lit le nom."],
+["Lectura guiada desactivada.","Guided reading is off.","A leitura guiada está desativada.","La lecture guidée est désactivée."],
+["Lectura guiada activada. Al moverte por los controles, escucharás su nombre.","Guided reading is on. As you move through controls, you will hear their names.","A leitura guiada está ativada. Ao navegar pelos controles, você ouvirá seus nomes.","La lecture guidée est activée. En parcourant les commandes, vous entendrez leur nom."],
+["NEXORA te escucha. Puedes hablar.","NEXORA is listening. You can speak.","A NEXORA está ouvindo. Pode falar.","NEXORA vous écoute. Vous pouvez parler."],
+["No pude reconocer la voz. Puedes escribir tu pregunta.","I couldn't recognize your voice. You can type your question.","Não consegui reconhecer sua voz. Você pode digitar sua pergunta.","Je n’ai pas reconnu votre voix. Vous pouvez saisir votre question."],
+["Puedes continuar hablando. NEXORA te escucha.","You can keep speaking. NEXORA is listening.","Você pode continuar falando. A NEXORA está ouvindo.","Vous pouvez continuer à parler. NEXORA vous écoute."]
+];for(const [es,en,pt,fr] of addRows4){dict.en[es]=en;dict.pt[es]=pt;dict.fr[es]=fr;}
 const extra={
 title:["NEXORA 360","NEXORA 360","NEXORA 360","NEXORA 360"],
 subtitle:["Aprende. Decide. Demuestra.","Learn. Decide. Demonstrate.","Aprenda. Decida. Demonstre.","Apprendre. Décider. Démontrer."],
