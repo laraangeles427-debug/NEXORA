@@ -690,6 +690,31 @@ body{background:var(--nx-black)}
 @media(max-width:650px){.nx360-shell{padding:38px 0 55px}.nx360-grid{grid-template-columns:1fr}.nx360-feature{grid-row:auto}.nx360-wide{grid-column:auto}.nx360-fields{grid-template-columns:1fr}.nx360-opportunity-grid{grid-template-columns:1fr}.nx360-heading h1{font-size:2.9rem}.nx360-orbit{width:58px;height:58px;flex-basis:58px}.nx360-proofline{gap:9px;font-size:.59rem}.nx360-proofline span+span{padding-left:9px}}
 @media(prefers-reduced-motion:reduce){.nx360-opportunity{transition:none}}
 </style>
+
+<style id="nexora-menu-scroll-all-screens">
+/* El menú completo debe poder recorrerse en cualquier tamaño de pantalla. */
+.topbar .navlinks {
+  max-height: calc(100vh - 84px);
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  scrollbar-gutter: stable;
+  align-content: flex-start;
+}
+.topbar .navlinks > * {
+  flex-shrink: 0;
+}
+@media (max-width: 900px) {
+  .topbar .navlinks {
+    max-height: calc(100vh - 76px);
+    max-height: calc(100dvh - 76px);
+  }
+}
+</style>
+
 </head>
 <body class="nexora-intro-active">
 <a class="skip-link" href="#main">Saltar al contenido principal</a>
