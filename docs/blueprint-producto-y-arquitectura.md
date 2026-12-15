@@ -25,7 +25,7 @@ La unidad central del producto es el recorrido de aprendizaje. Simuladores, comu
 - **NEXORA 360:** simulación de microempresa, presupuesto personal, decisiones y escenarios.
 - **Contabilidad:** libro diario, libro mayor, balance de comprobación, ajustes, estados financieros y plan de cuentas didáctico.
 - **Plan de negocio:** propuesta de valor, clientes, mercado, costos, precio, punto de equilibrio, flujo de caja y plan de acción.
-- **Tarjetas Kanban:** Por hacer, En proceso, En revisión y Hecho; tareas con responsable, fecha, prioridad y evidencia.
+- **Kardex de inventario:** registro de productos, entradas y salidas, documentos de respaldo, existencias y valoración mediante costo promedio ponderado móvil. Herramienta didáctica local, no sistema contable oficial.
 - **Límite personal NEXORA 360:** presupuesto máximo configurable, alertas por umbral, categorías, proyección y pausa de decisiones. Herramienta educativa, no cuenta bancaria ni asesoría financiera personalizada.
 
 ### Experiencias complementarias
@@ -52,7 +52,7 @@ Cada pregunta debe registrar área, nivel, objetivo, competencia, tipo, dificult
 
 Separar el monolito actual por capas, preservando el comportamiento existente durante la migración.
 - **Presentación:** componentes, estilos, diseño adaptable, accesibilidad y navegación.
-- **Dominio:** currículo, progresión, evaluaciones, simuladores, libros contables y Kanban.
+- **Dominio:** currículo, progresión, evaluaciones, simuladores, libros contables y Kardex de inventario.
 - **Aplicación:** casos de uso, validación de formularios y coordinación de pantallas.
 - **Datos:** repositorios y contratos de acceso a Supabase.
 - **Servicios:** autenticación, IA, certificados, analítica y notificaciones.
@@ -67,7 +67,7 @@ Separar el monolito actual por capas, preservando el comportamiento existente du
 - src/features/nexora-360: microempresa, presupuesto y límites personales.
 - src/features/accounting: libros y estados didácticos.
 - src/features/business-plan: propuesta y plan de negocio.
-- src/features/kanban: tableros y tareas.
+- src/features/kardex: productos, movimientos, existencias y valoración de inventario.
 - src/features/community: publicaciones, moderación y reportes.
 - src/services: Supabase, OpenAI, certificados y analítica.
 - src/shared: diseño, validadores, utilidades y componentes comunes.
