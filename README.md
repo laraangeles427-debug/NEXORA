@@ -68,7 +68,8 @@ Ejecuta `npm test` para comprobar sintaxis de scripts, destinos de navegación, 
 - `supabase/functions/nexora-verify-certificate/index.ts` y `verificar.html`: verificación pública de constancias con titular enmascarado.
 - `supabase/migrations/`: cambios de esquema y funciones transaccionales.
 - `aula.html` y `clase-finanzas.html`: páginas complementarias de aprendizaje.
-- `voice-conversation.js`: interacción de voz continua cuando es compatible.\n- `nexora-360-professional-tools.js` y `nexora-360-professional-tools.css`: herramientas locales de contabilidad didáctica, plan de negocio, Kanban y límite personal.
+- `voice-conversation.js`: interacción de voz continua cuando es compatible.
+- `nexora-360-professional-tools.js` y `nexora-360-professional-tools.css`: herramientas locales de contabilidad didáctica, plan de negocio, Kanban y límite personal.
 - `sw.js` y `manifest.webmanifest`: comportamiento PWA.
 - `server.js`: API del asistente educativo NEXORA.
 - `package.json`: dependencias del servidor.
