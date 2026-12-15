@@ -264,6 +264,11 @@ check("El cambio de idioma puede regresar a español desde cualquier idioma", i1
 check("La capa multilingüe traduce los resultados del simulador y el contador de tareas", i18n.includes("REVISA LOS DATOS") && i18n.includes("RESULTADO DEL ESCENARIO") && i18n.includes("activities pending"));
 check("El posicionamiento principal de NEXORA se centra en comprender, aplicar y decidir", html.includes("Del conocimiento") && html.includes("a la acción.") && html.includes("COMPRENDER · APLICAR · TOMAR DECISIONES CON CRITERIO"));
 
+
+try { new vm.Script(accessibility, { filename: "nexora-accessibility.js" }); check("Sintaxis nexora-accessibility.js", true); } catch (error) { check("Sintaxis nexora-accessibility.js", false, error.message); }
+check("Acceso por teclado al asistente con atajo anunciado", html.includes('aria-keyshortcuts="Alt+Shift+N"') && accessibility.includes('event.altKey&&event.shiftKey&&String(event.key).toLowerCase()==="n"') && accessibility.includes("voiceToggle.click()"));
+check("El atajo no captura escritura ni activa automáticamente el micrófono", accessibility.includes("isEditing(event.target)") && accessibility.includes("voiceModeToggle.focus()") && !accessibility.includes("voiceModeToggle.click()"));
+
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
   console.log((item.ok ? "PASS" : "FAIL") + " · " + item.name + (item.detail ? " — " + item.detail : ""));
