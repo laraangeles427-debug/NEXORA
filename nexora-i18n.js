@@ -48,6 +48,9 @@ const addRows4=[
 ["No pude reconocer la voz. Puedes escribir tu pregunta.","I couldn't recognize your voice. You can type your question.","Não consegui reconhecer sua voz. Você pode digitar sua pergunta.","Je n’ai pas reconnu votre voix. Vous pouvez saisir votre question."],
 ["Puedes continuar hablando. NEXORA te escucha.","You can keep speaking. NEXORA is listening.","Você pode continuar falando. A NEXORA está ouvindo.","Vous pouvez continuer à parler. NEXORA vous écoute."]
 ];for(const [es,en,pt,fr] of addRows4){dict.en[es]=en;dict.pt[es]=pt;dict.fr[es]=fr;}
+const addRows5=[
+["Abre el panel de conversación para activar el micrófono, hablar con NEXORA y escuchar sus respuestas. También puedes activar la lectura guiada para que NEXORA anuncie los botones, enlaces y campos que selecciones.","Open the conversation panel to enable the microphone, talk to NEXORA and hear its replies. You can also enable guided reading so NEXORA announces the buttons, links and fields you select.","Abra o painel de conversa para ativar o microfone, falar com a NEXORA e ouvir as respostas. Você também pode ativar a leitura guiada para que a NEXORA anuncie os botões, links e campos selecionados.","Ouvrez le panneau de conversation pour activer le microphone, parler avec NEXORA et écouter ses réponses. Vous pouvez aussi activer la lecture guidée pour que NEXORA annonce les boutons, liens et champs sélectionnés."]
+];for(const [es,en,pt,fr] of addRows5){dict.en[es]=en;dict.pt[es]=pt;dict.fr[es]=fr;}
 const extra={
 title:["NEXORA 360","NEXORA 360","NEXORA 360","NEXORA 360"],
 subtitle:["Aprende. Decide. Demuestra.","Learn. Decide. Demonstrate.","Aprenda. Decida. Demonstre.","Apprendre. Décider. Démontrer."],
