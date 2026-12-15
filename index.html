@@ -7,7 +7,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png" type="image/png" sizes="1254x1254">
 <link rel="apple-touch-icon" href="./Logotipo%20tecnol%C3%B3gico%20azul%20y%20blanco.png">
-<meta name="description" content="NEXORA: plataforma educativa inclusiva para aprender educación financiera, contabilidad, tributación, tecnología educativa e inclusión digital.">
+<meta name="description" content="NEXORA es un sitio web educativo que conecta educación financiera, contabilidad, tributación, tecnología educativa e inclusión digital mediante aprendizaje práctico y accesible.">
 <title>NEXORA | Conectando conocimiento</title>
 <style>
 :root{--bg:#030b19;--panel:#08172b;--panel2:#0c2039;--blue:#087dff;--cyan:#00d9f5;--gold:#f4bd42;--white:#f5f8ff;--muted:#b0c0d5;--line:rgba(0,190,255,.25);--scale:1}
@@ -749,9 +749,9 @@ body{background:var(--nx-black)}
   <div class="container nexora-home">
    <div class="nexora-home-copy">
     <div class="home-eyebrow"><span></span> APRENDER · EXPERIMENTAR · CRECER</div>
-    <p class="home-overline">EL FUTURO DEL APRENDIZAJE COMIENZA AQUÍ</p>
-    <h1 class="home-wordmark">NEXORA</h1><p class="home-tagline">Tu conocimiento, <span>sin límites.</span></p>
-    <p class="home-description">Explora nuevas ideas, desarrolla habilidades y convierte lo que aprendes en decisiones que abren oportunidades.</p>
+    <p class="home-overline">APRENDER CON SENTIDO · APLICAR CON CRITERIO</p>
+    <h1 class="home-wordmark">NEXORA</h1><p class="home-tagline">Del conocimiento <span>a la acción.</span></p>
+    <p class="home-description">Aprende conceptos, practica con situaciones cercanas a la realidad y demuestra lo que sabes hacer en educación financiera, contabilidad, tributación, tecnología e inclusión digital.</p>
     <div class="home-actions">
      <button class="btn home-primary" data-go="explorar">Explorar NEXORA <span aria-hidden="true">↗</span></button>
      <button class="btn home-secondary" data-go="explorar">Comenzar ahora</button>
@@ -772,7 +772,7 @@ body{background:var(--nx-black)}
     <span class="brand-visual-caption">NEXORA · CONECTANDO CONOCIMIENTO</span>
    </div>
   </div>
-  <div class="container home-bottomline"><span>UN ESPACIO PARA DESCUBRIR LO QUE ERES CAPAZ DE LOGRAR</span><span class="home-bottomline-dash"></span><span>GUAYAQUIL · ECUADOR</span></div>
+  <div class="container home-bottomline"><span>COMPRENDER · APLICAR · TOMAR DECISIONES CON CRITERIO</span><span class="home-bottomline-dash"></span><span>GUAYAQUIL · ECUADOR</span></div>
  </div>
 </section>
 
@@ -3684,7 +3684,7 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
 (function(){
  const $=id=>document.getElementById(id),taskKey="nexora360_tasks_v1",evidenceKey="nexora360_evidence_v1";
  const safeRead=(key)=>{try{const v=JSON.parse(localStorage.getItem(key));return Array.isArray(v)?v:[]}catch(_){return[]}};
- const money=v=>new Intl.NumberFormat("es-EC",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(v);
+ const money=v=>new Intl.NumberFormat(({es:"es-EC",en:"en-US",pt:"pt-BR",fr:"fr-FR"}[document.documentElement.lang]||"es-EC"),{style:"currency",currency:"USD",maximumFractionDigits:2}).format(v);
  let latest=null;
  const tr={
  es:{title:"NEXORA 360",subtitle:"Aprende. Decide. Demuestra.",lead:"Un espacio donde conectas educación financiera, contabilidad, tributación, tecnología e inclusión digital para resolver situaciones prácticas.",challengeTitle:"Reto de decisiones",challengeDesc:"Gestiona un pequeño negocio simulado. Ajusta precios y costos, calcula el punto de equilibrio y observa el resultado de tus decisiones.",price:"Precio de venta por unidad ($)",units:"Unidades vendidas al mes",variable:"Costo variable por unidad ($)",fixed:"Gastos fijos mensuales ($)",calculate:"Calcular mi escenario",resultLabel:"TU ESCENARIO",resultHint:"Modifica los datos y calcula para descubrir si tu negocio cubre sus costos.",saveEvidence:"Guardar evidencia en mi pasaporte",simDisclaimer:"Simulación educativa simplificada. No incluye impuestos, depreciaciones, inventarios ni otros costos. No sustituye asesoría contable o tributaria.",osTitle:"Mi jornada",osDesc:"Organiza tus actividades de aprendizaje y marca cada avance. Tu lista se guarda en este dispositivo.",passportTitle:"Mi pasaporte de habilidades",passportDesc:"Reúne los retos prácticos que has resuelto y consulta tus evidencias de aprendizaje.",evidenceCount:"evidencias guardadas",emptyPassport:"Aún no tienes evidencias. Completa el reto del laboratorio y guarda tu resultado.",passportNote:"Registro personal local; todavía no es un certificado oficial ni se sincroniza entre dispositivos.",mapTitle:"Mapa de oportunidades verificables",mapDesc:"Conecta lo que estudias con instituciones y recursos reales. NEXORA organiza el acceso; cada entidad conserva su información y sus propios servicios.",mapNote:"Los enlaces llevan a sitios externos. NEXORA no representa ni está afiliada a estas instituciones.",educatorsTitle:"Espacio para educadores",educatorsDesc:"Materiales y rutas de referencia para docentes que quieran integrar educación financiera y cultura tributaria en el aula.",identityTitle:"Aprendizaje con propósito",identityDesc:"Cinco áreas conectadas por una misma meta: comprender el mundo, resolver problemas y usar el conocimiento con responsabilidad."},
