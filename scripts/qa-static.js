@@ -222,6 +222,10 @@ check("Los reportes permiten señalar spam, datos personales, acoso y contenido 
 check("La valoración permite una puntuación por cuenta y calcula un promedio agregado", communityFeedMigration.includes("user_id uuid primary key") && communityFeedFunction.includes('onConflict: "user_id"') && communityFeedFunction.includes("ratingSummary"));
 check("La eliminación de una cuenta elimina sus publicaciones y comentarios asociados", communityCleanupMigration.includes("on delete cascade") && communityFeedMigration.includes("on delete cascade"));
 check("El navegador no contiene claves privadas ni acceso directo a tablas de moderación", !html.includes("SUPABASE_SERVICE_ROLE_KEY") && !html.includes("nexora_global_reports"));
+check("La clasificación repite la consulta si se pulsa actualizar durante una carga", html.includes("refreshQueued=true") && html.includes("setTimeout(loadRanking,0)"));
+check("NEXORA Pulso repite la consulta si se solicita actualizar durante una carga", html.includes("La actualización está en curso") && html.includes("setTimeout(load,0)"));
+check("El feed global repite la consulta si se solicita actualizar durante una carga", html.includes("El feed se está actualizando") && html.includes("setTimeout(load,0)"));
+check("NEXORA Juega tiene acceso visible desde el menú y la guía", html.includes('data-view="play">NEXORA Juega') && html.includes('data-go="play">'));
 check("NEXORA Conecta y la experiencia global fuerzan la actualización del shell PWA reciente", Number(sw.match(/nexora-shell-v(\\d+)/)?.[1] || 0) >= 64);
 
 
