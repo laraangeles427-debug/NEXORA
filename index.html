@@ -1171,13 +1171,22 @@ body{background:var(--nx-black)}
   <article class="nx-circle-card"><span class="nx-circle-number">02 · COLABORA</span><h4>Construyan una solución</h4><p>En equipos, propongan tres acciones para ayudar a un pequeño negocio a organizar sus ingresos, controlar sus gastos y atender sus obligaciones.</p><div class="nx-circle-tags"><span>Trabajo en equipo</span><span>Resolución de problemas</span></div></article>
   <article class="nx-circle-card"><span class="nx-circle-number">03 · COMPARTE</span><h4>Explica para enseñar</h4><p>Elige un concepto que hayas aprendido y explícalo con un ejemplo cotidiano. Si otra persona lo entiende gracias a tu explicación, el conocimiento se multiplica.</p><div class="nx-circle-tags"><span>Comunicación</span><span>Aprendizaje entre pares</span></div></article>
  </div>
+ <section class="nx-community-pulse" aria-labelledby="nxPulseTitle">
+  <div class="nx-pulse-heading"><div><span class="nexora-community-kicker">NEXORA PULSO · PARTICIPACIÓN REAL</span><h4 id="nxPulseTitle">Las ideas de la comunidad toman forma.</h4><p>Responde retos breves y descubre tendencias de aprendizaje entre participantes.</p></div><button class="btn secondary" id="nxPulseRefresh" type="button">Actualizar pulso ↻</button></div>
+  <div id="nxPulseCards" class="nx-pulse-grid" aria-live="polite"></div>
+  <p id="nxPulseStatus" class="nx-circle-status" role="status" aria-live="polite">Inicia sesión para participar. Los resultados se muestran de forma agregada.</p>
+  <p class="nx-pulse-privacy">Un voto por persona y tema. Puedes cambiar tu respuesta. Las respuestas individuales no se muestran; los resultados aparecen cuando hay al menos tres participantes por tema.</p>
+ </section>
  <div class="nx-circle-workspace">
-  <div><span class="nexora-community-kicker">TU MESA DE IDEAS</span><h4>Prepara tu aporte</h4><p>Escribe una respuesta, una propuesta para tu equipo o una explicación que quieras compartir en clase.</p><label for="nxCircleTopic">Tema de trabajo</label><select id="nxCircleTopic"><option value="Finanzas y emprendimiento">Finanzas y emprendimiento</option><option value="Contabilidad">Contabilidad</option><option value="Tributación">Tributación</option><option value="Tecnología educativa">Tecnología educativa</option><option value="Inclusión digital">Inclusión digital</option></select><label for="nxCircleContribution">Tu aporte</label><textarea id="nxCircleContribution" maxlength="1200" rows="5" placeholder="Mi propuesta / explicación / pregunta es..."></textarea><div class="nx-circle-actions"><button class="btn" type="button" id="nxCircleSave">Guardar borrador</button><button class="btn secondary" type="button" id="nxCircleCopy">Copiar aporte</button><button class="btn secondary" type="button" id="nxCircleClear">Limpiar</button></div><p id="nxCircleStatus" class="nx-circle-status" role="status" aria-live="polite">Tu borrador se guarda únicamente en este dispositivo.</p></div>
+  <div><span class="nexora-community-kicker">TU MESA DE IDEAS</span><h4>Tu mesa personal de ideas</h4><p>Prepara una explicación o propuesta para compartir en clase. Este espacio continúa siendo privado y se guarda solo en tu dispositivo.</p><label for="nxCircleTopic">Tema de trabajo</label><select id="nxCircleTopic"><option value="Finanzas y emprendimiento">Finanzas y emprendimiento</option><option value="Contabilidad">Contabilidad</option><option value="Tributación">Tributación</option><option value="Tecnología educativa">Tecnología educativa</option><option value="Inclusión digital">Inclusión digital</option></select><label for="nxCircleContribution">Tu aporte</label><textarea id="nxCircleContribution" maxlength="1200" rows="5" placeholder="Mi propuesta / explicación / pregunta es..."></textarea><div class="nx-circle-actions"><button class="btn" type="button" id="nxCircleSave">Guardar borrador</button><button class="btn secondary" type="button" id="nxCircleCopy">Copiar aporte</button><button class="btn secondary" type="button" id="nxCircleClear">Limpiar</button></div><p id="nxCircleStatus" class="nx-circle-status" role="status" aria-live="polite">Tu borrador se guarda únicamente en este dispositivo. No se publica.</p></div>
   <aside class="nx-circle-guide"><span class="nx-circle-guide-icon">🤝</span><h4>Acuerdos de la comunidad</h4><ol><li>Escucha y respeta opiniones diferentes.</li><li>Explica tus ideas con argumentos y ejemplos.</li><li>No compartas contraseñas, teléfonos, direcciones ni datos privados.</li><li>Evita burlas, insultos y publicaciones que expongan a otras personas.</li><li>En actividades escolares, comparte tus aportes con tu docente o equipo por los canales autorizados.</li></ol><p>La clasificación comunitaria es voluntaria y se activa por separado.</p></aside>
  </div>
- <p class="nx-circle-privacy">Privacidad: los aportes de esta mesa son borradores locales; no se publican ni se envían a otros usuarios. La clasificación existente es el espacio compartido de participación disponible actualmente en NEXORA.</p>
+ <p class="nx-circle-privacy">Privacidad: los aportes escritos en la mesa son borradores locales y no se publican. NEXORA Pulso comparte únicamente conteos agregados; los votos individuales no se muestran.</p>
 </section>
 <style>
+.nx-community-pulse{margin:22px 0;padding:clamp(17px,3vw,26px);border:1px solid rgba(8,200,245,.38);border-radius:20px;background:linear-gradient(135deg,rgba(8,200,245,.09),rgba(6,18,36,.82));box-shadow:0 16px 45px rgba(0,0,0,.18)}
+.nx-pulse-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}.nx-pulse-heading h4{font-size:clamp(1.2rem,2.6vw,1.65rem);margin:6px 0}.nx-pulse-heading p{color:var(--muted);margin:0}.nx-pulse-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}.nx-pulse-card{min-width:0;padding:16px;border:1px solid var(--line);border-radius:15px;background:rgba(3,11,25,.68)}.nx-pulse-card h5{font-size:1rem;margin:0 0 12px}.nx-pulse-options{display:grid;gap:8px}.nx-pulse-option{width:100%;text-align:left;padding:10px 12px;border:1px solid #28445f;border-radius:10px;background:#0a1d33;color:var(--white);cursor:pointer}.nx-pulse-option[aria-pressed="true"]{border-color:var(--cyan);background:rgba(8,200,245,.14);box-shadow:inset 0 0 0 1px rgba(8,200,245,.18)}.nx-pulse-option:disabled{cursor:not-allowed;opacity:.65}.nx-pulse-result{margin-top:12px;display:grid;gap:8px}.nx-pulse-result-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:.78rem}.nx-pulse-result-row strong{font-weight:700}.nx-pulse-result-row span{color:var(--muted);font-variant-numeric:tabular-nums}.nx-pulse-track{grid-column:1/-1;height:7px;border-radius:99px;background:#1b3048;overflow:hidden}.nx-pulse-track>span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#087dff,#08c8f5)}.nx-pulse-lock{color:var(--muted);font-size:.78rem;margin:12px 0 0}.nx-pulse-privacy{font-size:.76rem;color:var(--muted);margin:8px 0 0}.nx-community-pulse button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+@media(max-width:700px){.nx-pulse-grid{grid-template-columns:1fr}.nx-pulse-heading{flex-direction:column}.nx-pulse-heading>.btn{width:100%}}
 .nx-learning-circle{margin:30px 0 12px;padding:clamp(17px,3vw,28px);border:1px solid rgba(8,200,245,.22);border-radius:22px;background:linear-gradient(145deg,rgba(8,200,245,.055),rgba(5,17,34,.72))}
 .nx-circle-hero{display:flex;justify-content:space-between;align-items:center;gap:20px}.nx-circle-hero h3{font-size:clamp(1.45rem,3vw,2rem);margin:7px 0}.nx-circle-hero p{max-width:700px;color:var(--muted)}
 .nx-circle-emblem{flex:0 0 115px;height:115px;display:grid;place-content:center;text-align:center;border:1px solid #08c8f566;border-radius:50%;background:radial-gradient(circle,#12446a,#07172b 70%);color:#26d9ff;font-size:2rem;box-shadow:0 0 35px #08c8f51c}.nx-circle-emblem b{font-size:.55rem;letter-spacing:.17em;color:#d9f7ff}
@@ -3397,6 +3406,78 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
 </script>
 
 <script>
+/* NEXORA PULSO — respuestas agregadas y privadas; sin muro público ni datos personales. */
+(function(){
+ const cards=document.getElementById("nxPulseCards"),status=document.getElementById("nxPulseStatus"),refresh=document.getElementById("nxPulseRefresh");
+ if(!cards||!status||!refresh)return;
+ const prompts=[
+  {id:"cashflow-priority",title:"Un negocio vende, pero no tiene efectivo para pagar sus obligaciones. ¿Qué revisarías primero?",options:[["cash-flow","Su flujo de caja y fechas de cobro/pago"],["sales","El total de ventas del mes"],["inventory","El valor de su inventario"],["profit","La utilidad registrada"]]},
+  {id:"finance-habit",title:"¿Qué hábito ayuda más a tomar decisiones responsables con el dinero?",options:[["record-expenses","Registrar ingresos y gastos"],["save-leftover","Ahorrar solo lo que sobra"],["plan-purchases","Planificar compras y prioridades"],["ignore-balance","Evitar revisar los saldos"]]}
+ ];
+ let busy=false;
+ const auth=()=>({db:window.NEXORA_AUTH_STATE?.client||null,user:window.NEXORA_AUTH_STATE?.user||null});
+ function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
+ function render(votes,results,userVotes){
+  cards.replaceChildren();
+  const signedIn=!!userVotes;
+  for(const prompt of prompts){
+   const card=node("article","nx-pulse-card"),heading=node("h5","",prompt.title),options=node("div","nx-pulse-options");
+   card.append(heading);
+   for(const [key,label] of prompt.options){
+    const button=node("button","nx-pulse-option",label);button.type="button";button.disabled=!signedIn||busy;button.setAttribute("aria-pressed",String(userVotes?.[prompt.id]===key));button.addEventListener("click",()=>vote(prompt.id,key));options.append(button);
+   }
+   card.append(options);
+   const rows=(results||[]).filter(row=>row.prompt_id===prompt.id);
+   const total=rows[0]?.total_votes||0;
+   if(total>=3){
+    const result=node("div","nx-pulse-result");
+    for(const [key,label] of prompt.options){
+     const row=rows.find(item=>item.choice_key===key),count=Number(row?.vote_count||0),percent=Math.round(count/total*100);
+     const line=node("div","nx-pulse-result-row"),name=node("strong","",label),amount=node("span","",percent+"% · "+count);
+     const track=node("div","nx-pulse-track"),bar=node("span");bar.style.width=percent+"%";track.append(bar);line.append(name,amount,track);result.append(line);
+    }
+    result.append(node("p","nx-pulse-lock",total+" respuestas · resultados agregados"));
+    card.append(result);
+   }else card.append(node("p","nx-pulse-lock","Los resultados se habilitan al reunir 3 respuestas."));
+   cards.append(card);
+  }
+ }
+ async function load(){
+  if(busy)return;busy=true;refresh.disabled=true;status.textContent="Actualizando la participación…";
+  const {db,user}=auth();
+  try{
+   if(!db||!user){render([],[],null);status.textContent="Inicia sesión para responder los retos comunitarios. Las respuestas no muestran tu identidad.";return;}
+   const [mine,pulse]=await Promise.all([
+    db.from("nexora_community_votes").select("prompt_id,choice_key").eq("user_id",user.id),
+    db.rpc("nexora_community_pulse",{p_prompt_ids:prompts.map(item=>item.id)})
+   ]);
+   if(mine.error)throw mine.error;
+   if(pulse.error)throw pulse.error;
+   const own=Object.fromEntries((mine.data||[]).map(row=>[row.prompt_id,row.choice_key]));
+   render(mine.data||[],pulse.data||[],own);
+   status.textContent="Participación lista. Puedes elegir una respuesta o cambiar la que ya diste.";
+  }catch(error){
+   render([],[],null);status.textContent="No se pudo cargar NEXORA Pulso. Comprueba tu sesión e inténtalo nuevamente.";console.error("NEXORA Pulso",error);
+  }finally{busy=false;refresh.disabled=false;cards.querySelectorAll("button").forEach(button=>button.disabled=!auth().user);}
+ }
+ async function vote(promptId,choiceKey){
+  if(busy)return;
+  const {db,user}=auth();
+  if(!db||!user){status.textContent="Inicia sesión para participar.";return;}
+  busy=true;refresh.disabled=true;status.textContent="Guardando tu respuesta…";
+  try{
+   const {error}=await db.from("nexora_community_votes").upsert({user_id:user.id,prompt_id:promptId,choice_key:choiceKey,updated_at:new Date().toISOString()},{onConflict:"user_id,prompt_id"});
+   if(error)throw error;
+   status.textContent="¡Respuesta registrada! Actualizando el pulso colectivo…";
+  }catch(error){
+   status.textContent="No se pudo guardar tu respuesta. No se ha modificado tu progreso de aprendizaje.";console.error("NEXORA Pulso vote",error);
+  }finally{busy=false;refresh.disabled=false;await load();}
+ }
+ refresh.addEventListener("click",load);
+ document.querySelectorAll('[data-view="comunidad"]').forEach(link=>link.addEventListener("click",()=>{load();}));
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&document.getElementById("view-comunidad")?.classList.contains("active"))load();});
+})();
+
 /* NEXORA LAB — cada misión abre su propia experiencia, sin cambiar de vista */
 (function(){
  const lab=document.getElementById("view-laboratorio");
