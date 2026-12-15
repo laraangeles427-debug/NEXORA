@@ -19,7 +19,7 @@
     try { localStorage.setItem(prefix + key, JSON.stringify(value)); return true; }
     catch (_) { return false; }
   };
-  const money = value => new Intl.NumberFormat("es-EC", { style: "currency", currency: "USD" }).format(Number(value) || 0);
+  const money = value => new Intl.NumberFormat("es-EC", { style: "currency", currency: "USD" }).format(Number(value) || 0);\n  const localDate = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,"0"), String(d.getDate()).padStart(2,"0")].join("-"); };\n  const localMonth = () => localDate().slice(0,7);
   const el = (tag, cls, text) => {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -73,7 +73,7 @@
   // 01 · Libro diario y vista resumida del mayor.
   const journal = card("07", "CONTABILIDAD", "Libro diario y mayor", "Registra asientos sencillos de doble partida. Cada operación debe mantener iguales el debe y el haber.");
   const jForm = el("form", "nx360-pro-form");
-  const jDate = field("Fecha", "nx360JDate", "date", { value: new Date().toISOString().slice(0, 10) });
+  const jDate = field("Fecha", "nx360JDate", "date", { value: localDate() });
   const jDesc = field("Descripción de la operación", "nx360JDesc", "text", { maxLength: 120, placeholder: "Ej. Aporte inicial de capital" });
   const jDebit = field("Cuenta que recibe el debe", "nx360JDebit", "text", { maxLength: 70, placeholder: "Ej. Caja" });
   const jCredit = field("Cuenta que recibe el haber", "nx360JCredit", "text", { maxLength: 70, placeholder: "Ej. Capital" });
@@ -214,7 +214,7 @@
   // 04 · Límite personal de gastos.
   const limit = card("10", "EDUCACIÓN FINANCIERA", "Mi límite personal", "Define un máximo mensual y registra gastos para observar cuánto presupuesto queda disponible.");
   const lForm=el("form","nx360-pro-form nx360-pro-limit-form");
-  const lMonth=field("Mes de control","nx360LMonth","month",{value:new Date().toISOString().slice(0,7)});
+  const lMonth=field("Mes de control","nx360LMonth","month",{value:localMonth()});
   const lLimit=field("Límite mensual ($)","nx360LLimit","number",{min:0.01,step:0.01,value:"100"});
   const lCategory=field("Categoría","nx360LCategory","select",{options:[["alimentacion","Alimentación"],["transporte","Transporte"],["estudio","Estudio"],["hogar","Hogar"],["ocio","Ocio"],["otro","Otro"]]});
   const lDesc=field("Descripción","nx360LDesc","text",{maxLength:100,placeholder:"Ej. Materiales escolares"});
@@ -242,7 +242,7 @@
   }
   lMonth.input.addEventListener("change",renderLimit);
   lLimit.input.addEventListener("change",()=>{const month=lMonth.input.value,record=limits[month]||{expenses:[]};record.limit=Number(lLimit.input.value);limits[month]=record;write("limits",limits);renderLimit()});
-  lForm.addEventListener("submit",event=>{event.preventDefault();if(!lForm.reportValidity())return;const month=lMonth.input.value,amount=Number(lAmount.input.value);if(!Number.isFinite(amount)||amount<=0){lStatus.textContent="Ingresa un importe válido.";return}const record=limits[month]||{limit:Number(lLimit.input.value),expenses:[]};record.limit=Number(lLimit.input.value);record.expenses.push({date:new Date().toISOString().slice(0,10),description:lDesc.input.value.trim(),categoryLabel:lCategory.input.selectedOptions[0].textContent,amount:Number(amount.toFixed(2))});limits[month]=record;if(!write("limits",limits)){lStatus.textContent="No se pudo guardar el gasto.";return}lDesc.input.value="";lAmount.input.value="";renderLimit()});
+  lForm.addEventListener("submit",event=>{event.preventDefault();if(!lForm.reportValidity())return;const month=lMonth.input.value,amount=Number(lAmount.input.value);if(!Number.isFinite(amount)||amount<=0){lStatus.textContent="Ingresa un importe válido.";return}const record=limits[month]||{limit:Number(lLimit.input.value),expenses:[]};record.limit=Number(lLimit.input.value);record.expenses.push({date:localDate(),description:lDesc.input.value.trim(),categoryLabel:lCategory.input.selectedOptions[0].textContent,amount:Number(amount.toFixed(2))});limits[month]=record;if(!write("limits",limits)){lStatus.textContent="No se pudo guardar el gasto.";return}lDesc.input.value="";lAmount.input.value="";renderLimit()});
   limit.append(lForm,lSummary,lList,lStatus,el("p","nx360-pro-note","Herramienta educativa de organización personal. No se conecta a cuentas bancarias, no bloquea compras y no ofrece asesoría financiera."));
 
   section.append(journal,business,kanban,limit);
