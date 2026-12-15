@@ -195,7 +195,7 @@ check("La participación exige el aviso de privacidad v3 vigente", communityFunc
 check("La interfaz de Comunidad ofrece dos retos colaborativos con opciones cerradas", html.includes("cashflow-priority") && html.includes("finance-habit") && html.includes("nxPulseCards"));
 check("Cada participante puede cambiar su voto y consultar el pulso agregado", html.includes('upsert({user_id:user.id,prompt_id:promptId,choice_key:choiceKey') && html.includes('functions.invoke("nexora-community-pulse"') && html.includes("los resultados aparecen cuando hay al menos tres participantes por tema"));
 check("NEXORA conserva la mesa de ideas como borrador privado local", html.includes("nexora_community_draft_v1") && html.includes("Tu mesa personal de ideas") && html.includes("los votos individuales no se muestran"));
-check("La nueva experiencia de comunidad fuerza la actualización del shell PWA", sw.includes("nexora-shell-v59") && !sw.includes("nexora-shell-v58"));
+check("La nueva integración autenticada de Comunidad fuerza la actualización del shell PWA", sw.includes("nexora-shell-v60") && !sw.includes("nexora-shell-v59"));
 
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
