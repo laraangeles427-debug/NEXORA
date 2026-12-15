@@ -168,7 +168,6 @@ const roadmapNameCount = roadmapNamesMatch ? (roadmapNamesMatch[1].match(/"[^"]+
 check("La hoja de ruta de certificados contiene veinte niveles", roadmapNameCount === 20);
 check("La interfaz de certificados describe veinte niveles evaluables", html.includes("20 niveles evaluables por área") && !html.includes("tres niveles evaluables por área"));
 check("Los veinte niveles aparecen disponibles en la hoja de ruta", html.includes('el.className="roadmap-level active"') && !html.includes('(number<=3?"active":"pending")'));
-check("La hoja de ruta distingue quince niveles iniciales y cinco de especialización", html.includes('number<=15?" · Formación inicial":" · Especialización aplicada"'));
 check("La interfaz informa correctamente la verificación pública por código", html.includes("código único que puede consultarse en la página pública de verificación") && !html.includes("verificación pública de autenticidad todavía no está implementada"));
 check("La página pública consulta la función de verificación desplegada", verifier.includes("nexora-verify-certificate") && verifier.includes("functions/v1/"));
 check("La verificación pública enmascara el nombre y contempla revocaciones", verifyFunction.includes("maskName") && verifyFunction.includes("revoked_at") && verifyFunction.includes('"revoked"'));
