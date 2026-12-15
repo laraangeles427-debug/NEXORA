@@ -78,6 +78,14 @@ Ejecuta `npm test` para comprobar sintaxis de scripts, destinos de navegación, 
 - Fuente: https://opengameart.org/content/virtual-rush
 - Los efectos breves de interacción se sintetizan localmente y se activan junto con el modo de música.
 
+## NEXORA Conecta
+
+- **Feed global:** publicaciones por área sobre educación financiera, contabilidad, tributación, emprendimiento, tecnología educativa e inclusión digital. El feed inicia con contenidos editoriales del equipo NEXORA.
+- **Participación:** usuarios autenticados pueden enviar publicaciones y comentarios. El contenido de estudiantes queda pendiente de revisión antes de hacerse visible; los autores reciben un alias seudónimo y no se muestra su correo.
+- **Reportes y convivencia:** se pueden reportar publicaciones o comentarios por spam, datos personales, acoso, contenido inapropiado, información posiblemente engañosa u otros motivos. Se aplican límites de envío y controles básicos para evitar publicar datos de contacto.
+- **Valoración:** cada cuenta puede registrar una calificación de 1 a 5 estrellas. El promedio es agregado; las opiniones escritas quedan privadas y pendientes de revisión.
+- **Privacidad y alcance:** para participar se exige sesión, aviso de privacidad v3 vigente y confirmación de autorización. La moderación de contenido pendiente se gestiona desde el entorno administrativo de Supabase; todavía no existe un panel de moderación dentro del sitio. Los filtros automáticos no sustituyen la revisión humana.
+
 ## Publicación
 
 La interfaz se publica mediante GitHub Pages desde la rama principal. El servidor del asistente se gestiona por separado y necesita su propio despliegue y comprobaciones de salud.
