@@ -33,7 +33,7 @@ try {
   vm.runInNewContext(professionalCurriculum, curriculumContext, { filename: "curriculum-profesional-2026.js" });
   const baseRoutes = curriculumContext.window.NEXORA_CURRICULA_2026 || {};
   const specialistRoutes = curriculumContext.window.NEXORA_PROFESSIONAL_CURRICULA_2026 || {};
-  const expectedBase = { finanzas: 15, contabilidad: 15, tributacion: 15, tecnologia: 15, inclusion: 15 };
+  const expectedBase = { finanzas: 12, contabilidad: 12, tributacion: 12, tecnologia: 15, inclusion: 15 };
   const areas = Object.keys(expectedBase);
   const routeCountsValid = areas.every((area) =>
     Array.isArray(baseRoutes[area]) &&
@@ -43,14 +43,20 @@ try {
     [...baseRoutes[area], ...specialistRoutes[area]].every((item) => Array.isArray(item) && item.length === 6)
   );
   check("Cinco currículos completos con 20 niveles y seis campos por clase", routeCountsValid);
+  const initialLevels = { finanzas: 3, contabilidad: 3, tributacion: 3, tecnologia: 0, inclusion: 0 };
   const uniqueLessonsValid = areas.every((area) => {
     const lessons = [...(baseRoutes[area] || []), ...(specialistRoutes[area] || [])];
     const titles = lessons.map((item) => String(item?.[0] || "").trim().toLocaleLowerCase("es"));
     const fullLessons = lessons.map((item) => JSON.stringify(item));
-    return titles.length === 20 && titles.every(Boolean) &&
-      new Set(titles).size === 20 && new Set(fullLessons).size === 20;
+    return lessons.length + initialLevels[area] === 20 &&
+      titles.every(Boolean) && new Set(titles).size === lessons.length &&
+      new Set(fullLessons).size === lessons.length;
   });
-  check("Veinte lecciones distintas por área, sin títulos ni contenidos idénticos", uniqueLessonsValid);
+  check("Cada ruta suma 20 niveles efectivos sin títulos ni lecciones idénticas", uniqueLessonsValid);
+  check("Integración de niveles iniciales y especialización según el diseño de cada área",
+    html.includes('const offset=(area==="tecnologia"||area==="inclusion")?0:3;') &&
+    html.includes("professionalCurricula[area]") &&
+    html.includes("NEXORA_PROFESSIONAL_CURRICULA_2026"));
 } catch (error) {
   check("Cinco currículos completos con 20 niveles y seis campos por clase", false, error.message);
 }
