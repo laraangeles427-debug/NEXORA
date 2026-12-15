@@ -162,6 +162,21 @@ check("NEXORA Lab identifica correctamente la hoja de ruta", html.includes("NEXO
 check("Las experiencias futuras no se presentan como funciones activas", html.includes("Se mostrarán aquí cuando estén listas para utilizarse.") && html.includes("EN DESARROLLO") && html.includes("EN PLANIFICACIÓN"));
 check("El Lab evita duplicar las misiones de presupuesto y tributación", !html.includes("MISIÓN 04 · EDUCACIÓN FINANCIERA</span><h3>Mi presupuesto</h3>") && !html.includes("MISIÓN 05 · TRIBUTACIÓN</span><h3>Desafío tributario</h3>"));
 
+
+const roadmapNamesMatch = html.match(/const roadmapNames=\[([^\]]+)\];/);
+const roadmapNameCount = roadmapNamesMatch ? (roadmapNamesMatch[1].match(/"[^"]+"/g) || []).length : 0;
+check("La hoja de ruta de certificados contiene veinte niveles", roadmapNameCount === 20);
+check("La interfaz de certificados describe veinte niveles evaluables", html.includes("20 niveles evaluables por área") && !html.includes("tres niveles evaluables por área"));
+check("Los veinte niveles aparecen disponibles en la hoja de ruta", html.includes('el.className="roadmap-level active"') && !html.includes('(number<=3?"active":"pending")'));
+check("La hoja de ruta distingue quince niveles iniciales y cinco de especialización", html.includes('number<=15?" · Formación inicial":" · Especialización aplicada"'));
+check("La interfaz informa correctamente la verificación pública por código", html.includes("código único que puede consultarse en la página pública de verificación") && !html.includes("verificación pública de autenticidad todavía no está implementada"));
+check("La página pública consulta la función de verificación desplegada", verifier.includes("nexora-verify-certificate") && verifier.includes("functions/v1/"));
+check("La verificación pública enmascara el nombre y contempla revocaciones", verifyFunction.includes("maskName") && verifyFunction.includes("revoked_at") && verifyFunction.includes('"revoked"'));
+check("La emisión de constancias exige un intento aprobado con al menos 70 por ciento", assessment.includes('.eq("passed", true)') && assessment.includes("Number(bestAttempt.percent) < 70"));
+check("Las distinciones de área e integral exigen la ruta completa de veinte y cien niveles", assessment.includes('Array.from({ length: 17 }') && assessment.includes('areas.flatMap(item => routeLevels.map') && html.includes("100 niveles de las cinco áreas"));
+check("La clasificación se puede consultar sin aceptar aparecer en ella", html.includes("Cualquier cuenta autenticada puede consultar la liga") && !html.includes('if(!opt.checked){setStatus("Activa la casilla si deseas aparecer. Es opcional.");table.replaceChildren();return;}') && html.includes('.eq("opted_in",true)'));
+check("La clasificación publica alias y métricas, no correos electrónicos", html.includes('select("user_id,display_name,xp,level,streak,badges")') && html.includes("Tu alias, nivel, racha e insignias son visibles solo si decides participar"));
+
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
   console.log((item.ok ? "PASS" : "FAIL") + " · " + item.name + (item.detail ? " — " + item.detail : ""));
