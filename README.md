@@ -86,6 +86,15 @@ Ejecuta `npm test` para comprobar sintaxis de scripts, destinos de navegación, 
 - **Valoración:** cada cuenta puede registrar una calificación de 1 a 5 estrellas. El promedio es agregado; las opiniones escritas quedan privadas y pendientes de revisión.
 - **Privacidad y alcance:** para participar se exige sesión, aviso de privacidad v3 vigente y confirmación de autorización. La moderación de contenido pendiente se gestiona desde el entorno administrativo de Supabase; todavía no existe un panel de moderación dentro del sitio. Los filtros automáticos no sustituyen la revisión humana.
 
+## Experiencia global, idiomas y accesibilidad — revisión 16-12-2026
+
+- **Idiomas de interfaz:** español, inglés, portugués y francés. La preferencia se conserva en el dispositivo y el selector cambia los textos de interfaz que cuentan con traducción revisada, incluidos navegación, herramientas principales, NEXORA 360 y controles de accesibilidad.
+- **Alcance de traducción:** los textos de interfaz y las descripciones seleccionadas están traducidos; los 100 niveles del currículo, bancos de preguntas y algunos textos dinámicos de módulos aún conservan su idioma original en español. No se presenta el sitio completo como traducido hasta terminar la revisión pedagógica de esos materiales.
+- **Lectura guiada de controles:** opción voluntaria que lee en voz alta nombres accesibles al enfocar controles y anuncia mensajes de estado después de acciones. Utiliza las voces disponibles en el navegador/dispositivo y se adapta al idioma seleccionado. No sustituye un lector de pantalla ni una auditoría WCAG.
+- **Conversación por voz:** el idioma de reconocimiento y síntesis se adapta a español, inglés, portugués o francés cuando el navegador ofrece soporte. La disponibilidad depende del navegador, sistema operativo, conexión y permisos del micrófono.
+- **Continuidad sin IA:** si el servicio de IA no responde, NEXORA ofrece una guía local educativa sobre conceptos básicos de activos, pasivos, presupuesto, IVA, asientos contables, punto de equilibrio y seguridad digital. Esta guía no es un modelo de IA ni reemplaza las clases completas o asesoría profesional.
+- **Modo sin conexión:** la caché PWA incluye la capa de idiomas y accesibilidad. Las aulas y recursos ya almacenados pueden seguir disponibles; autenticación, sincronización, comunidad y asistente remoto necesitan internet.
+
 ## Publicación
 
 La interfaz se publica mediante GitHub Pages desde la rama principal. El servidor del asistente se gestiona por separado y necesita su propio despliegue y comprobaciones de salud.
