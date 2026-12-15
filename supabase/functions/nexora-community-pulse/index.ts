@@ -1,5 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
+// Deploy this function with verify_jwt=true; the handler also resolves the user from the bearer token.
+
 const allowedOrigins = new Set(["https://laraangeles427-debug.github.io"]);
 const optionsByPrompt: Record<string, string[]> = {
   "cashflow-priority": ["cash-flow", "sales", "inventory", "profit"],
