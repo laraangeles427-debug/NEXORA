@@ -65,7 +65,7 @@ self.addEventListener("fetch", event => {
       }).catch(() => {
         if (request.destination === "image") return caches.match("./nexora-app-icon.svg");
         if (request.destination === "style" || request.destination === "script" || request.destination === "font") return Response.error();
-        return caches.match("./index.html");
+        return Response.error();
       });
     })
   );
