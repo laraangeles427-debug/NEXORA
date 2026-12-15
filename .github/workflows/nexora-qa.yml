@@ -27,7 +27,7 @@ jobs:
       - name: Audit production dependencies
         run: |
           node --version && npm --version
-          npm install --package-lock-only --ignore-scripts --no-audit
+          npm install --ignore-scripts --no-audit
           npm audit --json > /tmp/nexora-npm-audit.json || true
           node --input-type=commonjs -e 'const r=require("/tmp/nexora-npm-audit.json"); console.log("Production dependency audit:", JSON.stringify(r.metadata?.vulnerabilities || {})); for (const [name,v] of Object.entries(r.vulnerabilities || {})) console.log(JSON.stringify({name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable,via:v.via}));'
       - name: Restore Node.js 22 for project checks
