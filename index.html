@@ -773,14 +773,26 @@ body{background:var(--nx-black)}
      <div class="nx-fair-copy"><strong>NEXORA · NOS VEMOS EN LA FERIA</strong><p>Explora cinco áreas, prueba experiencias interactivas y descubre cómo el conocimiento se convierte en acción.</p></div>
      <button class="nx-fair-cta" type="button" data-go="explorar">Descubrir ↗</button>
     </aside>
-<section class="home-discovery" aria-labelledby="homeDiscoveryTitle" style="margin-top:24px;padding:18px;border:1px solid rgba(8,200,245,.35);border-radius:16px;background:rgba(6,18,37,.72);text-align:left">
-<h2 id="homeDiscoveryTitle" style="font-size:1.2rem;margin:0 0 8px;color:#f5f8ff">¿Qué quieres aprender hoy?</h2>
-<p style="margin:0 0 12px;color:#b0c0d5">Escribe un tema y descubre por qué área de NEXORA puedes comenzar.</p>
+<div class="home-discovery-entry" style="margin-top:18px;text-align:left">
+<button id="homeDiscoveryToggle" class="home-search-toggle" type="button" aria-expanded="false" aria-controls="homeDiscoveryPanel" aria-label="Abrir buscador de NEXORA" title="Buscar en NEXORA" style="display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(8,200,245,.42);border-radius:50%;background:rgba(6,18,37,.76);color:#08c8f5;cursor:pointer;font-size:1.35rem;box-shadow:0 0 18px rgba(8,200,245,.08)">
+<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+</button>
+<section id="homeDiscoveryPanel" class="home-discovery" aria-labelledby="homeDiscoveryTitle" hidden style="margin-top:14px;padding:18px;border:1px solid rgba(8,200,245,.28);border-radius:16px;background:rgba(6,18,37,.78);text-align:left">
+<h2 id="homeDiscoveryTitle" style="font-size:1.2rem;margin:0 0 5px;color:#f5f8ff">Aprende, explora y avanza.</h2>
+<h3 style="font-size:.88rem;font-weight:600;letter-spacing:.04em;margin:0 0 12px;color:#08c8f5">Explora nuestras áreas</h3>
+<div class="home-discovery-areas" aria-label="Cinco áreas de aprendizaje de NEXORA" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:14px">
+<button type="button" data-home-topic="finanzas" style="padding:10px 11px;text-align:left;border:1px solid rgba(8,200,245,.2);border-radius:10px;background:#091a30;color:#f5f8ff;cursor:pointer">Educación Financiera <span aria-hidden="true" style="color:#08c8f5">↗</span></button>
+<button type="button" data-home-topic="contabilidad" style="padding:10px 11px;text-align:left;border:1px solid rgba(8,200,245,.2);border-radius:10px;background:#091a30;color:#f5f8ff;cursor:pointer">Contabilidad <span aria-hidden="true" style="color:#08c8f5">↗</span></button>
+<button type="button" data-home-topic="tributacion" style="padding:10px 11px;text-align:left;border:1px solid rgba(8,200,245,.2);border-radius:10px;background:#091a30;color:#f5f8ff;cursor:pointer">Tributación <span aria-hidden="true" style="color:#08c8f5">↗</span></button>
+<button type="button" data-home-topic="tecnologia" style="padding:10px 11px;text-align:left;border:1px solid rgba(8,200,245,.2);border-radius:10px;background:#091a30;color:#f5f8ff;cursor:pointer">Tecnología Educativa <span aria-hidden="true" style="color:#08c8f5">↗</span></button>
+<button type="button" data-home-topic="inclusion" style="padding:10px 11px;text-align:left;border:1px solid rgba(8,200,245,.2);border-radius:10px;background:#091a30;color:#f5f8ff;cursor:pointer">Inclusión Digital <span aria-hidden="true" style="color:#08c8f5">↗</span></button>
+</div>
+<p style="margin:0 0 9px;color:#b0c0d5;font-size:.9rem">Busca un tema y descubre dónde puedes aprenderlo.</p>
 <form id="homeDiscoveryForm" style="display:flex;gap:8px;flex-wrap:wrap">
 <label for="homeDiscoveryInput" class="skip-link">Tema que quieres aprender</label>
 <input id="homeDiscoveryInput" type="text" placeholder="Ej. organizar mi presupuesto" required style="flex:1;min-width:180px;padding:11px;border-radius:9px;border:1px solid rgba(8,200,245,.35);background:#030b19;color:#f5f8ff">
-<button class="btn home-primary" type="submit">Encontrar área ↗</button></form>
-<p id="homeDiscoveryResult" role="status" aria-live="polite" style="margin:12px 0 0;color:#08c8f5"></p></section>
+<button class="btn home-primary" type="submit">Buscar ↗</button></form>
+<p id="homeDiscoveryResult" role="status" aria-live="polite" style="margin:12px 0 0;color:#08c8f5"></p></section></div>
    </div>
    <div class="nexora-brand-visual" aria-label="Logotipo oficial de NEXORA">
     <div class="brand-visual-glow" aria-hidden="true"></div>
@@ -3627,6 +3639,26 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
 
 <script>
 (function(){
+ const toggle=document.getElementById("homeDiscoveryToggle");
+ const panel=document.getElementById("homeDiscoveryPanel");
+ if(toggle && panel && !toggle.dataset.bound){
+  toggle.dataset.bound="1";
+  toggle.addEventListener("click",function(){
+   const opening=panel.hidden;
+   panel.hidden=!opening;
+   toggle.setAttribute("aria-expanded",String(opening));
+   toggle.setAttribute("aria-label",opening?"Cerrar buscador de NEXORA":"Abrir buscador de NEXORA");
+   if(opening)document.getElementById("homeDiscoveryInput")?.focus({preventScroll:true});
+  });
+  panel.addEventListener("click",function(event){
+   const area=event.target.closest("[data-home-topic]");
+   if(!area)return;
+   const key=area.dataset.homeTopic;
+   const target=document.querySelector('#view-explorar [data-topic-entry="'+key+'"]');
+   if(target)target.click();
+   else if(key==="tecnologia"||key==="inclusion")document.querySelector('[data-go="'+key+'"]')?.click();
+  });
+ }
  const form=document.getElementById("homeDiscoveryForm");
  if(!form || form.dataset.bound)return;
  form.dataset.bound="1";
@@ -3655,7 +3687,7 @@ body:not(.nexora-intro-active) .nexora-intro{display:none}
   const desc=document.createElement("p");desc.textContent=data[1];desc.style.cssText="margin:0 0 12px;color:#d4deeb";
   const button=document.createElement("button");button.type="button";button.className="btn home-primary";button.textContent="Entrar a "+data[0]+" ↗";
   button.addEventListener("click",function(){
-   const target=document.querySelector('[data-topic-entry="'+key+'"]');
+   const target=document.querySelector('#view-explorar [data-topic-entry="'+key+'"]');
    if(target)target.click();
    else if(key==="tecnologia"||key==="inclusion"){const viewButton=document.querySelector('[data-go="'+key+'"]');if(viewButton)viewButton.click();}
   });
