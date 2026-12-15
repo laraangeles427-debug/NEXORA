@@ -196,13 +196,13 @@ check("La participación exige el aviso de privacidad v3 vigente", communityFunc
 check("La interfaz de Comunidad ofrece dos retos colaborativos con opciones cerradas", html.includes("cashflow-priority") && html.includes("finance-habit") && html.includes("nxPulseCards"));
 check("Cada participante puede cambiar su voto y consultar el pulso agregado", html.includes('upsert({user_id:user.id,prompt_id:promptId,choice_key:choiceKey') && html.includes('functions.invoke("nexora-community-pulse"') && html.includes("los resultados aparecen cuando hay al menos tres participantes por tema"));
 check("NEXORA conserva la mesa de ideas como borrador privado local", html.includes("nexora_community_draft_v1") && html.includes("Tu mesa personal de ideas") && html.includes("los votos individuales no se muestran"));
-check("La integración de Comunidad fuerza una versión reciente del shell PWA", Number(sw.match(/nexora-shell-v(\\d+)/)?.[1] || 0) >= 61);
+check("La integración de Comunidad fuerza una versión reciente del shell PWA", Number(sw.match(/nexora-shell-v(\d+)/)?.[1] || 0) >= 61);
 check("NEXORA 360 está integrada en la navegación y en el enrutador", html.includes('data-view="nexora360"') && html.includes('id="view-nexora360"') && html.includes('"nexora360"'));
 check("El laboratorio calcula ingresos, costos, punto de equilibrio y resultado", html.includes("function calculate()") && html.includes("price*units") && html.includes("Math.ceil(fixed/(price-variable))"));
 check("El Student OS guarda tareas locales y permite completarlas", html.includes("nexora360_tasks_v1") && html.includes("nx360TaskForm") && html.includes("tasksRender"));
 check("El pasaporte distingue evidencias locales de certificados oficiales", html.includes("nexora360_evidence_v1") && html.includes("no es un certificado oficial") && html.includes("no se sincroniza entre dispositivos"));
 check("El mapa de oportunidades enlaza a recursos institucionales de Ecuador", html.includes("bce.fin.ec/economiatricolor") && html.includes("sri.gob.ec/educacion-civico-tributaria") && html.includes("educacionfinanciera.superbancos.gob.ec"));
-check("El selector de idioma declara el alcance de la traducción de NEXORA 360", html.includes('id="nxLanguageSelect"') && html.includes('nexora360_language') && html.includes("currículo existente sigue en español"));
+check("El selector de idioma declara el alcance de la traducción de NEXORA 360", html.includes('id="nxLanguageSelect"') && html.includes('value="en"') && html.includes("nexora360_language") && readme.includes("currículo y el resto de las secciones existentes permanecen en español"));
 
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
