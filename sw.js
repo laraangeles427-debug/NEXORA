@@ -1,4 +1,4 @@
-const CACHE_NAME = "nexora-shell-v80";
+const CACHE_NAME = "nexora-shell-v81";
 const APP_SHELL = [
   "./",
   "./index.html",
