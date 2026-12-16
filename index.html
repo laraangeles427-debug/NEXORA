@@ -2199,8 +2199,25 @@ function renderPracticalChallenge(selected,level){
    const resultTitle=document.createElement("strong");resultTitle.textContent=correct?"¡Bien pensado!":"Revisemos la decisión";
    const resultText=document.createElement("p");resultText.textContent=data.feedback;
    feedback.append(resultTitle,resultText);feedback.hidden=false;feedback.classList.remove("quiz-feedback-pop");void feedback.offsetWidth;feedback.classList.add("quiz-feedback-pop");
-   if(correct){if(!lessonCompleted||!practicePassed){feedback.hidden=false;feedback.textContent="Completa primero la clase y la práctica guiada para habilitar este reto.";return;}practicalPassed=true;updateLearningFlowSteps(4);badge.textContent="✓ RETO PRÁCTICO COMPLETADO";section.classList.add("challenge-completed");const inlineResult=document.getElementById("inlineLessonResult");if(inlineResult){inlineResult.hidden=false;inlineResult.textContent="✓ Clase completada · ✓ Práctica completada · ✓ Reto práctico completado. La evaluación de nivel ya está habilitada.";}const examButton=document.getElementById("startLevelExam");if(examButton){examButton.disabled=false;examButton.hidden=false;examButton.textContent="📝 Iniciar evaluación de nivel →";examButton.scrollIntoView({behavior:"smooth",block:"nearest"});}}
-   if(!correct){const retry=document.createElement("button");retry.type="button";retry.className="text-button";retry.textContent="Intentar de nuevo";retry.addEventListener("click",()=>{[...options.children].forEach(el=>{el.disabled=false;el.setAttribute("aria-pressed","false");});feedback.hidden=true;});feedback.appendChild(retry);}
+   const inlineResult=document.getElementById("inlineLessonResult");
+   if(correct){
+    if(!lessonCompleted||!practicePassed){
+     feedback.replaceChildren();feedback.textContent="Este reto se habilita después de completar la clase y aprobar la práctica guiada con al menos 70 %.";
+     if(inlineResult){inlineResult.hidden=false;inlineResult.textContent="Falta completar la clase y la práctica guiada antes de validar el reto.";}
+     return;
+    }
+    practicalPassed=true;updateLearningFlowSteps(4);
+    badge.textContent="✓ RETO PRÁCTICO COMPLETADO";section.classList.add("challenge-completed");
+    if(inlineResult){inlineResult.hidden=false;inlineResult.textContent="✓ Clase completada · ✓ Práctica completada · ✓ Reto práctico completado. Ya puedes iniciar la evaluación de nivel.";}
+    const examButton=document.getElementById("startLevelExam");
+    if(examButton){examButton.disabled=false;examButton.hidden=false;examButton.textContent="📝 Iniciar evaluación de nivel →";examButton.scrollIntoView({behavior:"smooth",block:"nearest"});}
+    feedback.scrollIntoView({behavior:"smooth",block:"nearest"});
+   }else{
+    if(inlineResult){inlineResult.hidden=false;inlineResult.textContent="La práctica guiada está aprobada. Revisa la explicación del reto y vuelve a intentarlo con la opción correcta para habilitar la evaluación.";}
+    const retry=document.createElement("button");retry.type="button";retry.className="text-button";retry.textContent="Volver a elegir una respuesta";
+    retry.addEventListener("click",()=>{[...options.children].forEach(el=>{el.disabled=false;el.setAttribute("aria-pressed","false");});feedback.hidden=true;});
+    feedback.appendChild(retry);feedback.scrollIntoView({behavior:"smooth",block:"nearest"});
+   }
   });
   options.appendChild(button);
  });
