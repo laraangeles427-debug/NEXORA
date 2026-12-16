@@ -297,6 +297,12 @@ check("Cada clase genera un reto de respaldo cuando no existe uno específico", 
 check("El reto solo habilita la evaluación tras seleccionar la respuesta correcta y muestra un acceso visible", html.includes('if(correct){') && html.includes('practicalPassed=true;updateLearningFlowSteps(4);') && html.includes('✓ Clase completada · ✓ Práctica completada · ✓ Reto práctico completado') && html.includes('launchExam.textContent="📝 Iniciar evaluación de nivel →"') && html.includes('examButton.disabled=false;examButton.hidden=false;') && html.includes('if(nexoraExamMode!=="integrative"&&(!lessonCompleted||!practicePassed||!practicalPassed))'));
 check("El reto aplicado se reconstruye al abrir cada clase y reinicia su estado visual", html.includes('mount.replaceChildren();') && html.includes('renderPracticalChallenge(selected,level);') && html.includes('practicalPassed=false;'));
 
+
+check("NEXO reconoce y enruta todas las secciones reales de NEXORA", ["perfil","evaluaciones","laboratorio","comunidad","play","nexora360","cuenta","tecnologia","inclusion"].every(target => voice.includes(target) && server.includes('"'+target+'"')));
+check("NEXO interpreta las cinco áreas y distingue aulas de páginas dedicadas", ["finanzas","contabilidad","tributacion"].every(area => voice.includes(area + ':')) && voice.includes('tecnologia: "tecnologia"') && voice.includes('inclusion: "inclusion"') && server.includes("para Tecnología Educativa e Inclusión Digital abre sus páginas dedicadas"));
+check("NEXO solo inicia evaluaciones cuando la clase habilita el examen", voice.includes('target === "evaluaciones"') && voice.includes('examButton && !examButton.hidden && !examButton.disabled') && voice.includes("completar la explicación, la práctica con al menos 70 % y el reto aplicado"));
+check("NEXO espera confirmación de apertura del examen antes de afirmar que está abierto", voice.includes("await new Promise(resolve") && voice.includes("observer.observe(examPanel"));
+
 const failed = checks.filter((item) => !item.ok);
 for (const item of checks) {
   console.log((item.ok ? "PASS" : "FAIL") + " · " + item.name + (item.detail ? " — " + item.detail : ""));
