@@ -2555,10 +2555,10 @@ function nexoraLocalKnowledgeAnswer(question){
 }
 
 function nexoraExecuteNavigationRequest(raw){
- const normalized=String(raw||"").toLocaleLowerCase("es").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[¿?¡!.,;:]/g," ").replace(/\\s+/g," ").trim();
- const actionPrefix=/^(?:por favor )?(?:abre|abrir|ve a|ir a|quiero ir a|llevame a|muestrame|mostrar|entra a|entrar a|open|go to|show me)\\s+/;
+ const normalized=String(raw||"").toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[¿?¡!.,;:]/g," ").replace(/\s+/g," ").trim();
+ const actionPrefix=/^(?:por favor )?(?:abre|abrir|ve a|ir a|quiero ir a|llevame a|muestrame|mostrar|entra a|entrar a|open|go to|show me)\s+/;
  if(!actionPrefix.test(normalized))return null;
- const target=normalized.replace(actionPrefix,"").replace(/^(?:la|el|las|los)\\s+/,"").trim();
+ const target=normalized.replace(actionPrefix,"").replace(/^(?:la|el|las|los)\s+/,"").trim();
  const areas=[
   {names:["educacion financiera","finanzas","financiera"],selector:'[data-topic-entry="finanzas"]',label:"Educación Financiera"},
   {names:["contabilidad","contable"],selector:'[data-topic-entry="contabilidad"]',label:"Contabilidad"},
