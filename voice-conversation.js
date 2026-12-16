@@ -24,7 +24,18 @@
   let restartTimer = null, lastQuestion = "";
   const storedOn = () => { try { return localStorage.getItem("nexora-voice-mode") === "on"; } catch (_) { return false; } };
 
+  function pauseRecognitionForSpeech() {
+    clearTimeout(restartTimer);
+    if (recognizer && listening) {
+      const current = recognizer;
+      listening = false;
+      try { current.stop(); } catch (_) { try { current.abort(); } catch (_) {} }
+    }
+  }
+
   function say(text, done) {
+    if (active) waitingAnswer = true;
+    pauseRecognitionForSpeech();
     if (!("speechSynthesis" in window) || !window.SpeechSynthesisUtterance) {
       status.textContent = "La voz no está disponible en este navegador.";
       if (done) done();
@@ -165,6 +176,9 @@
       recognizer.onresult = event => {
         const transcript = (event.results?.[0]?.[0]?.transcript || "").trim();
         if (!transcript) return;
+        /* Cierra el reconocimiento ANTES de ejecutar comandos o enviar texto. Así el TTS nunca se escucha a sí mismo. */
+        waitingAnswer = true;
+        pauseRecognitionForSpeech();
         if (handleVoiceCommand(transcript)) return;
         lastQuestion = transcript;
         question.value = transcript;
@@ -264,6 +278,7 @@
   window.NEXORA_VOICE_ANSWER = function(text) {
     if (!active) return;
     waitingAnswer = true;
+    pauseRecognitionForSpeech();
     const clean = cleanForSpeech(text);
     status.textContent = "NEXORA respondió. Puedes continuar la conversación.";
     say(clean, () => {
