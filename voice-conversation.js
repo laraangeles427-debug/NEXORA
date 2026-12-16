@@ -161,7 +161,9 @@
     const areaLabels = {
       finanzas: "Educación Financiera",
       contabilidad: "Contabilidad",
-      tributacion: "Tributación"
+      tributacion: "Tributación",
+      tecnologia: "Tecnología Educativa",
+      inclusion: "Inclusión Digital"
     };
     if (areaLabels[target]) {
       const label = areaLabels[target];
