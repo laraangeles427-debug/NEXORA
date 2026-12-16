@@ -109,8 +109,11 @@ app.post("/api/realtime/session", requireNexoraUser, ipChatLimiter, userChatLimi
         "Adapta las explicaciones al nivel del estudiante, usa ejemplos y comprueba si entendió cuando sea útil. " +
         "La persona puede interrumpirte, corregirte o cambiar de tema: detente y sigue su nueva indicación. " +
         "No inventes leyes, tasas, fechas ni cifras oficiales de Ecuador. No pidas contraseñas, códigos ni datos financieros reales. " +
-        "Cuando la persona solicite abrir una sección o área de NEXORA, utiliza la herramienta navigate_nexora; nunca digas que navegaste si la herramienta no confirmó la acción. " +
-        "Si una sección no está disponible o requiere iniciar sesión, dilo con honestidad. No afirmes que puedes ver la pantalla, archivos o datos que no se te hayan proporcionado.",
+        "La aplicación te enviará el contexto actualizado de la sesión activa: sección visible, área, lección y contenido que está abierto. Usa ese contexto para responder con precisión; no lo confundas con otras cuentas ni inventes información de pantalla. " +
+        "Cuando necesites comprobar qué está abierto o leer el contenido actual, utiliza get_page_context. " +
+        "Cuando la persona solicite abrir una sección, área o nivel, utiliza navigate_nexora; si pide un nivel sin indicar área, consulta primero get_page_context y usa el área activa. " +
+        "Nunca digas que navegaste si la herramienta no confirmó la acción. Respeta los bloqueos de progreso y el inicio de sesión; no los eludas. " +
+        "La sesión y el progreso pertenecen exclusivamente a la cuenta autenticada actual. No solicites ni expongas contraseñas, tokens, datos de perfil ni identificadores privados.",
       audio: {
         input: {
           noise_reduction: { type: "near_field" },
@@ -129,16 +132,26 @@ app.post("/api/realtime/session", requireNexoraUser, ipChatLimiter, userChatLimi
       tools: [{
         type: "function",
         name: "navigate_nexora",
-        description: "Abre una sección o área real de la web NEXORA cuando la persona lo solicite explícitamente.",
+        description: "Abre una sección, área o nivel en la página de la cuenta activa. Para un nivel, usa el área activa obtenida con get_page_context y proporciona level. No puede desbloquear niveles ni saltarse requisitos.",
         parameters: {
           type: "object",
           properties: {
             target: {
               type: "string",
               enum: ["inicio","explorar","historia","guia","aulas","laboratorio","comunidad","accesibilidad","perfil","planes","herramientas","privacidad","finanzas","contabilidad","tributacion","tecnologia","inclusion","disponibilidad","acceso","access","educacion financiera","inclusion digital","tecnologia educativa","mi perfil","mi progreso","herramientas practicas","nexora lab","guia nexora","explorar areas","aulas virtuales","financiera","contable","area contable","parte contable"]
-            }
+            },
+            level: { type: "string", description: "Número o identificador del nivel, por ejemplo 4, nivel 4 o nivel_04. Solo se usa con un área de aprendizaje." }
           },
           required: ["target"],
+          additionalProperties: false
+        }
+      }, {
+        type: "function",
+        name: "get_page_context",
+        description: "Consulta la sección, área, lección y contenido que la persona tiene abiertos ahora mismo en su propia sesión. No devuelve contraseñas ni datos privados de perfil.",
+        parameters: {
+          type: "object",
+          properties: {},
           additionalProperties: false
         }
       }],
