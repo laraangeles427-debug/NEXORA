@@ -250,8 +250,8 @@
     }
     active = true;
     waitingAnswer = false;
-    status.textContent = "Activando NEXORA. El micrófono permanecerá apagado hasta que pulses «Hablar».";
-    const welcome = {es:"Hola, soy NEXORA. El modo de conversación está activado. Puedes hacer tu pregunta después de la señal.",en:"Hello, I am NEXORA. Voice conversation is on. Ask your question after the tone.",pt:"Olá, sou a NEXORA. A conversa por voz está ativada. Faça sua pergunta após o sinal.",fr:"Bonjour, je suis NEXORA. La conversation vocale est activée. Posez votre question après le signal."}[document.documentElement.lang] || "Hola, soy NEXORA. El modo de conversación está activado.";
+    status.textContent = "Activando NEXORA. El micrófono se iniciará automáticamente al terminar la bienvenida.";
+    const welcome = {es:"Hola, soy NEXORA. El modo de conversación está activado. Puedes hablar cuando termine la bienvenida; después te escucharé automáticamente.",en:"Hello, I am NEXORA. Voice conversation is on. Ask your question after the tone.",pt:"Olá, sou a NEXORA. A conversa por voz está ativada. Faça sua pergunta após o sinal.",fr:"Bonjour, je suis NEXORA. La conversation vocale est activée. Posez votre question après le signal."}[document.documentElement.lang] || "Hola, soy NEXORA. El modo de conversación está activado.";
     listen.textContent = "🎙️ Hablar";
     say(welcome, () => {
       waitingAnswer = false;
