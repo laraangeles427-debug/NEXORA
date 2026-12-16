@@ -64,18 +64,19 @@
     waitingAnswer = true;
     say(text, () => {
       waitingAnswer = false;
-      status.textContent = "Respuesta lista. Pulsa «Hablar» cuando quieras continuar.";
-      listen.textContent = "🎙️ Hablar";
+      status.textContent = "NEXORA está lista y te escucha.";
+      listen.textContent = "🎙️ Conversación activa";
     });
   }
 
-  /* Modo pulsar-para-hablar: nunca se reactiva el micrófono por sí solo. */
-  function scheduleListening() {
+  /* Conversación manos libres: se reactiva un único reconocedor cuando termina
+     por completo la voz de NEXORA, con una pausa para evitar captar la cola del audio. */
+  function scheduleListening(delay = 900) {
     clearTimeout(restartTimer);
-    if (active && !waitingAnswer) {
-      status.textContent = "NEXORA está lista. Pulsa «Hablar» para hacer otra pregunta.";
-      listen.textContent = "🎙️ Hablar";
-    }
+    if (!active || waitingAnswer || !Recognition) return;
+    restartTimer = setTimeout(() => {
+      if (active && !waitingAnswer && !window.speechSynthesis?.speaking) startListening();
+    }, delay);
   }
 
   function normalizeCommand(value) {
@@ -253,12 +254,13 @@
     listen.textContent = "🎙️ Hablar";
     say(welcome, () => {
       waitingAnswer = false;
-      status.textContent = "Bienvenida terminada. Pulsa «Hablar» para hacer tu primera pregunta.";
-      listen.textContent = "🎙️ Hablar";
+      status.textContent = "Bienvenida terminada. NEXORA ya te escucha.";
+      listen.textContent = "🎙️ Conversación activa";
+      scheduleListening(700);
     });
   }
 
-  /* El micrófono se activa únicamente con una pulsación explícita. */
+  /* El botón inicia o detiene el modo de conversación manos libres. */
   listen.addEventListener("click", event => {
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -267,13 +269,12 @@
       return;
     }
     if (waitingAnswer) {
-      status.textContent = "Espera a que NEXORA termine de hablar.";
+      status.textContent = "NEXORA está terminando su respuesta.";
       return;
     }
     if (listening) {
-      pauseRecognitionForSpeech();
-      status.textContent = "Escucha pausada. Pulsa «Hablar» cuando quieras continuar.";
-      listen.textContent = "🎙️ Hablar";
+      stopListening();
+      status.textContent = "Conversación pausada.";
       return;
     }
     startListening();
@@ -294,7 +295,7 @@
       try { localStorage.setItem("nexora-voice-mode", "on"); } catch (_) {}
       toggle.textContent = "Desactivar modo de voz";
       toggle.setAttribute("aria-pressed", "true");
-      updateModeStatus("Modo de voz activado. NEXORA hablará sus respuestas; pulsa «Hablar» cada vez que quieras hacer una pregunta.");
+      updateModeStatus("Modo de conversación activado. NEXORA te escuchará automáticamente después de la bienvenida y de cada respuesta.");
       const panel = $("voicePanel");
       if (panel) panel.hidden = false;
       toggle.setAttribute("aria-expanded", "true");
@@ -308,11 +309,12 @@
     waitingAnswer = true;
     pauseRecognitionForSpeech();
     const clean = cleanForSpeech(text);
-    status.textContent = "NEXORA está respondiendo. El micrófono permanece apagado.";
+    status.textContent = "NEXORA está respondiendo. Te escuchará cuando termine.";
     say(clean, () => {
       waitingAnswer = false;
-      status.textContent = "Respuesta terminada. Pulsa «Hablar» para hacer otra pregunta.";
-      listen.textContent = "🎙️ Hablar";
+      status.textContent = "Respuesta terminada. NEXORA vuelve a escucharte.";
+      listen.textContent = "🎙️ Conversación activa";
+      scheduleListening(900);
     });
   };
   ask.addEventListener("click", () => {
@@ -371,13 +373,12 @@
       updateModeStatus("Atajo de teclado activado. NEXORA está iniciando la conversación por voz.");
       startConversation();
     } else {
-      status.textContent = "Pulsa F para iniciar la escucha; el micrófono no se activa automáticamente.";
-      if (!waitingAnswer) startListening();
+      status.textContent = "NEXORA está lista para escucharte.";
+      if (!waitingAnswer && !listening) startListening();
     }
   }, true);
 
-  /* Los clics normales de navegación no deben activar el micrófono.
-     La persona decide cuándo hablar mediante el botón «Hablar». */
+  /* La navegación normal no reinicia la escucha ni crea reconocedores adicionales. */
 
 
   if (!Recognition) {
