@@ -12,6 +12,7 @@
   const modeStatus = $("voiceModeStatus");
   const accessStatus = $("voiceModeAccessStatus");
   const consent = $("nexoraRealtimeConsent");
+  const pulse = $("nexoraVoicePulse");
   const API = "https://nexora-ai-server-in49.onrender.com";
   if (!toggle || !listen || !question || !answer || !status) return;
 
@@ -24,6 +25,11 @@
   let latestTranscript = "";
   let latestAnswer = "";
 
+  const setPulse = (state, label) => {
+    if (!pulse) return;
+    pulse.dataset.state = state;
+    pulse.setAttribute("aria-label", label);
+  };
   const setStatus = message => {
     status.textContent = message;
     if (modeStatus) modeStatus.textContent = message;
@@ -89,15 +95,21 @@
   function handleEvent(event) {
     if (!event || typeof event.type !== "string") return;
     if (event.type === "session.created" || event.type === "session.updated") {
+      setPulse("listening", "NEXO está escuchando");
       setStatus("Conectada. Puedes hablar con NEXORA con naturalidad.");
     } else if (event.type === "input_audio_buffer.speech_started") {
+      setPulse("listening", "NEXO está escuchando");
       setStatus("Te escucho… Puedes interrumpirme cuando quieras.");
     } else if (event.type === "input_audio_buffer.speech_stopped") {
+      setPulse("thinking", "NEXO está procesando tu mensaje");
       setStatus("Estoy entendiendo lo que me dijiste…");
     } else if (event.type === "conversation.item.input_audio_transcription.completed") {
       latestTranscript = event.transcript || "";
       if (latestTranscript) question.value = latestTranscript;
+      setPulse("thinking", "NEXO está preparando una respuesta");
       setStatus("Te entendí. Estoy preparando mi respuesta.");
+    } else if (event.type === "response.created" || event.type === "response.output_audio.delta") {
+      setPulse("speaking", "NEXO está hablando");
     } else if (event.type === "response.output_audio_transcript.delta" || event.type === "response.output_text.delta") {
       latestAnswer += event.delta || "";
       answer.hidden = false;
@@ -108,6 +120,7 @@
         answer.hidden = false;
         answer.textContent = latestAnswer;
       }
+      setPulse("listening", "NEXO está lista para escucharte");
       setStatus("NEXORA está lista para escucharte. Puedes continuar o cambiar de tema.");
     } else if (event.type === "response.function_call_arguments.done") {
       if (event.name !== "navigate_nexora") return;
@@ -123,9 +136,11 @@
         }
       });
       send({ type: "response.create" });
+      setPulse("thinking", "NEXO está realizando una acción");
       setStatus(result.message);
     } else if (event.type === "error") {
       const message = event.error?.message || "Se produjo un error en la conversación de voz.";
+      setPulse("error", "Hay un problema con la conexión de voz");
       setStatus("Problema de voz: " + message);
     }
   }
@@ -142,6 +157,7 @@
       return;
     }
     connecting = true;
+    setPulse("connecting", "NEXO está conectando");
     setButtons(false);
     setStatus("Conectando la conversación de voz segura…");
     try {
@@ -182,6 +198,7 @@
           active = true;
           connecting = false;
           setButtons(true);
+          setPulse("listening", "NEXO está escuchando");
           setStatus("Conectada. Habla con NEXORA; puedes interrumpirla o cambiar de tema.");
         } else if (["failed", "disconnected"].includes(peer.connectionState)) {
           setStatus("La conexión de voz se interrumpió. Puedes volver a iniciarla.");
@@ -192,6 +209,7 @@
         active = true;
         connecting = false;
         setButtons(true);
+        setPulse("speaking", "NEXO está dando la bienvenida");
         setStatus("Conectada. Hola, soy NEXORA. ¿Qué te gustaría conversar hoy?");
         send({ type: "response.create", response: { instructions: "Saluda brevemente en español y pregunta en qué puedo ayudar." } });
       };
@@ -219,6 +237,7 @@
       setStatus("Conexión establecida. Puedes hablar.");
     } catch (error) {
       await stop(false);
+      setPulse("error", "No se pudo conectar la voz");
       setStatus(error?.message || "No se pudo iniciar la conversación de voz.");
     } finally {
       connecting = false;
@@ -241,6 +260,7 @@
       remoteAudio = null;
     }
     setButtons(false);
+    setPulse("idle", "NEXO está en espera");
     if (update) setStatus("Conversación finalizada. Tu micrófono está apagado.");
   }
 
@@ -308,5 +328,6 @@
   });
   if (consent) consent.checked = false;
   setButtons(false);
+  setPulse("idle", "NEXO está en espera");
   setStatus("Activa la conversación y concede permiso para usar el micrófono.");
 })();
