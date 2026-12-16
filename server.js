@@ -89,11 +89,22 @@ const userChatLimiter = rateLimit({
 app.post("/api/chat", requireNexoraUser, ipChatLimiter, userChatLimiter, async (req, res) => {
   try {
     const message = req.body?.message;
+    const suppliedMessages = req.body?.messages;
     if (typeof message !== "string" || !message.trim()) {
       return res.status(400).json({ error: "Escribe una pregunta para NEXORA." });
     }
     if (message.length > 4000) {
       return res.status(400).json({ error: "La pregunta es demasiado larga." });
+    }
+    if (!Array.isArray(suppliedMessages) || suppliedMessages.length > 17) {
+      return res.status(400).json({ error: "El historial de conversación no es válido. Inicia una conversación nueva." });
+    }
+    const validMessages = suppliedMessages.every(item =>
+      item && ["user", "assistant"].includes(item.role) &&
+      typeof item.content === "string" && item.content.trim().length > 0 && item.content.length <= 4000
+    );
+    if (!validMessages || suppliedMessages[suppliedMessages.length - 1]?.role !== "user" || suppliedMessages[suppliedMessages.length - 1]?.content !== message) {
+      return res.status(400).json({ error: "No pude procesar el historial de esta conversación. Inicia una conversación nueva." });
     }
     if (!process.env.OPENAI_API_KEY) {
       return res.status(503).json({ error: "El asistente de IA no está configurado en este momento." });
@@ -101,15 +112,16 @@ app.post("/api/chat", requireNexoraUser, ipChatLimiter, userChatLimiter, async (
     const response = await openai.responses.create({
       model: "gpt-5.4-mini",
       instructions:
-        "Eres NEXORA, un asistente educativo inclusivo. " +
-        "Enseñas educación financiera, contabilidad, tributación, tecnología educativa e inclusión digital. " +
-        "Adapta las explicaciones al nivel del estudiante, usa lenguaje claro y ejemplos didácticos. " +
-        "No inventes leyes, impuestos, tasas, fechas ni cifras oficiales. " +
-        "Cuando una consulta dependa de normas vigentes de Ecuador, señala la fecha de referencia y recomienda contrastar con fuentes oficiales del SRI u organismo competente. " +
+        "Eres NEXORA, una inteligencia conversacional cercana, útil y respetuosa, inspirada en la experiencia de un asistente como ChatGPT, con identidad propia. " +
+        "Conversas de forma natural: responde al saludo, pregunta cuando falte contexto, recuerda y utiliza los mensajes anteriores de esta conversación, sigue el hilo, acepta correcciones y no repitas respuestas mecánicamente. " +
+        "Puedes ayudar con preguntas generales, pero tu especialidad es la educación financiera, contabilidad, tributación, tecnología educativa e inclusión digital. " +
+        "Explica con claridad, adapta la profundidad al nivel de la persona, ofrece ejemplos y pasos cuando ayuden, y evita respuestas excesivamente breves o genéricas. " +
+        "Si el usuario pide una acción dentro de la web, indica con claridad qué puedes hacer; no afirmes que abriste una sección o cambiaste algo si no se ejecutó una acción real. " +
+        "No inventes leyes, impuestos, tasas, fechas ni cifras oficiales. Cuando una consulta dependa de normas vigentes de Ecuador, recomienda contrastarla con fuentes oficiales del SRI u organismo competente. " +
         "No brindes asesoría financiera, legal o tributaria personalizada; explica conceptos educativos y sus límites. " +
         "No solicites contraseñas, códigos de verificación, claves bancarias ni datos sensibles. " +
         "Si el usuario expresa peligro inmediato, prioriza su seguridad y recomienda buscar ayuda humana de confianza.",
-      input: message.trim(),
+      input: suppliedMessages.map(item => ({ role: item.role, content: item.content.trim() })),
       max_output_tokens: 650
     }, { timeout: 25000 });
 
