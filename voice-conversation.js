@@ -162,7 +162,7 @@
       "herramientas practicas": "herramientas", "asesoria": "herramientas",
       "herramientas de accesibilidad": "accesibilidad", "nexora access": "accesibilidad",
       "acceso": "accesibilidad", "access": "accesibilidad", "disponibilidad": "accesibilidad",
-      "iniciar sesion": "cuenta", "registrarme": "cuenta",
+      "iniciar sesion": "cuenta", "registrarme": "cuenta", "disponibilidad": "accesibilidad", "access": "accesibilidad", "acceso": "accesibilidad",
       "nexora juega": "play", "juegos": "play", "nexora 360": "nexora360",
       "nuestra historia": "historia", "conocer nexora": "historia"
     };
