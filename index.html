@@ -1522,7 +1522,7 @@ document.getElementById("inlineFinish").addEventListener("click",()=>{
  const total=activePracticeQuestions.length,percent=Math.round(practiceScore/total*100);practicePassed=percent>=70;
  const challenge=document.getElementById("practicalChallengeMount"),startExam=document.getElementById("startLevelExam");
  document.getElementById("levelExamPanel").hidden=true;document.getElementById("nextLevelCTA").hidden=true;
- if(practicePassed){window.NEXORA_PLAY_SOUND?.("unlock");const practiceButton=document.getElementById("lessonPractice");practiceButton.disabled=true;practiceButton.textContent="✓ Práctica completada";challenge.hidden=false;if(challenge.childElementCount===0){practicalPassed=true;challenge.hidden=true;out.textContent="✓ Práctica completada: "+practiceScore+" de "+total+" ("+percent+"%). ¡Muy bien! Este nivel integra el reto aplicado en su práctica; ya puedes iniciar la evaluación para desbloquear la siguiente clase.";startExam.hidden=false;startExam.textContent="📝 Iniciar evaluación de nivel →";updateLearningFlowSteps(4);startExam.scrollIntoView({behavior:"smooth",block:"nearest"});}else{out.textContent="✓ Práctica completada: "+practiceScore+" de "+total+" ("+percent+"%). ¡Muy bien! La práctica queda cerrada. Ahora completa el reto aplicado para habilitar la evaluación.";updateLearningFlowSteps(3);challenge.scrollIntoView({behavior:"smooth",block:"start"});}}
+ if(practicePassed){window.NEXORA_PLAY_SOUND?.("unlock");const practiceButton=document.getElementById("lessonPractice");practiceButton.disabled=true;practiceButton.textContent="✓ Práctica completada";challenge.hidden=false;if(challenge.childElementCount===0){practicalPassed=false;challenge.hidden=false;out.textContent="✓ Práctica completada: "+practiceScore+" de "+total+" ("+percent+"%). El reto aplicado no se pudo cargar. Vuelve a abrir la clase o inténtalo de nuevo; la evaluación seguirá bloqueada hasta que completes el reto.";startExam.hidden=true;updateLearningFlowSteps(3);}else{out.textContent="✓ Práctica completada: "+practiceScore+" de "+total+" ("+percent+"%). ¡Muy bien! La práctica queda cerrada. Ahora completa el reto aplicado para habilitar la evaluación.";updateLearningFlowSteps(3);challenge.scrollIntoView({behavior:"smooth",block:"start"});}}
  else{out.textContent="Obtuviste "+percent+"%. Necesitas al menos 70 % para avanzar. Revisa la clase y vuelve a intentarlo; el reto aplicado y la evaluación siguen bloqueados.";challenge.hidden=true;startExam.hidden=true;const retry=document.getElementById("lessonPractice");retry.disabled=false;retry.textContent="Repetir práctica →";updateLearningFlowSteps(2);retry.scrollIntoView({behavior:"smooth",block:"nearest"});}
 });
 
@@ -2175,7 +2175,14 @@ const practicalChallenges={
 function renderPracticalChallenge(selected,level){
  const mount=document.getElementById("practicalChallengeMount");if(!mount)return;
  mount.replaceChildren();
- const data=practicalChallenges[selected]&&practicalChallenges[selected][level];if(!data)return;
+ const lesson=learningLessons[selected]&&learningLessons[selected][level];
+ const data=(practicalChallenges[selected]&&practicalChallenges[selected][level])||{
+  title:"Reto aplicado · "+(lesson?.title||"Decisión práctica"),
+  scenario:"Aplica lo aprendido en una situación cotidiana relacionada con "+(lesson?.title||"este tema")+". Antes de decidir, identifica el objetivo, revisa los datos disponibles y considera las consecuencias.",
+  options:[["A","Actuar de inmediato sin revisar la información."],["B","Analizar la situación, comprobar los datos y elegir una acción coherente con el objetivo."],["C","Copiar la decisión de otra persona sin considerar el contexto."]],
+  correct:1,
+  feedback:"Una decisión responsable parte de un objetivo claro, información comprobable y una acción coherente con el contexto."
+ };
  const section=document.createElement("section");section.className="practical-challenge";
  const badge=document.createElement("span");badge.className="challenge-badge";badge.textContent="Reto práctico · Aprende haciendo";
  const title=document.createElement("h4");title.textContent=data.title;
