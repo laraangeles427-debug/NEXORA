@@ -3095,7 +3095,69 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 
 
-<script src="./nexora-juega.js" defer><\/script>\n</body></html>`);
+<script src="./nexora-juega.js" defer><\/script>\n
+<script id="nexora-click-to-speak-v1">
+/* Lectura global accesible: al activar el control, NEXORA lee lo que la persona selecciona. */
+(function(){
+  if(window.__NEXORA_CLICK_SPEAK_READY__) return;
+  window.__NEXORA_CLICK_SPEAK_READY__ = true;
+  const toggle = document.getElementById("voiceGuidedReadToggle");
+  const status = document.getElementById("voiceModeStatus");
+  const key = "nexora-click-to-speak";
+  let enabled = false;
+  let lastText = "";
+  function say(text){
+    const clean = String(text || "").replace(/\\s+/g," ").trim().slice(0,650);
+    if(!clean || !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
+    lastText = clean;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(clean);
+    utterance.lang = "es-EC";
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+    window.speechSynthesis.speak(utterance);
+  }
+  function setEnabled(value){
+    enabled = !!value;
+    try { localStorage.setItem(key, enabled ? "on" : "off"); } catch(_){}
+    if(toggle){
+      toggle.setAttribute("aria-pressed", String(enabled));
+      toggle.textContent = enabled ? "✓ Lectura al tocar activada" : "Activar lectura al tocar cualquier elemento";
+    }
+    if(status) status.textContent = enabled
+      ? "Lectura al tocar activada. NEXORA leerá en voz alta los botones, enlaces, títulos y textos que selecciones. Vuelve a pulsar para desactivarla."
+      : "Lectura al tocar desactivada. Actívala para escuchar los elementos que selecciones.";
+    if(enabled) say("Lectura al tocar activada. Pulsa cualquier botón, enlace o texto para escucharlo. Puedes desactivarla desde este mismo control.");
+    else if("speechSynthesis" in window) window.speechSynthesis.cancel();
+  }
+  try { enabled = localStorage.getItem(key) === "on"; } catch(_){}
+  if(toggle){
+    toggle.textContent = enabled ? "✓ Lectura al tocar activada" : "Activar lectura al tocar cualquier elemento";
+    toggle.setAttribute("aria-pressed", String(enabled));
+    toggle.addEventListener("click", function(){ setEnabled(!enabled); });
+  }
+  document.addEventListener("click", function(event){
+    if(!enabled) return;
+    const target = event.target instanceof Element ? event.target : event.target && event.target.parentElement;
+    if(!target) return;
+    if(target.closest("#voicePanel, #voiceToggle, #voiceGuidedReadToggle, .toolbar, input, textarea, select, option, [contenteditable='true']")) return;
+    const item = target.closest("button, a, [role='button'], [role='link'], label, summary, h1, h2, h3, h4, p, li, .card, .panel, article, section");
+    if(!item) return;
+    const text = item.getAttribute("aria-label") || item.getAttribute("title") || item.innerText || item.textContent;
+    if(text) say(text);
+  }, true);
+  const answer = document.getElementById("nexoraAnswer");
+  if(answer && "MutationObserver" in window){
+    const observer = new MutationObserver(function(){
+      if(enabled && !answer.hidden && answer.textContent.trim()) say("Respuesta de NEXORA. " + answer.textContent);
+    });
+    observer.observe(answer, {childList:true,subtree:true,characterData:true});
+  }
+})();
+</script>
+
+</body></html>`);
   win.document.close();
  }
  function render(){
