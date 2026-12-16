@@ -170,6 +170,7 @@ check("Progress summary accurately describes five areas and 100 levels", html.in
 
 
 check("Generated practical challenges use defined area-specific distractors", html.includes("const challengeOptions=[action,wrong.action,wrong.outcome]") && !html.includes("const challengeOptions=[action,weakAction"));
+check("Practical challenge clearly reports success and offers a visible retry after an incorrect choice", html.includes("Volver a elegir una respuesta") && html.includes("Ya puedes iniciar la evaluación de nivel.") && html.includes("La práctica guiada está aprobada."));
 check("All generated curriculum lessons escape untrusted text", html.includes("escapeHtml(concept)") && html.includes("escapeHtml(action)") && !html.includes("<h4>3. Caso aplicado</h4>") && html.includes("escapeHtml(example)") && html.includes("escapeHtml(outcome)"));
 check("Menú principal organizado por funciones", html.includes("APRENDIZAJE") && html.includes("EXPERIENCIAS") && html.includes("CUENTA Y RECURSOS") && html.includes('aria-haspopup="true"'));
 check("Menú accesible con cierre por teclado y clic exterior", html.includes('event.key==="Escape"') && html.includes("closeNexoraMenu"));
