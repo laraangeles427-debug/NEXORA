@@ -64,14 +64,18 @@
     waitingAnswer = true;
     say(text, () => {
       waitingAnswer = false;
-      scheduleListening(450);
+      status.textContent = "Respuesta lista. Pulsa «Hablar» cuando quieras continuar.";
+      listen.textContent = "🎙️ Hablar";
     });
   }
 
-  function scheduleListening(delay = 500) {
+  /* Modo pulsar-para-hablar: nunca se reactiva el micrófono por sí solo. */
+  function scheduleListening() {
     clearTimeout(restartTimer);
-    if (!active || waitingAnswer || !Recognition) return;
-    restartTimer = setTimeout(startListening, delay);
+    if (active && !waitingAnswer) {
+      status.textContent = "NEXORA está lista. Pulsa «Hablar» para hacer otra pregunta.";
+      listen.textContent = "🎙️ Hablar";
+    }
   }
 
   function normalizeCommand(value) {
@@ -212,7 +216,7 @@
         if (recognizer !== thisRecognizer) return;
         listening = false;
         recognizer = null;
-        if (active && !waitingAnswer && !window.speechSynthesis?.speaking) scheduleListening(650);
+        if (active && !waitingAnswer && !window.speechSynthesis?.speaking) scheduleListening();
       };
       recognizer.start();
     } catch (_) {
@@ -246,20 +250,33 @@
     waitingAnswer = false;
     status.textContent = "Activando conversación. Te escucharé después de la bienvenida.";
     const welcome = {es:"Hola, soy NEXORA. El modo de conversación está activado. Puedes hacer tu pregunta después de la señal.",en:"Hello, I am NEXORA. Voice conversation is on. Ask your question after the tone.",pt:"Olá, sou a NEXORA. A conversa por voz está ativada. Faça sua pergunta após o sinal.",fr:"Bonjour, je suis NEXORA. La conversation vocale est activée. Posez votre question après le signal."}[document.documentElement.lang] || "Hola, soy NEXORA. El modo de conversación está activado.";
-    say(welcome, () => scheduleListening(350));
+    listen.textContent = "🎙️ Hablar";
+    say(welcome, () => {
+      waitingAnswer = false;
+      status.textContent = "Bienvenida terminada. Pulsa «Hablar» para hacer tu primera pregunta.";
+      listen.textContent = "🎙️ Hablar";
+    });
   }
 
   /* Sustituye el comportamiento de un solo clic por una conversación continua. */
   listen.addEventListener("click", event => {
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (active) {
-      stopListening();
-      status.textContent = "Conversación pausada.";
-      say("Conversación pausada.");
+    if (!active) {
+      startConversation();
       return;
     }
-    startConversation();
+    if (waitingAnswer) {
+      status.textContent = "Espera a que NEXORA termine de hablar.";
+      return;
+    }
+    if (listening) {
+      pauseRecognitionForSpeech();
+      status.textContent = "Escucha pausada. Pulsa «Hablar» cuando quieras continuar.";
+      listen.textContent = "🎙️ Hablar";
+      return;
+    }
+    startListening();
   }, true);
 
   /* Un único gesto activa el modo accesible y da inicio al micrófono. */
@@ -294,7 +311,8 @@
     status.textContent = "NEXORA respondió. Puedes continuar la conversación.";
     say(clean, () => {
       waitingAnswer = false;
-      scheduleListening(350);
+      status.textContent = "Respuesta terminada. Pulsa «Hablar» para hacer otra pregunta.";
+      listen.textContent = "🎙️ Hablar";
     });
   };
   ask.addEventListener("click", () => {
@@ -354,32 +372,12 @@
       startConversation();
     } else {
       status.textContent = "NEXORA ya está escuchando.";
-      say("Ya estoy aquí. Te escucho. ¿Qué necesitas?", () => {
-        waitingAnswer = false;
-        scheduleListening(350);
-      });
+      if (!waitingAnswer) startListening();
     }
   }, true);
 
-  /* En modo accesible, cualquier botón o enlace puede reabrir el asistente.
-     No cancela la acción original ni interfiere con controles del propio asistente. */
-  document.addEventListener("click", event => {
-    if (!storedOn() || active) return;
-    const target = event.target && event.target.closest
-      ? event.target.closest("button, a, [role='button'], [role='link']")
-      : null;
-    if (!target || target.closest("#voicePanel") || target.id === "voiceToggle" ||
-        target.id === "voiceGuidedReadToggle") return;
-    const panel = $("voicePanel");
-    if (panel) panel.hidden = false;
-    if (toggle) {
-      toggle.textContent = "Desactivar modo de voz";
-      toggle.setAttribute("aria-pressed", "true");
-      toggle.setAttribute("aria-expanded", "true");
-    }
-    status.textContent = "Abriendo el asistente de voz.";
-    startConversation();
-  }, true);
+  /* Los clics normales de navegación no deben activar el micrófono.
+     La persona decide cuándo hablar mediante el botón «Hablar». */
 
 
   if (!Recognition) {
