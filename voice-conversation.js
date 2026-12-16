@@ -147,11 +147,6 @@
 
   async function start() {
     if (active || connecting) return;
-    if (!consent?.checked) {
-      setStatus("Antes de activar la voz, marca la casilla que explica cómo se procesa tu audio.");
-      consent?.focus();
-      return;
-    }
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || !window.RTCPeerConnection) {
       setStatus("Este navegador no permite la conexión de voz segura. Usa una versión actualizada de Chrome, Edge o Safari.");
       return;
@@ -326,13 +321,19 @@
       if (panel) panel.hidden = false;
     }
   });
-  if (consent) consent.checked = false;
   setButtons(false);
-  setPulse("idle", "NEXO está en espera");
+  setPulse("connecting", "NEXO se está preparando para conversar");
   const welcomePanel = $("voicePanel");
   if (welcomePanel) {
     welcomePanel.hidden = false;
     $("voiceToggle")?.setAttribute("aria-expanded", "true");
   }
-  setStatus("¡Hola! Soy NEXO. Estoy aquí para escucharte, conversar contigo y ayudarte a descubrir lo que puedes lograr. Marca el aviso de audio y pulsa «Iniciar conversación» para comenzar.");
+  setStatus("¡Hola! Soy NEXO. Al entrar intentaré iniciar nuestra conversación. Si el navegador solicita permiso para el micrófono, acéptalo para que pueda escucharte.");
+  // El servidor comprueba el consentimiento de privacidad de la cuenta; el navegador
+  // conserva el permiso del micrófono y puede solicitarlo la primera vez.
+  window.addEventListener("load", () => {
+    window.setTimeout(() => {
+      if (!active && !connecting) start();
+    }, 700);
+  }, { once: true });
 })();
