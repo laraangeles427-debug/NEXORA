@@ -329,5 +329,10 @@
   if (consent) consent.checked = false;
   setButtons(false);
   setPulse("idle", "NEXO está en espera");
-  setStatus("Activa la conversación y concede permiso para usar el micrófono.");
+  const welcomePanel = $("voicePanel");
+  if (welcomePanel) {
+    welcomePanel.hidden = false;
+    $("voiceToggle")?.setAttribute("aria-expanded", "true");
+  }
+  setStatus("¡Hola! Soy NEXO. Estoy aquí para escucharte, conversar contigo y ayudarte a descubrir lo que puedes lograr. Marca el aviso de audio y pulsa «Iniciar conversación» para comenzar.");
 })();
