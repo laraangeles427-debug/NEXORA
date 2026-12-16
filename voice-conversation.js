@@ -93,6 +93,9 @@
   function navigate(target) {
     const aliases = {
       disponibilidad: "accesibilidad",
+      contable: "contabilidad",
+      "area contable": "contabilidad",
+      "parte contable": "contabilidad",
       acceso: "accesibilidad",
       access: "accesibilidad",
       "inclusion digital": "inclusion",
@@ -111,17 +114,28 @@
     const key = String(target || "").toLocaleLowerCase("es").normalize("NFD")
       .replace(/[\\u0300-\\u036f]/g, "").trim();
     target = aliases[key] || key;
-    const areas = {
-      finanzas: ['[data-topic-entry="finanzas"]', "Educación Financiera"],
-      contabilidad: ['[data-topic-entry="contabilidad"]', "Contabilidad"],
-      tributacion: ['[data-topic-entry="tributacion"]', "Tributación"]
+    const areaLabels = {
+      finanzas: "Educación Financiera",
+      contabilidad: "Contabilidad",
+      tributacion: "Tributación"
     };
-    if (areas[target]) {
-      const [selector, label] = areas[target];
-      const button = document.querySelector(selector);
-      if (!button) return { ok: false, message: "No encontré el acceso a " + label + "." };
-      button.click();
-      return { ok: true, message: "Abrí el acceso a " + label + "." };
+    if (areaLabels[target]) {
+      const label = areaLabels[target];
+      if (typeof window.openLearningArea !== "function") {
+        return { ok: false, message: "El aula de " + label + " todavía no está disponible. Recarga NEXORA e inténtalo otra vez." };
+      }
+      window.openLearningArea(target);
+      const activeView = document.querySelector(".view.active");
+      if (activeView?.id === "view-aprender" && window.NEXORA_ACTIVE_LEARNING_AREA === target) {
+        return { ok: true, message: "Ya abrí el aula de " + label + "." };
+      }
+      if (activeView?.id === "view-cuenta" || !window.NEXORA_AUTH_STATE?.user?.id) {
+        return { ok: false, message: "Para entrar al aula de " + label + " debes iniciar sesión primero. Después vuelve a pedirme que la abra." };
+      }
+      if (activeView?.id === "view-privacidad") {
+        return { ok: false, message: "Antes de entrar al aula de " + label + ", debes revisar y aceptar el aviso de privacidad." };
+      }
+      return { ok: false, message: "No se abrió el aula de " + label + ". Comprueba tu sesión e inténtalo otra vez." };
     }
     const routes = {
       inicio: "inicio", explorar: "explorar", historia: "historia", guia: "nexora",
