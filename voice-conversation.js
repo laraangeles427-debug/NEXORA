@@ -66,6 +66,7 @@
       waitingAnswer = false;
       status.textContent = "NEXORA está lista y te escucha.";
       listen.textContent = "🎙️ Conversación activa";
+      scheduleListening(900);
     });
   }
 
