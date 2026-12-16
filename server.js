@@ -122,7 +122,7 @@ app.post("/api/chat", requireNexoraUser, ipChatLimiter, userChatLimiter, async (
         "No solicites contraseñas, códigos de verificación, claves bancarias ni datos sensibles. " +
         "Si el usuario expresa peligro inmediato, prioriza su seguridad y recomienda buscar ayuda humana de confianza.",
       input: suppliedMessages.map(item => ({ role: item.role, content: item.content.trim() })),
-      max_output_tokens: 650
+      max_output_tokens: 1100
     }, { timeout: 25000 });
 
     return res.json({ answer: response.output_text || "No pude elaborar una respuesta. Reformula tu pregunta." });
