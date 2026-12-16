@@ -248,7 +248,7 @@
     }
     active = true;
     waitingAnswer = false;
-    status.textContent = "Activando conversación. Te escucharé después de la bienvenida.";
+    status.textContent = "Activando NEXORA. El micrófono permanecerá apagado hasta que pulses «Hablar».";
     const welcome = {es:"Hola, soy NEXORA. El modo de conversación está activado. Puedes hacer tu pregunta después de la señal.",en:"Hello, I am NEXORA. Voice conversation is on. Ask your question after the tone.",pt:"Olá, sou a NEXORA. A conversa por voz está ativada. Faça sua pergunta após o sinal.",fr:"Bonjour, je suis NEXORA. La conversation vocale est activée. Posez votre question après le signal."}[document.documentElement.lang] || "Hola, soy NEXORA. El modo de conversación está activado.";
     listen.textContent = "🎙️ Hablar";
     say(welcome, () => {
@@ -258,7 +258,7 @@
     });
   }
 
-  /* Sustituye el comportamiento de un solo clic por una conversación continua. */
+  /* El micrófono se activa únicamente con una pulsación explícita. */
   listen.addEventListener("click", event => {
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -294,7 +294,7 @@
       try { localStorage.setItem("nexora-voice-mode", "on"); } catch (_) {}
       toggle.textContent = "Desactivar modo de voz";
       toggle.setAttribute("aria-pressed", "true");
-      updateModeStatus("Modo de voz activado. Habla después de escuchar la bienvenida. NEXORA responderá en voz alta y volverá a escucharte.");
+      updateModeStatus("Modo de voz activado. NEXORA hablará sus respuestas; pulsa «Hablar» cada vez que quieras hacer una pregunta.");
       const panel = $("voicePanel");
       if (panel) panel.hidden = false;
       toggle.setAttribute("aria-expanded", "true");
@@ -308,7 +308,7 @@
     waitingAnswer = true;
     pauseRecognitionForSpeech();
     const clean = cleanForSpeech(text);
-    status.textContent = "NEXORA respondió. Puedes continuar la conversación.";
+    status.textContent = "NEXORA está respondiendo. El micrófono permanece apagado.";
     say(clean, () => {
       waitingAnswer = false;
       status.textContent = "Respuesta terminada. Pulsa «Hablar» para hacer otra pregunta.";
@@ -371,7 +371,7 @@
       updateModeStatus("Atajo de teclado activado. NEXORA está iniciando la conversación por voz.");
       startConversation();
     } else {
-      status.textContent = "NEXORA ya está escuchando.";
+      status.textContent = "Pulsa F para iniciar la escucha; el micrófono no se activa automáticamente.";
       if (!waitingAnswer) startListening();
     }
   }, true);
