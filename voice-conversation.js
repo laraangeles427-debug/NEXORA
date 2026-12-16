@@ -96,7 +96,10 @@
     const lessonOpen = Boolean(lessonPanel && !lessonPanel.hidden);
     const lessonTitle = lessonOpen ? ($("lessonTitle")?.textContent || "").trim() : "";
     const lessonLabel = lessonOpen ? ($("lessonEyebrow")?.textContent || "").trim() : "";
-    const contentRoot = lessonOpen ? $("lessonContent") : view;
+    const sectionHeading = view?.querySelector("h1,h2,h3")?.textContent?.trim() || "";
+    // Solo se envía el material didáctico abierto. Nunca se vuelca el texto
+    // completo de Perfil, formularios, calificaciones o herramientas personales.
+    const contentRoot = lessonOpen ? $("lessonContent") : null;
     const content = contentRoot
       ? (contentRoot.innerText || contentRoot.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 12000)
       : "";
@@ -104,6 +107,7 @@
     return [
       "CONTEXTO ACTUAL DE LA PÁGINA NEXORA (solo la sesión de esta persona):",
       "Sección visible: " + viewName + ".",
+      sectionHeading ? "Título de la sección: " + sectionHeading + "." : "",
       "Cuenta iniciada: " + (signedIn ? "sí" : "no") + ".",
       "Área de aprendizaje: " + (areaNames[area] || "ninguna seleccionada") + ".",
       "Lección abierta: " + (lessonOpen ? "sí" : "no") + ".",
