@@ -140,7 +140,7 @@
 
   async function navigate(target, requestedLevel) {
     const normalize = value => String(value || "").toLocaleLowerCase("es").normalize("NFD")
-      .replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
     const key = normalize(target);
     const aliases = {
       "home": "inicio", "pagina principal": "inicio", "pagina de inicio": "inicio",
