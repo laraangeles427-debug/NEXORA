@@ -11,7 +11,7 @@
   const status = $("voiceStatus");
   const modeStatus = $("voiceModeStatus");
   const accessStatus = $("voiceModeAccessStatus");
-  const consent = $("nexoraRealtimeConsent");
+  const audioUnlock = $("nexoraAudioUnlock");
   const pulse = $("nexoraVoicePulse");
   const API = "https://nexora-ai-server-in49.onrender.com";
   if (!toggle || !listen || !question || !answer || !status) return;
@@ -24,6 +24,7 @@
   let remoteAudio = null;
   let latestTranscript = "";
   let latestAnswer = "";
+  let welcomeAttempted = false;
 
   const setPulse = (state, label) => {
     if (!pulse) return;
@@ -41,6 +42,35 @@
     listen.textContent = on ? "■ Terminar conversación" : "🎙️ Iniciar conversación";
     listen.setAttribute("aria-pressed", String(on));
   };
+  function speakWelcomeFallback() {
+    if (welcomeAttempted) return;
+    welcomeAttempted = true;
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const greeting = new SpeechSynthesisUtterance(
+        "Hola, ¡bienvenida a NEXORA! Soy NEXO, tu compañero de aprendizaje. Estoy aquí para ayudarte a descubrir, aprender y convertir tus conocimientos en oportunidades. Inicia sesión y activa el micrófono para que podamos conversar."
+      );
+      greeting.lang = "es-EC";
+      greeting.rate = 0.96;
+      greeting.pitch = 1.04;
+      const voices = window.speechSynthesis.getVoices();
+      const spanish = voices.find(voice => /^es(-|_)(EC|MX|US|419)/i.test(voice.lang)) ||
+        voices.find(voice => /^es(-|_)/i.test(voice.lang));
+      if (spanish) greeting.voice = spanish;
+      greeting.onstart = () => {
+        if (audioUnlock) audioUnlock.hidden = true;
+      };
+      greeting.onerror = () => {
+        if (audioUnlock) audioUnlock.hidden = false;
+      };
+      window.speechSynthesis.speak(greeting);
+      if (audioUnlock) audioUnlock.hidden = false;
+    } catch (_) {
+      if (audioUnlock) audioUnlock.hidden = false;
+    }
+  }
+
   const send = payload => {
     if (!channel || channel.readyState !== "open") return false;
     channel.send(JSON.stringify(payload));
@@ -157,7 +187,7 @@
     setStatus("Conectando la conversación de voz segura…");
     try {
       const authClient = window.NEXORA_AUTH_STATE?.client;
-      if (!authClient) throw new Error("Inicia sesión para utilizar la voz de NEXORA.");
+      if (!authClient) { speakWelcomeFallback(); throw new Error("Para conversar conmigo, inicia sesión en NEXORA."); }
       const { data, error } = await authClient.auth.getSession();
       const accessToken = data?.session?.access_token;
       if (error || !accessToken) throw new Error("Tu sesión no está activa. Inicia sesión nuevamente.");
@@ -185,7 +215,12 @@
       document.body.appendChild(remoteAudio);
       peer.ontrack = event => {
         remoteAudio.srcObject = event.streams[0];
-        remoteAudio.play().catch(() => setStatus("La sesión está conectada. Pulsa reproducir audio si el navegador lo solicita."));
+        remoteAudio.play().then(() => {
+          if (audioUnlock) audioUnlock.hidden = true;
+        }).catch(() => {
+          if (audioUnlock) audioUnlock.hidden = false;
+          setStatus("NEXO está conectada. Pulsa «Activar sonido de NEXO» para escucharla; el navegador bloqueó el audio automático.");
+        });
       };
       peer.onconnectionstatechange = () => {
         if (!peer) return;
@@ -201,12 +236,13 @@
       };
       channel = peer.createDataChannel("oai-events");
       channel.onopen = () => {
+        welcomeAttempted = true;
         active = true;
         connecting = false;
         setButtons(true);
         setPulse("speaking", "NEXO está dando la bienvenida");
         setStatus("Conectada. Hola, soy NEXORA. ¿Qué te gustaría conversar hoy?");
-        send({ type: "response.create", response: { instructions: "Saluda brevemente en español y pregunta en qué puedo ayudar." } });
+        send({ type: "response.create", response: { instructions: "Da esta bienvenida cálida y natural, sin alargarla: Hola, ¡bienvenida a NEXORA! Soy NEXO, tu compañero de aprendizaje. ¿Qué te gustaría descubrir, aprender o hacer hoy? Después escucha y conversa con naturalidad." } });
       };
       channel.onmessage = message => {
         try { handleEvent(JSON.parse(message.data)); } catch (_) {}
@@ -232,6 +268,7 @@
       setStatus("Conexión establecida. Puedes hablar.");
     } catch (error) {
       await stop(false);
+      if (!window.NEXORA_AUTH_STATE?.client || !window.NEXORA_AUTH_STATE?.user?.id) speakWelcomeFallback();
       setPulse("error", "No se pudo conectar la voz");
       setStatus(error?.message || "No se pudo iniciar la conversación de voz.");
     } finally {
@@ -282,6 +319,14 @@
     if (text) setStatus("Respuesta disponible en el panel de NEXORA.");
   };
 
+  $("voiceToggle")?.addEventListener("click", event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const panel = $("voicePanel");
+    if (panel) panel.hidden = false;
+    $("voiceToggle")?.setAttribute("aria-expanded", "true");
+    if (!active && !connecting) start();
+  }, true);
   toggle.addEventListener("click", event => {
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -297,6 +342,19 @@
     if (active || connecting) stop(true);
     else start();
   }, true);
+  if (audioUnlock) audioUnlock.addEventListener("click", async () => {
+    if (remoteAudio?.srcObject) {
+      try {
+        await remoteAudio.play();
+        audioUnlock.hidden = true;
+        setStatus("Sonido activado. NEXO está lista para escucharte.");
+      } catch (_) {
+        setStatus("El navegador todavía no permite reproducir el audio. Comprueba el volumen y los permisos del sitio.");
+      }
+    } else if (!active && !connecting) {
+      start();
+    }
+  });
   $("voiceStop")?.addEventListener("click", () => stop(true));
   $("voiceClose")?.addEventListener("click", () => stop(true));
   $("voiceWelcome")?.addEventListener("click", () => {
@@ -329,11 +387,22 @@
     $("voiceToggle")?.setAttribute("aria-expanded", "true");
   }
   setStatus("¡Hola! Soy NEXO. Al entrar intentaré iniciar nuestra conversación. Si el navegador solicita permiso para el micrófono, acéptalo para que pueda escucharte.");
-  // El servidor comprueba el consentimiento de privacidad de la cuenta; el navegador
-  // conserva el permiso del micrófono y puede solicitarlo la primera vez.
+  // Primer intento al abrir. Si la cuenta o el consentimiento aún no están listos,
+  // se vuelve a intentar cuando NEXORA anuncia que la autenticación ya terminó.
   window.addEventListener("load", () => {
     window.setTimeout(() => {
       if (!active && !connecting) start();
-    }, 700);
+    }, 900);
   }, { once: true });
+  window.addEventListener("nexora:auth-ready", () => {
+    if (window.NEXORA_PRIVACY_REQUIRED) {
+      setPulse("idle", "NEXO espera la aceptación del aviso de privacidad");
+      setStatus("Revisa el aviso de privacidad. Cuando lo aceptes, intentaré iniciar la conversación.");
+      return;
+    }
+    if (!active && !connecting && window.NEXORA_AUTH_STATE?.user?.id) {
+      welcomeAttempted = false;
+      start();
+    }
+  });
 })();
