@@ -343,7 +343,10 @@
       startConversation();
     } else {
       status.textContent = "NEXORA ya está escuchando.";
-      say("Ya estoy aquí. Te escucho. ¿Qué necesitas?");
+      say("Ya estoy aquí. Te escucho. ¿Qué necesitas?", () => {
+        waitingAnswer = false;
+        scheduleListening(350);
+      });
     }
   }, true);
 
