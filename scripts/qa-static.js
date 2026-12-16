@@ -288,6 +288,7 @@ check("La caché PWA incluye el módulo nuevo y renueva su versión", sw.include
 check("Community feed tables have supporting foreign-key indexes", ["nexora_global_comments_user_id_idx","nexora_global_posts_user_id_idx","nexora_global_reports_comment_id_idx","nexora_global_reports_post_id_idx","nexora_global_reports_reporter_id_idx"].every(name=>communityIndexesMigration.includes(name)));
 
 
+check("El caso aplicado no se adelanta a la práctica guiada; la secuencia queda clase, práctica, reto y evaluación", !html.includes('<h4>3. Caso aplicado</h4>') && html.includes('updateLearningFlowSteps(3)') && html.includes('updateLearningFlowSteps(4)') && html.includes('El reto aplicado no se pudo cargar'));
 check("El reto aplicado nunca se da por completado automáticamente si falta su contenido", html.includes('if(challenge.childElementCount===0){practicalPassed=false;') && html.includes('El reto aplicado no se pudo cargar') && !html.includes('if(challenge.childElementCount===0){practicalPassed=true;'));
 check("Cada clase genera un reto de respaldo cuando no existe uno específico", html.includes('const data=(practicalChallenges[selected]&&practicalChallenges[selected][level])||{') && html.includes('title:"Reto aplicado · "+(lesson?.title||"Decisión práctica")'));
 check("El reto solo habilita la evaluación tras seleccionar la respuesta correcta", html.includes('if(correct){practicalPassed=true;updateLearningFlowSteps(4);') && html.includes('if(nexoraExamMode!=="integrative"&&(!lessonCompleted||!practicePassed||!practicalPassed))'));
