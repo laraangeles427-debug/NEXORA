@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import OpenAI from "openai";
 import rateLimit from "express-rate-limit";
+import { createHash } from "node:crypto";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -49,7 +50,7 @@ async function requireNexoraUser(req, res, next) {
       return res.status(401).json({ error: "No se pudo validar tu cuenta." });
     }
     const consentResponse = await fetch(
-      `${SUPABASE_URL}/rest/v1/nexora_privacy_consents?select=user_id&user_id=eq.${encodeURIComponent(user.id)}&policy_version=eq.2026-12-05-v3`,
+      `${SUPABASE_URL}/rest/v1/nexora_privacy_consents?select=user_id&user_id=eq.${encodeURIComponent(user.id)}&policy_version=eq.2026-12-15-v4`,
       {
         headers: { apikey: SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` },
         signal: AbortSignal.timeout(8000)
@@ -69,6 +70,86 @@ async function requireNexoraUser(req, res, next) {
     return res.status(503).json({ error: "No se pudo validar la sesión. Inténtalo de nuevo." });
   }
 }
+
+
+/* NEXORA Realtime: el audio se procesa directamente en una sesión WebRTC.
+   El navegador recibe solo una credencial efímera; la clave principal nunca sale del servidor. */
+app.post("/api/realtime/session", requireNexoraUser, ipChatLimiter, userChatLimiter, async (req, res) => {
+  res.set("Cache-Control", "no-store");
+  if (!process.env.OPENAI_API_KEY) {
+    return res.status(503).json({ error: "El asistente de voz no está configurado." });
+  }
+  try {
+    const safetyId = createHash("sha256").update(req.nexoraUser.id).digest("hex").slice(0, 64);
+    const session = {
+      type: "realtime",
+      model: "gpt-realtime-2.1",
+      instructions:
+        "Eres NEXORA, la compañera conversacional de aprendizaje de una plataforma educativa de Ecuador. " +
+        "Habla en español natural, cálido y claro; escucha el contexto de toda la conversación, responde con contenido útil y no repitas frases prefabricadas. " +
+        "Puedes conversar sobre cualquier tema apropiado, con especialidad en educación financiera, contabilidad, tributación, tecnología educativa e inclusión digital. " +
+        "Adapta las explicaciones al nivel del estudiante, usa ejemplos y comprueba si entendió cuando sea útil. " +
+        "La persona puede interrumpirte, corregirte o cambiar de tema: detente y sigue su nueva indicación. " +
+        "No inventes leyes, tasas, fechas ni cifras oficiales de Ecuador. No pidas contraseñas, códigos ni datos financieros reales. " +
+        "Cuando la persona solicite abrir una sección o área de NEXORA, utiliza la herramienta navigate_nexora; nunca digas que navegaste si la herramienta no confirmó la acción. " +
+        "Si una sección no está disponible o requiere iniciar sesión, dilo con honestidad. No afirmes que puedes ver la pantalla, archivos o datos que no se te hayan proporcionado.",
+      audio: {
+        input: {
+          noise_reduction: { type: "near_field" },
+          transcription: { model: "gpt-4o-mini-transcribe", language: "es" },
+          turn_detection: {
+            type: "server_vad",
+            threshold: 0.5,
+            prefix_padding_ms: 300,
+            silence_duration_ms: 600,
+            create_response: true,
+            interrupt_response: true
+          }
+        },
+        output: { voice: "marin" }
+      },
+      tools: [{
+        type: "function",
+        name: "navigate_nexora",
+        description: "Abre una sección o área real de la web NEXORA cuando la persona lo solicite explícitamente.",
+        parameters: {
+          type: "object",
+          properties: {
+            target: {
+              type: "string",
+              enum: ["inicio","explorar","historia","guia","aulas","laboratorio","comunidad","accesibilidad","perfil","planes","herramientas","privacidad","finanzas","contabilidad","tributacion","tecnologia","inclusion"]
+            }
+          },
+          required: ["target"],
+          additionalProperties: false
+        }
+      }],
+      tool_choice: "auto"
+    };
+    const upstream = await fetch("https://api.openai.com/v1/realtime/client_secrets", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+        "Content-Type": "application/json",
+        "OpenAI-Safety-Identifier": safetyId
+      },
+      body: JSON.stringify({
+        expires_after: { anchor: "created_at", seconds: 600 },
+        session
+      }),
+      signal: AbortSignal.timeout(15000)
+    });
+    const payload = await upstream.json().catch(() => ({}));
+    if (!upstream.ok || !payload.value) {
+      console.error("NEXORA Realtime session creation failed:", upstream.status, payload?.error?.code || payload?.error?.type || "upstream_error");
+      return res.status(503).json({ error: "No se pudo iniciar la conversación de voz. Inténtalo nuevamente." });
+    }
+    return res.status(201).json({ value: payload.value, expires_at: payload.expires_at });
+  } catch (error) {
+    console.error("NEXORA Realtime session error:", error.message);
+    return res.status(503).json({ error: "El servicio de voz no está disponible en este momento." });
+  }
+});
 
 const ipChatLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
