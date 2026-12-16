@@ -3109,6 +3109,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   let enabled = false;
   let lastText = "";
   function say(text){
+    /* La conversación principal controla su propio audio para evitar dos voces a la vez. */
+    try { if (localStorage.getItem("nexora-voice-mode") === "on") return; } catch (_) {}
     const clean = String(text || "").replace(/\\s+/g," ").trim().slice(0,650);
     if(!clean || !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
     lastText = clean;
@@ -3152,7 +3154,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   const answer = document.getElementById("nexoraAnswer");
   if(answer && "MutationObserver" in window){
     const observer = new MutationObserver(function(){
-      if(enabled && !answer.hidden && answer.textContent.trim()) say("Respuesta de NEXORA. " + answer.textContent);
+      if(enabled && !answer.hidden && answer.textContent.trim() && localStorage.getItem("nexora-voice-mode") !== "on") say("Respuesta de NEXORA. " + answer.textContent);
     });
     observer.observe(answer, {childList:true,subtree:true,characterData:true});
   }
