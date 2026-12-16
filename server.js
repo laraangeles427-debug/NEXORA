@@ -72,6 +72,22 @@ async function requireNexoraUser(req, res, next) {
 }
 
 
+const ipChatLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Se alcanzó el límite temporal de consultas desde esta conexión. Espera unos minutos." }
+});
+const userChatLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 12,
+  keyGenerator: req => req.nexoraUser.id,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Has alcanzado tu límite temporal de consultas. Espera unos minutos y vuelve a intentarlo." }
+});
+
 /* NEXORA Realtime: el audio se procesa directamente en una sesión WebRTC.
    El navegador recibe solo una credencial efímera; la clave principal nunca sale del servidor. */
 app.post("/api/realtime/session", requireNexoraUser, ipChatLimiter, userChatLimiter, async (req, res) => {
@@ -149,22 +165,6 @@ app.post("/api/realtime/session", requireNexoraUser, ipChatLimiter, userChatLimi
     console.error("NEXORA Realtime session error:", error.message);
     return res.status(503).json({ error: "El servicio de voz no está disponible en este momento." });
   }
-});
-
-const ipChatLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 30,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: "Se alcanzó el límite temporal de consultas desde esta conexión. Espera unos minutos." }
-});
-const userChatLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 12,
-  keyGenerator: req => req.nexoraUser.id,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: "Has alcanzado tu límite temporal de consultas. Espera unos minutos y vuelve a intentarlo." }
 });
 
 app.post("/api/chat", requireNexoraUser, ipChatLimiter, userChatLimiter, async (req, res) => {
