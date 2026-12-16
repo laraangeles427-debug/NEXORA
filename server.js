@@ -111,7 +111,10 @@ app.post("/api/realtime/session", requireNexoraUser, ipChatLimiter, userChatLimi
         "No inventes leyes, tasas, fechas ni cifras oficiales de Ecuador. No pidas contraseñas, códigos ni datos financieros reales. " +
         "La aplicación te enviará el contexto actualizado de la sesión activa: sección visible, área, lección y contenido que está abierto. Usa ese contexto para responder con precisión; no lo confundas con otras cuentas ni inventes información de pantalla. " +
         "Cuando necesites comprobar qué está abierto o leer el contenido actual, utiliza get_page_context. " +
-        "Cuando la persona solicite abrir una sección, área o nivel, utiliza navigate_nexora; si pide un nivel sin indicar área, consulta primero get_page_context y usa el área activa. " +
+        "Cuando la persona solicite abrir cualquier parte de la web, utiliza navigate_nexora: perfil, cuenta, evaluaciones, NEXORA Lab, comunidad, NEXORA Juega, NEXORA 360, guía, herramientas, privacidad, planes, inicio, explorar y las cinco áreas. " +
+        "Interpreta expresiones naturales como abre, llévame, entra, quiero ver o muéstrame. Para Educación Financiera, Contabilidad y Tributación abre el aula correspondiente; para Tecnología Educativa e Inclusión Digital abre sus páginas dedicadas. " +
+        "Las evaluaciones están integradas en cada clase: consulta la sesión actual e inicia el examen solo cuando el botón esté habilitado; nunca omitas la clase, práctica ni reto aplicado. " +
+        "Si pide un nivel sin indicar área, consulta primero get_page_context y usa el área activa. " +
         "Nunca digas que navegaste si la herramienta no confirmó la acción. Respeta los bloqueos de progreso y el inicio de sesión; no los eludas. " +
         "La sesión y el progreso pertenecen exclusivamente a la cuenta autenticada actual. No solicites ni expongas contraseñas, tokens, datos de perfil ni identificadores privados.",
       audio: {
@@ -138,7 +141,7 @@ app.post("/api/realtime/session", requireNexoraUser, ipChatLimiter, userChatLimi
           properties: {
             target: {
               type: "string",
-              enum: ["inicio","explorar","historia","guia","aulas","laboratorio","comunidad","accesibilidad","perfil","planes","herramientas","privacidad","finanzas","contabilidad","tributacion","tecnologia","inclusion","disponibilidad","acceso","access","educacion financiera","inclusion digital","tecnologia educativa","mi perfil","mi progreso","herramientas practicas","nexora lab","guia nexora","explorar areas","aulas virtuales","financiera","contable","area contable","parte contable"]
+              enum: ["inicio","explorar","historia","guia","aulas","laboratorio","comunidad","play","nexora360","accesibilidad","perfil","planes","herramientas","privacidad","cuenta","finanzas","contabilidad","tributacion","tecnologia","inclusion","evaluaciones","simulacro","simulacros","evaluacion","evaluacion de nivel","examen","examen de nivel","examen integrador","educacion financiera","inclusion digital","tecnologia educativa","mi perfil","mi progreso","herramientas practicas","nexora lab","laboratorio nexora","guia nexora","explorar areas","aulas virtuales","financiera","contable","area contable","parte contable","aula de finanzas","aula de contabilidad","aula de tributacion","aula de tecnologia","aula de inclusion digital","nexora juega","juegos","nexora 360","nuestra historia","conocer nexora","iniciar sesion","registrarme","nexora access"]
             },
             level: { type: "string", description: "Número o identificador del nivel, por ejemplo 4, nivel 4 o nivel_04. Solo se usa con un área de aprendizaje." }
           },
