@@ -65,9 +65,15 @@
         if (audioUnlock) audioUnlock.hidden = false;
       };
       window.speechSynthesis.speak(greeting);
-      if (audioUnlock) audioUnlock.hidden = false;
+      if (audioUnlock) {
+        audioUnlock.textContent = "Escuchar bienvenida de NEXO";
+        audioUnlock.hidden = false;
+      }
     } catch (_) {
-      if (audioUnlock) audioUnlock.hidden = false;
+      if (audioUnlock) {
+        audioUnlock.textContent = "Escuchar bienvenida de NEXO";
+        audioUnlock.hidden = false;
+      }
     }
   }
 
@@ -352,6 +358,7 @@
         setStatus("El navegador todavía no permite reproducir el audio. Comprueba el volumen y los permisos del sitio.");
       }
     } else if (!active && !connecting) {
+      welcomeAttempted = false;
       start();
     }
   });
