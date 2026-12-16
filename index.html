@@ -2554,7 +2554,44 @@ function nexoraLocalKnowledgeAnswer(question){
  return intro+"\n\n"+(key?data[key][index]:fallback);
 }
 
-async function askNexora(question){question=String(question||"").trim();if(!question){answerBox.hidden=false;answerBox.textContent="Escribe o di una pregunta primero.";return;}if(question.length>4000){answerBox.hidden=false;answerBox.textContent="La pregunta es demasiado larga.";return;}askButton.disabled=true;listenButton.disabled=true;answerBox.hidden=false;answerBox.textContent="Conectando con NEXORA y comprobando el servicio…";speakAnswerButton.hidden=true;try{const authClient=window.NEXORA_AUTH_STATE?.client;if(!authClient)throw new Error("Inicia sesión para utilizar el asistente NEXORA.");const {data:sessionData,error:sessionError}=await authClient.auth.getSession();const accessToken=sessionData?.session?.access_token;if(sessionError||!accessToken)throw new Error("Tu sesión no está activa. Inicia sesión y vuelve a intentarlo.");answerBox.textContent="Estoy pensando en tu pregunta…";const requestOptions={method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+accessToken},body:JSON.stringify({message:question,messages:[...nexoraConversation,{role:"user",content:question}]})};if(typeof AbortSignal!=="undefined"&&typeof AbortSignal.timeout==="function")requestOptions.signal=AbortSignal.timeout(90000);const response=await fetch(NEXORA_API,requestOptions);const data=await response.json();if(!response.ok)throw new Error(data.error||"No se pudo obtener la respuesta.");latestNexoraAnswer=data.answer||"No recibí una respuesta.";nexoraConversation.push({role:"user",content:question},{role:"assistant",content:latestNexoraAnswer});if(nexoraConversation.length>16)nexoraConversation=nexoraConversation.slice(-16);answerBox.textContent=latestNexoraAnswer;speakAnswerButton.hidden=!latestNexoraAnswer;voiceStatus.textContent="Respuesta recibida de NEXORA.";window.NEXORA_VOICE_ANSWER?.(latestNexoraAnswer);}catch(error){latestNexoraAnswer="No pude conectar con la inteligencia artificial: "+(error?.message||"error desconocido")+". Tu pregunta no se guardó en la conversación. Inténtalo nuevamente cuando se restablezca el servicio.";answerBox.textContent=latestNexoraAnswer;voiceStatus.textContent="La IA no está conectada. No se generó una respuesta.";speakAnswerButton.hidden=true;window.NEXORA_VOICE_ANSWER?.(latestNexoraAnswer);console.error("NEXORA IA no disponible:",error);}finally{askButton.disabled=false;listenButton.disabled=false;}}
+function nexoraExecuteNavigationRequest(raw){
+ const normalized=String(raw||"").toLocaleLowerCase("es").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[¿?¡!.,;:]/g," ").replace(/\\s+/g," ").trim();
+ const actionPrefix=/^(?:por favor )?(?:abre|abrir|ve a|ir a|quiero ir a|llevame a|muestrame|mostrar|entra a|entrar a|open|go to|show me)\\s+/;
+ if(!actionPrefix.test(normalized))return null;
+ const target=normalized.replace(actionPrefix,"").replace(/^(?:la|el|las|los)\\s+/,"").trim();
+ const areas=[
+  {names:["educacion financiera","finanzas","financiera"],selector:'[data-topic-entry="finanzas"]',label:"Educación Financiera"},
+  {names:["contabilidad","contable"],selector:'[data-topic-entry="contabilidad"]',label:"Contabilidad"},
+  {names:["tributacion","tributaria"],selector:'[data-topic-entry="tributacion"]',label:"Tributación"},
+  {names:["tecnologia educativa","tecnologia"],selector:'[data-go="tecnologia"]',label:"Tecnología Educativa"},
+  {names:["inclusion digital","inclusion"],selector:'[data-go="inclusion"]',label:"Inclusión Digital"}
+ ];
+ const area=areas.find(item=>item.names.includes(target));
+ if(area){
+  const control=document.querySelector(area.selector);
+  if(!control)return {error:"No encontré el acceso a "+area.label+" en esta pantalla."};
+  control.click();
+  return {message:"Estoy abriendo "+area.label+".",action:"area:"+area.label};
+ }
+ const routes=[
+  {names:["inicio","pagina principal","home"],view:"inicio",label:"Inicio"},
+  {names:["explorar","explorar areas","areas de aprendizaje"],view:"explorar",label:"Explorar áreas"},
+  {names:["guia nexora","guia"],view:"nexora",label:"Guía NEXORA"},
+  {names:["laboratorio","lab"],view:"laboratorio",label:"Laboratorio"},
+  {names:["comunidad"],view:"comunidad",label:"Comunidad"},
+  {names:["accesibilidad"],view:"accesibilidad",label:"Accesibilidad"},
+  {names:["perfil","mi perfil","mis avances","mi progreso"],view:"perfil",label:"Perfil"},
+  {names:["planes","modalidades"],view:"planes",label:"Planes"},
+  {names:["asesoria","herramientas"],view:"asesoria",label:"Herramientas y asesoría"},
+  {names:["privacidad","aviso de privacidad"],view:"privacidad",label:"Privacidad"}
+ ];
+ const route=routes.find(item=>item.names.includes(target));
+ if(!route)return null;
+ if(typeof showView!=="function")return {error:"La navegación no está disponible en este momento."};
+ showView(route.view);
+ return {message:"Te llevo a "+route.label+".",action:"view:"+route.view};
+}
+async function askNexora(question){question=String(question||"").trim();if(!question){answerBox.hidden=false;answerBox.textContent="Escribe o di una pregunta primero.";return;}if(question.length>4000){answerBox.hidden=false;answerBox.textContent="La pregunta es demasiado larga.";return;}const navigation=nexoraExecuteNavigationRequest(question);if(navigation){const reply=navigation.message||navigation.error;nexoraConversation.push({role:"user",content:question},{role:"assistant",content:reply});if(nexoraConversation.length>16)nexoraConversation=nexoraConversation.slice(-16);answerBox.hidden=false;answerBox.textContent=reply;latestNexoraAnswer=reply;speakAnswerButton.hidden=false;voiceStatus.textContent=reply;window.NEXORA_VOICE_ANSWER?.(reply);return;}askButton.disabled=true;listenButton.disabled=true;answerBox.hidden=false;answerBox.textContent="Conectando con NEXORA y comprobando el servicio…";speakAnswerButton.hidden=true;try{const authClient=window.NEXORA_AUTH_STATE?.client;if(!authClient)throw new Error("Inicia sesión para utilizar el asistente NEXORA.");const {data:sessionData,error:sessionError}=await authClient.auth.getSession();const accessToken=sessionData?.session?.access_token;if(sessionError||!accessToken)throw new Error("Tu sesión no está activa. Inicia sesión y vuelve a intentarlo.");answerBox.textContent="Estoy pensando en tu pregunta…";const requestOptions={method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+accessToken},body:JSON.stringify({message:question,messages:[...nexoraConversation,{role:"user",content:question}]})};if(typeof AbortSignal!=="undefined"&&typeof AbortSignal.timeout==="function")requestOptions.signal=AbortSignal.timeout(90000);const response=await fetch(NEXORA_API,requestOptions);const data=await response.json();if(!response.ok)throw new Error(data.error||"No se pudo obtener la respuesta.");latestNexoraAnswer=data.answer||"No recibí una respuesta.";nexoraConversation.push({role:"user",content:question},{role:"assistant",content:latestNexoraAnswer});if(nexoraConversation.length>16)nexoraConversation=nexoraConversation.slice(-16);answerBox.textContent=latestNexoraAnswer;speakAnswerButton.hidden=!latestNexoraAnswer;voiceStatus.textContent="Respuesta recibida de NEXORA.";window.NEXORA_VOICE_ANSWER?.(latestNexoraAnswer);}catch(error){latestNexoraAnswer="No pude conectar con la inteligencia artificial: "+(error?.message||"error desconocido")+". Tu pregunta no se guardó en la conversación. Inténtalo nuevamente cuando se restablezca el servicio.";answerBox.textContent=latestNexoraAnswer;voiceStatus.textContent="La IA no está conectada. No se generó una respuesta.";speakAnswerButton.hidden=true;window.NEXORA_VOICE_ANSWER?.(latestNexoraAnswer);console.error("NEXORA IA no disponible:",error);}finally{askButton.disabled=false;listenButton.disabled=false;}}
 askButton.addEventListener("click",()=>askNexora(questionBox.value));document.getElementById("nexoraNewChat")?.addEventListener("click",()=>{nexoraConversation=[];latestNexoraAnswer="";questionBox.value="";answerBox.hidden=true;answerBox.textContent="";speakAnswerButton.hidden=true;voiceStatus.textContent="Conversación nueva. NEXORA está lista para escucharte.";});questionBox.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();askNexora(questionBox.value);}});speakAnswerButton.addEventListener("click",()=>speak(latestNexoraAnswer));
 /* El único reconocedor de voz lo administra voice-conversation.js.
    No registrar otro listener aquí: dos SpeechRecognition simultáneos provocan
