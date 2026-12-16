@@ -291,6 +291,59 @@
     setTimeout(poll, 300);
   });
 
+
+  /* NEXORA_ACCESS_KEY_F_V1: acceso rápido por teclado, sin interferir con escritura ni lectores de pantalla. */
+  function cleanForSpeech(value) {
+    return String(value || "")
+      .replace(/\\*\\*(.*?)\\*\\*/g, "$1")
+      .replace(/__(.*?)__/g, "$1")
+      .replace(/\\*(.*?)\\*/g, "$1")
+      .replace(/_(.*?)_/g, "$1")
+      .replace(/^#{1,6}\\s*/gm, "")
+      .replace(/\\[(.*?)\\]\\((.*?)\\)/g, "$1")
+      .replace(/![(.*?)]\\((.*?)\\)/g, "$1")
+      .replace(/[*_~`#>|]/g, " ")
+      .replace(/\\s+/g, " ")
+      .trim();
+  }
+  /* Sobrescribe say para que nunca verbalice asteriscos ni marcas Markdown. */
+  const originalSay = say;
+  say = function(text, done) {
+    originalSay(cleanForSpeech(text), done);
+  };
+
+  document.addEventListener("keydown", event => {
+    if (event.defaultPrevented || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+    const target = event.target;
+    if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+    if (event.key === "Escape") {
+      if (active) {
+        event.preventDefault();
+        stopListening();
+        status.textContent = "Conversación detenida.";
+        say("He detenido la conversación. Pulsa la tecla F cuando quieras volver a hablar conmigo.");
+      }
+      return;
+    }
+    if (event.key.toLowerCase() !== "f" || event.shiftKey) return;
+    event.preventDefault();
+    if (!active) {
+      const panel = $("voicePanel");
+      if (panel) panel.hidden = false;
+      if (toggle) {
+        try { localStorage.setItem("nexora-voice-mode", "on"); } catch (_) {}
+        toggle.textContent = "Desactivar modo de voz";
+        toggle.setAttribute("aria-pressed", "true");
+        toggle.setAttribute("aria-expanded", "true");
+      }
+      updateModeStatus("Atajo de teclado activado. NEXORA está iniciando la conversación por voz.");
+      startConversation();
+    } else {
+      status.textContent = "NEXORA ya está escuchando. Puedes hacer tu pregunta.";
+      say("Ya estoy aquí. Te escucho. ¿Qué deseas aprender?");
+    }
+  }, true);
+
   if (!Recognition) {
     listen.textContent = "Micrófono no compatible";
     status.textContent = "La conversación por voz continua requiere un navegador compatible con reconocimiento de voz.";
