@@ -125,7 +125,7 @@ check("Control de versión del banco", assessment.includes("bank_version: bankVe
 check("Eliminación de cuenta autenticada", accountDelete.includes("auth.getUser(token)") && accountDelete.includes("deleteUser(user.id)"));
 check("Consentimiento y aviso de privacidad", html.includes('id="privacyConsent"') && html.includes("nexora_privacy_consents") && html.includes("existingConsentPanel"));
 check("Consentimiento exigido por el servidor", assessment.includes("nexora_privacy_consents") && assessment.includes("Antes de continuar, debes aceptar"));
-check("Reconsentimiento v3 y aviso de IA", html.includes('NEXORA_PRIVACY_VERSION="2026-12-05-v3"') && html.includes("se envía desde el servidor de NEXORA a OpenAI") && html.includes("meta.privacy_notice_version===NEXORA_PRIVACY_VERSION") && html.includes('onConflict:"user_id"') && assessment.includes('"2026-12-05-v3"') && server.includes("policy_version=eq.2026-12-05-v3"));
+check("Reconsentimiento v4 y aviso de IA y voz", html.includes('NEXORA_PRIVACY_VERSION="2026-12-15-v4"') && html.includes("Tu audio se procesa para responderte") && html.includes("meta.privacy_notice_version===NEXORA_PRIVACY_VERSION") && html.includes('onConflict:"user_id"') && assessment.includes('"2026-12-15-v4"') && server.includes("policy_version=eq.2026-12-15-v4"));
 check("Certificados emitidos por servidor", html.includes("window.NEXORA_DOWNLOAD_LEVEL_CERTIFICATE=async") && html.includes("window.NEXORA_DOWNLOAD_ROUTE_CERTIFICATE=async") && html.includes('action:"issue_certificate"'));
 check("Código único y verificación pública", html.includes("VERIFICACIÓN DIGITAL") && verifier.includes("nexora-verify-certificate") && verifyFunction.includes("maskName"));
 check("Registros de certificados protegidos", certificateMigration.includes("enable row level security") && certificateMigration.includes("revoke all on public.nexora_certificates from anon, authenticated"));
@@ -139,8 +139,8 @@ check("El aviso de actualización solo aparece cuando existe una versión pendie
 check("Consistencia de cinco áreas y 20 niveles", html.includes("TUS CINCO CAMINOS") && html.includes("100 niveles de las cinco áreas") && !/tres áreas|tres caminos|nueve niveles|tres niveles disponibles/i.test(html));
 check("Currículo base sin comentario desactualizado", !/75 niveles/i.test(baseCurriculum) && baseCurriculum.includes("niveles 1–15"));
 check("Evaluación con seis preguntas aleatorias", assessment.includes("slice(0, 6)") && assessment.includes("answers.length < 6"));
-check("Navegación y lectura por voz", voice.includes("handleVoiceCommand") && voice.includes("readCurrentSection") && voice.includes("abrir perfil") && voice.includes("educacion financiera") && voice.includes("tecnologia educativa") && voice.includes("inclusion digital") && voice.includes("normalize(\"NFD\").replace(/[\\u0300-\\u036f]/g, \"\")"));
-check("Aviso sobre procesamiento de voz", html.includes("puede procesar el audio"));
+check("Navegación real y lectura contextual en voz Realtime", voice.includes("function navigate(target)") && voice.includes("navigate_nexora") && voice.includes("function readSection()") && voice.includes("readSection()"));
+check("Aviso visible sobre procesamiento de voz", html.includes("Tu audio se procesa para responderte") && html.includes("no compartas contraseñas"));
 check("Asistente IA con autenticación y consentimiento", server.includes("requireNexoraUser") && server.includes("nexora_privacy_consents") && server.includes("userChatLimiter"));
 check("Cliente IA envía token de sesión", html.includes('Authorization":"Bearer "+accessToken'));
 check("Políticas RLS de datos propios", rlsMigration.includes("auth.uid() = user_id") && rlsMigration.includes("nexora_leaderboard_select_opted_in"));
@@ -156,7 +156,7 @@ check("Acceso rápido para teclado", html.includes('class="skip-link"') && html.
 check("Fundamentos tributarios iniciales SRI, RUC y RIMPE", html.includes("Conoce al SRI y los impuestos") && html.includes("RUC: identifica y actualiza tu registro") && html.includes("RIMPE: categorías y obligaciones básicas"));
 check("Currículo tributario con fuentes oficiales", baseCurriculum.includes("https://www.sri.gob.ec/rimpe") && baseCurriculum.includes("https://www.sri.gob.ec/impuesto-al-valor-agregado-iva") && baseCurriculum.includes("NAC-DGERCGC26-00000009"));
 check("Opciones aleatorias con clave de respuesta alineada", assessment.includes("shuffle(options.map") && assessment.includes("order.findIndex") && assessment.includes("answerKeys.push(answerIndex)"));
-check("Aviso de privacidad v3 con derechos y reglas para adolescentes", html.includes('NEXORA_PRIVACY_VERSION="2026-12-05-v3"') && html.includes("acceso, rectificación y actualización") && html.includes("desde los 15 años") && html.includes("canal oficial de contacto"));
+check("Aviso de privacidad v4 con derechos y reglas para adolescentes", html.includes('NEXORA_PRIVACY_VERSION="2026-12-15-v4"') && html.includes("acceso, rectificación y actualización") && html.includes("desde los 15 años") && html.includes("canal oficial de contacto"));
 
 check("Informe de evaluación protegido contra HTML inyectado", html.includes("report.replaceChildren()") && html.includes("makeReportText") && !html.includes("report.innerHTML="));
 
@@ -258,10 +258,10 @@ check("El selector ofrece español, inglés, portugués y francés", html.includ
 check("La capa de idiomas traduce interfaz, atributos y contenidos NEXORA 360", i18n.includes("MutationObserver") && i18n.includes("placeholder") && i18n.includes("data-nx-i18n") && i18n.includes("fr"));
 check("La preferencia de idioma se conserva entre visitas", i18n.includes('localStorage.getItem("nexora360_language")') && i18n.includes('localStorage.setItem("nexora360_language",l)'));
 check("La lectura guiada anuncia controles enfocados y resultados de acciones", html.includes('id="voiceGuidedReadToggle"') && accessibility.includes("focusin") && accessibility.includes("aria-label"));
-check("La síntesis y el reconocimiento de voz se adaptan al idioma seleccionado", voice.includes("voiceLocale") && voice.includes("recognizer.lang = voiceLocale()") && voice.includes("utterance.lang = voiceLocale()"));
-check("La guía local responde preguntas básicas cuando la IA no está disponible", html.includes("nexoraLocalKnowledgeAnswer") && html.includes("latestNexoraAnswer=nexoraLocalKnowledgeAnswer(question)"));
+check("La conversación Realtime configura entrada y respuesta de voz en español", server.includes('language: "es"') && server.includes('output: { voice: "marin" }') && server.includes("español natural") && voice.includes("RTCPeerConnection"));
+check("La interfaz muestra errores reales cuando la IA no está disponible", html.includes("if(data?.error)throw new Error(data.error)") && html.includes("El servidor de NEXORA está tardando"));
 check("Los recursos de idioma y accesibilidad están en la caché PWA reciente", sw.includes("nexora-i18n.js") && sw.includes("nexora-accessibility.js") && Number(sw.match(/nexora-shell-v(\d+)/)?.[1] || 0) >= 64);
-check("El panel de accesibilidad cierra el párrafo antes de abrir las herramientas", html.includes("controles de teclado.</p>\n<section class=\"nx-access-studio\"") && !html.includes("</style>\n</p></div></section>\n\n<section class=\"view\" id=\"view-planes\""));
+check("La sección de accesibilidad y su panel de voz conservan estructura HTML", html.includes('<section class="nx-access-studio"') && html.includes('id="voicePanel"') && html.indexOf("</main>") < html.indexOf('id="voicePanel"') && html.includes("</style>"));
 
 check("El selector de idioma también está disponible en el aula, clase de muestra y verificador", [classroom,sampleLesson,certificateVerifier].every(page => page.includes('id="nxLanguageSelect"') && page.includes('value="pt">Português') && page.includes('value="fr">Français')));
 check("Las páginas secundarias comparten lectura guiada y capa de traducción", [classroom,sampleLesson,certificateVerifier].every(page => page.includes('id="voiceGuidedReadToggle"') && page.includes('nexora-i18n.js') && page.includes('nexora-accessibility.js')));
