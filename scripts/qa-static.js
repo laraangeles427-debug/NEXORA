@@ -170,7 +170,7 @@ check("Progress summary accurately describes five areas and 100 levels", html.in
 
 
 check("Generated practical challenges use defined area-specific distractors", html.includes("const challengeOptions=[action,wrong.action,wrong.outcome]") && !html.includes("const challengeOptions=[action,weakAction"));
-check("All generated curriculum lessons escape untrusted text", html.includes("escapeHtml(concept)") && html.includes("escapeHtml(action)") && html.includes("escapeHtml(scenario)") && html.includes("escapeHtml(example)") && html.includes("escapeHtml(outcome)"));
+check("All generated curriculum lessons escape untrusted text", html.includes("escapeHtml(concept)") && html.includes("escapeHtml(action)") && !html.includes("<h4>3. Caso aplicado</h4>") && html.includes("escapeHtml(example)") && html.includes("escapeHtml(outcome)"));
 check("Menú principal organizado por funciones", html.includes("APRENDIZAJE") && html.includes("EXPERIENCIAS") && html.includes("CUENTA Y RECURSOS") && html.includes('aria-haspopup="true"'));
 check("Menú accesible con cierre por teclado y clic exterior", html.includes('event.key==="Escape"') && html.includes("closeNexoraMenu"));
 check("Etiqueta accesible del menú se mantiene actualizada al navegar", html.includes('setAttribute("aria-label","Abrir menú de secciones y herramientas")') && !html.includes('setAttribute("aria-label","Abrir menú de más funciones")'));
