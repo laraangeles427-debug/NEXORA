@@ -91,41 +91,62 @@
   }
 
   function navigate(target) {
-    const routes = {
-      inicio: ["view", "inicio"], explorar: ["view", "explorar"], historia: ["view", "historia"],
-      guia: ["view", "nexora"], aulas: ["view", "aprender"], laboratorio: ["view", "laboratorio"],
-      comunidad: ["view", "comunidad"], accesibilidad: ["view", "accesibilidad"], perfil: ["view", "perfil"],
-      planes: ["view", "planes"], herramientas: ["view", "asesoria"], privacidad: ["view", "privacidad"]
+    const aliases = {
+      disponibilidad: "accesibilidad",
+      acceso: "accesibilidad",
+      access: "accesibilidad",
+      "inclusion digital": "inclusion",
+      "tecnologia educativa": "tecnologia",
+      "educacion financiera": "finanzas",
+      financiera: "finanzas",
+      tributacion: "tributacion",
+      "mi perfil": "perfil",
+      "mi progreso": "perfil",
+      "herramientas practicas": "herramientas",
+      "nexora lab": "laboratorio",
+      "guia nexora": "guia",
+      "explorar areas": "explorar",
+      "aulas virtuales": "aulas"
     };
+    const key = String(target || "").toLocaleLowerCase("es").normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "").trim();
+    target = aliases[key] || key;
     const areas = {
       finanzas: ['[data-topic-entry="finanzas"]', "Educación Financiera"],
       contabilidad: ['[data-topic-entry="contabilidad"]', "Contabilidad"],
-      tributacion: ['[data-topic-entry="tributacion"]', "Tributación"],
-      tecnologia: ['[data-go="tecnologia"]', "Tecnología Educativa"],
-      inclusion: ['[data-go="inclusion"]', "Inclusión Digital"]
+      tributacion: ['[data-topic-entry="tributacion"]', "Tributación"]
     };
     if (areas[target]) {
       const [selector, label] = areas[target];
       const button = document.querySelector(selector);
       if (!button) return { ok: false, message: "No encontré el acceso a " + label + "." };
       button.click();
-      return { ok: true, message: "Abrí " + label + "." };
+      return { ok: true, message: "Abrí el acceso a " + label + "." };
     }
-    if (routes[target]) {
-      const [kind, value] = routes[target];
-      if (kind === "view" && value === "aprender" && !window.NEXORA_ACTIVE_LEARNING_AREA) {
-        return { ok: false, message: "Primero debes elegir un área de aprendizaje." };
-      }
-      if (kind === "view" && value === "aprender" && !window.NEXORA_AUTH_STATE?.user?.id) {
-        return { ok: false, message: "Para entrar a las aulas, primero inicia sesión." };
-      }
-      const button = document.querySelector('[data-view="' + value + '"]');
-      if (button) button.click();
-      else if (typeof window.showView === "function") window.showView(value);
-      else return { ok: false, message: "Esa sección no está disponible ahora." };
-      return { ok: true, message: "Abrí la sección " + value + "." };
+    const routes = {
+      inicio: "inicio", explorar: "explorar", historia: "historia", guia: "nexora",
+      aulas: "aprender", laboratorio: "laboratorio", comunidad: "comunidad",
+      accesibilidad: "accesibilidad", perfil: "perfil", planes: "planes",
+      herramientas: "asesoria", privacidad: "privacidad",
+      tecnologia: "tecnologia", inclusion: "inclusion"
+    };
+    const view = routes[target];
+    if (!view) return { ok: false, message: "No reconozco esa sección de NEXORA. Dime el nombre de la página que quieres abrir." };
+    if (view === "aprender" && !window.NEXORA_ACTIVE_LEARNING_AREA) {
+      return { ok: false, message: "Primero debes elegir un área de aprendizaje." };
     }
-    return { ok: false, message: "No reconozco esa sección de NEXORA." };
+    if (view === "aprender" && !window.NEXORA_AUTH_STATE?.user?.id) {
+      return { ok: false, message: "Para entrar a las aulas, primero inicia sesión." };
+    }
+    if (typeof window.showView !== "function") {
+      return { ok: false, message: "La navegación todavía no está disponible. Inténtalo otra vez." };
+    }
+    window.showView(view);
+    const actual = document.querySelector(".view.active");
+    if (!actual || actual.id !== "view-" + view) {
+      return { ok: false, message: "No pude abrir esa página. Puede requerir iniciar sesión o completar un paso previo." };
+    }
+    return { ok: true, message: "Ya abrí " + (view === "accesibilidad" ? "NEXORA Access, la página de accesibilidad" : "la página " + view) + "." };
   }
 
   function handleEvent(event) {
