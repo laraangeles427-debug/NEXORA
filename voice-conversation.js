@@ -86,7 +86,7 @@
   function getPageContext() {
     const view = document.querySelector(".view.active");
     const viewName = view?.id?.replace(/^view-/, "") || "sin sección";
-    const area = window.NEXORA_ACTIVE_LEARNING_AREA || "";
+    const area = window.NEXORA_ACTIVE_LEARNING_AREA || (viewName === "tecnologia" ? "tecnologia" : viewName === "inclusion" ? "inclusion" : "");
     const areaNames = {
       finanzas: "Educación Financiera", contabilidad: "Contabilidad",
       tributacion: "Tributación", tecnologia: "Tecnología Educativa",
@@ -138,100 +138,158 @@
     });
   }
 
-  function navigate(target, requestedLevel) {
+  async function navigate(target, requestedLevel) {
+    const normalize = value => String(value || "").toLocaleLowerCase("es").normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+    const key = normalize(target);
     const aliases = {
-      disponibilidad: "accesibilidad",
-      contable: "contabilidad",
-      "area contable": "contabilidad",
-      "parte contable": "contabilidad",
-      acceso: "accesibilidad",
-      access: "accesibilidad",
-      "inclusion digital": "inclusion",
-      "tecnologia educativa": "tecnologia",
-      "educacion financiera": "finanzas",
-      financiera: "finanzas",
-      tributacion: "tributacion",
-      "mi perfil": "perfil",
-      "mi progreso": "perfil",
-      "herramientas practicas": "herramientas",
-      "nexora lab": "laboratorio",
-      "guia nexora": "guia",
-      "explorar areas": "explorar",
-      "aulas virtuales": "aulas"
+      "home": "inicio", "pagina principal": "inicio", "pagina de inicio": "inicio",
+      "explorar nexora": "explorar", "explorar areas": "explorar", "cinco areas": "explorar",
+      "educacion financiera": "finanzas", "educacion financiera aula": "finanzas", "finanzas": "finanzas",
+      "financiera": "finanzas", "aula de finanzas": "finanzas",
+      "contable": "contabilidad", "area contable": "contabilidad", "parte contable": "contabilidad",
+      "aula de contabilidad": "contabilidad", "contabilidad": "contabilidad",
+      "tributario": "tributacion", "tributaria": "tributacion", "aula de tributacion": "tributacion",
+      "tecnologia educativa": "tecnologia", "aula de tecnologia": "tecnologia",
+      "inclusion digital": "inclusion", "aula de inclusion digital": "inclusion",
+      "mi perfil": "perfil", "mi progreso": "perfil", "perfil personal": "perfil",
+      "nexora lab": "laboratorio", "lab": "laboratorio", "laboratorio nexora": "laboratorio",
+      "evaluacion": "evaluaciones", "evaluacion de nivel": "evaluaciones", "evaluaciones": "evaluaciones",
+      "examen": "evaluaciones", "examen de nivel": "evaluaciones", "examen integrador": "evaluaciones",
+      "simulacro": "evaluaciones", "simulacros": "evaluaciones",
+      "aulas virtuales": "aulas", "entrar a las aulas": "aulas",
+      "guia nexora": "guia", "espacios nexora": "guia",
+      "herramientas practicas": "herramientas", "asesoria": "herramientas",
+      "herramientas de accesibilidad": "accesibilidad", "nexora access": "accesibilidad",
+      "acceso": "accesibilidad", "access": "accesibilidad", "disponibilidad": "accesibilidad",
+      "iniciar sesion": "cuenta", "registrarme": "cuenta",
+      "nexora juega": "play", "juegos": "play", "nexora 360": "nexora360",
+      "nuestra historia": "historia", "conocer nexora": "historia"
     };
-    const key = String(target || "").toLocaleLowerCase("es").normalize("NFD")
-      .replace(/[\\u0300-\\u036f]/g, "").trim();
     target = aliases[key] || key;
     const areaLabels = {
       finanzas: "Educación Financiera",
       contabilidad: "Contabilidad",
-      tributacion: "Tributación",
-      tecnologia: "Tecnología Educativa",
-      inclusion: "Inclusión Digital"
+      tributacion: "Tributación"
     };
+
+    if (target === "evaluaciones") {
+      const lessonPanel = $("lessonPanel");
+      const examPanel = $("levelExamPanel");
+      const examButton = $("startLevelExam");
+      if (lessonPanel && !lessonPanel.hidden) {
+        if (examPanel && !examPanel.hidden) {
+          examPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+          return { ok: true, message: "La evaluación de esta clase ya está abierta." };
+        }
+        if (examButton && !examButton.hidden && !examButton.disabled) {
+          examButton.click();
+          const opened = await new Promise(resolve => {
+            if (examPanel && !examPanel.hidden) return resolve(true);
+            const observer = new MutationObserver(() => {
+              if (examPanel && !examPanel.hidden) { observer.disconnect(); clearTimeout(timeout); resolve(true); }
+            });
+            if (examPanel) observer.observe(examPanel, { attributes: true, attributeFilter: ["hidden"] });
+            const timeout = setTimeout(() => { observer.disconnect(); resolve(false); }, 20000);
+          });
+          if (opened) {
+            examPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+            publishPageContext(true);
+            return { ok: true, message: "La evaluación de la clase está abierta." };
+          }
+          const feedback = $("inlineLessonResult")?.textContent?.trim();
+          return { ok: false, message: feedback || "La evaluación no terminó de cargar. Revisa el mensaje del aula e inténtalo nuevamente." };
+        }
+        return { ok: false, message: "La evaluación todavía está bloqueada. En esta clase debes completar la explicación, la práctica con al menos 70 % y el reto aplicado antes de iniciar el examen." };
+      }
+      if (window.NEXORA_ACTIVE_LEARNING_AREA && typeof window.showView === "function") {
+        window.showView("aprender");
+        return { ok: false, message: "Te llevé al aula activa. Abre el nivel que estás cursando; la evaluación aparece después de completar la clase, la práctica y el reto aplicado." };
+      }
+      window.showView?.("explorar");
+      return { ok: false, message: "Las evaluaciones se abren dentro de cada clase. Primero elige un área, entra a un nivel y completa sus actividades para habilitar el examen." };
+    }
+
     if (areaLabels[target]) {
       const label = areaLabels[target];
+      if (!window.NEXORA_AUTH_STATE?.user?.id) {
+        window.showView?.("cuenta");
+        return { ok: false, message: "Para entrar al aula de " + label + " primero debes iniciar sesión o crear tu cuenta." };
+      }
+      if (window.NEXORA_PRIVACY_REQUIRED) {
+        window.showView?.("privacidad");
+        return { ok: false, message: "Primero debes revisar y aceptar el aviso de privacidad para entrar al aula." };
+      }
       if (typeof window.openLearningArea !== "function") {
-        return { ok: false, message: "El aula de " + label + " todavía no está disponible. Recarga NEXORA e inténtalo otra vez." };
+        return { ok: false, message: "El aula de " + label + " no está disponible en esta versión." };
       }
       window.openLearningArea(target);
       const activeView = document.querySelector(".view.active");
-      if (activeView?.id === "view-aprender" && window.NEXORA_ACTIVE_LEARNING_AREA === target) {
-        if (requestedLevel !== undefined && requestedLevel !== null && String(requestedLevel).trim()) {
-          const rawLevel = String(requestedLevel).trim().toLocaleLowerCase("es");
-          const numericLevel = Number(rawLevel.replace(/^nivel\\s*/, ""));
-          const levelIds = { 1: "basico", 2: "intermedio", 3: "avanzado" };
-          const levelId = levelIds[numericLevel] || (/^nivel_\\d{2}$/.test(rawLevel) ? rawLevel :
-            (Number.isInteger(numericLevel) && numericLevel >= 4 && numericLevel <= 20 ? "nivel_" + String(numericLevel).padStart(2, "0") : rawLevel));
-          if (typeof window.openLearningLesson !== "function") {
-            return { ok: false, message: "El control de las lecciones todavía no está disponible. Recarga NEXORA e inténtalo otra vez." };
-          }
-          window.openLearningLesson(target, levelId);
-          const lessonPanel = $("lessonPanel");
-          if (!lessonPanel || lessonPanel.hidden) {
-            return { ok: false, message: "No pude abrir " + String(requestedLevel) + " de " + label + ". Puede estar bloqueado por tu progreso o no estar publicado." };
-          }
-          publishPageContext(true);
-          return { ok: true, message: "Abrí " + String(requestedLevel).replace(/^nivel\\s*/i, "nivel ") + " de " + label + " en tu sesión." };
+      if (activeView?.id !== "view-aprender" || window.NEXORA_ACTIVE_LEARNING_AREA !== target) {
+        return { ok: false, message: "No se abrió el aula de " + label + ". Comprueba tu sesión e inténtalo otra vez." };
+      }
+      if (requestedLevel !== undefined && requestedLevel !== null && String(requestedLevel).trim()) {
+        const rawLevel = normalize(requestedLevel);
+        const numericLevel = Number(rawLevel.replace(/^nivel\\s*/, ""));
+        const levelIds = { 1: "basico", 2: "intermedio", 3: "avanzado" };
+        const levelId = levelIds[numericLevel] || (/^nivel \\d{1,2}$/.test(rawLevel)
+          ? "nivel_" + String(numericLevel).padStart(2, "0")
+          : (/^nivel_\\d{2}$/.test(rawLevel) ? rawLevel : rawLevel.replace(/ /g, "_")));
+        if (typeof window.openLearningLesson !== "function") {
+          return { ok: false, message: "El control de las lecciones todavía no está disponible. Recarga NEXORA e inténtalo otra vez." };
+        }
+        window.openLearningLesson(target, levelId);
+        const lessonPanel = $("lessonPanel");
+        if (!lessonPanel || lessonPanel.hidden) {
+          return { ok: false, message: "No pude abrir " + String(requestedLevel) + " de " + label + ". Puede estar bloqueado por tu progreso o no estar publicado." };
         }
         publishPageContext(true);
-        return { ok: true, message: "Ya abrí el aula de " + label + "." };
+        return { ok: true, message: "Abrí " + String(requestedLevel) + " de " + label + " en tu sesión." };
       }
-      if (activeView?.id === "view-cuenta" || !window.NEXORA_AUTH_STATE?.user?.id) {
-        return { ok: false, message: "Para entrar al aula de " + label + " debes iniciar sesión primero. Después vuelve a pedirme que la abra." };
-      }
-      if (activeView?.id === "view-privacidad") {
-        return { ok: false, message: "Antes de entrar al aula de " + label + ", debes revisar y aceptar el aviso de privacidad." };
-      }
-      return { ok: false, message: "No se abrió el aula de " + label + ". Comprueba tu sesión e inténtalo otra vez." };
+      publishPageContext(true);
+      return { ok: true, message: "Abrí el aula de " + label + "." };
     }
+
     const routes = {
       inicio: "inicio", explorar: "explorar", historia: "historia", guia: "nexora",
       aulas: "aprender", laboratorio: "laboratorio", comunidad: "comunidad",
-      accesibilidad: "accesibilidad", perfil: "perfil", planes: "planes",
-      herramientas: "asesoria", privacidad: "privacidad",
-      tecnologia: "tecnologia", inclusion: "inclusion"
+      play: "play", nexora360: "nexora360", accesibilidad: "accesibilidad",
+      perfil: "perfil", planes: "planes", herramientas: "asesoria",
+      privacidad: "privacidad", tecnologia: "tecnologia", inclusion: "inclusion", cuenta: "cuenta"
     };
     const view = routes[target];
-    if (!view) return { ok: false, message: "No reconozco esa sección de NEXORA. Dime el nombre de la página que quieres abrir." };
+    if (!view) {
+      return { ok: false, message: "No reconocí esa solicitud. Puedo abrir las secciones disponibles de NEXORA; dime el nombre, por ejemplo Mi perfil, NEXORA Lab o una de las cinco áreas." };
+    }
     if (view === "aprender" && !window.NEXORA_ACTIVE_LEARNING_AREA) {
-      return { ok: false, message: "Primero debes elegir un área de aprendizaje." };
+      window.showView?.("explorar");
+      return { ok: false, message: "Primero elige una de las áreas de aprendizaje para abrir sus aulas." };
     }
     if (view === "aprender" && !window.NEXORA_AUTH_STATE?.user?.id) {
+      window.showView?.("cuenta");
       return { ok: false, message: "Para entrar a las aulas, primero inicia sesión." };
     }
     if (typeof window.showView !== "function") {
-      return { ok: false, message: "La navegación todavía no está disponible. Inténtalo otra vez." };
+      return { ok: false, message: "La navegación todavía no está disponible. Recarga NEXORA e inténtalo otra vez." };
     }
     window.showView(view);
     const actual = document.querySelector(".view.active");
     if (!actual || actual.id !== "view-" + view) {
-      return { ok: false, message: "No pude abrir esa página. Puede requerir iniciar sesión o completar un paso previo." };
+      return { ok: false, message: "No pude abrir " + view + ". Puede requerir iniciar sesión o completar un paso previo." };
     }
-    return { ok: true, message: "Ya abrí " + (view === "accesibilidad" ? "NEXORA Access, la página de accesibilidad" : "la página " + view) + "." };
+    publishPageContext(true);
+    const names = {
+      inicio: "Inicio", explorar: "Explorar las cinco áreas", historia: "Conocer NEXORA",
+      nexora: "Guía NEXORA", aprender: "Aulas virtuales", laboratorio: "NEXORA Lab",
+      comunidad: "Comunidad", play: "NEXORA Juega", nexora360: "NEXORA 360",
+      accesibilidad: "NEXORA Access", perfil: "Mi perfil", planes: "Planes",
+      asesoria: "Herramientas prácticas", privacidad: "Privacidad y seguridad",
+      tecnologia: "Tecnología Educativa", inclusion: "Inclusión Digital", cuenta: "Tu cuenta"
+    };
+    return { ok: true, message: "Abrí " + (names[view] || view) + " en tu página." };
   }
 
-  function handleEvent(event) {
+  async function handleEvent(event) {
     if (!event || typeof event.type !== "string") return;
     if (event.type === "session.created" || event.type === "session.updated") {
       setPulse("listening", "NEXO está escuchando");
@@ -267,7 +325,7 @@
       try { args = JSON.parse(event.arguments || "{}"); } catch (_) {}
       const result = event.name === "get_page_context"
         ? { ok: true, context: getPageContext() }
-        : navigate(args.target, args.level);
+        : await navigate(args.target, args.level);
       send({
         type: "conversation.item.create",
         item: {
@@ -358,7 +416,7 @@
         send({ type: "response.create", response: { instructions: "Da esta bienvenida cálida y natural, sin alargarla: Hola, ¡bienvenida a NEXORA! Soy NEXO, tu compañero de aprendizaje. ¿Qué te gustaría descubrir, aprender o hacer hoy? Ya recibiste el contexto de la página y la sesión activa; úsalo si la persona pregunta qué está haciendo, dónde está o qué contenido tiene abierto. Después escucha y conversa con naturalidad." } });
       };
       channel.onmessage = message => {
-        try { handleEvent(JSON.parse(message.data)); } catch (_) {}
+        try { Promise.resolve(handleEvent(JSON.parse(message.data))).catch(() => {}); } catch (_) {}
       };
       channel.onclose = () => {
         if (active) setStatus("La sesión de voz se cerró. Puedes iniciarla otra vez.");
