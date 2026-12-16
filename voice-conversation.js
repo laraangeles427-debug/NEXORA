@@ -35,7 +35,8 @@
     utterance.lang = voiceLocale();
     const matchingVoice = window.speechSynthesis.getVoices().find(voice => voice.lang.toLowerCase().startsWith(utterance.lang.slice(0,2)));
     if (matchingVoice) utterance.voice = matchingVoice;
-    utterance.rate = 0.9;
+    utterance.rate = 0.97;
+    utterance.pitch = 1.02;
     utterance.onend = () => { if (active && done) done(); };
     utterance.onerror = () => { if (active && done) done(); };
     window.speechSynthesis.speak(utterance);
@@ -100,10 +101,10 @@
       { names: ["tecnologia educativa", "tecnologia", "educational technology", "technology", "tecnologia educacional", "technologies éducatives"], selector: '[data-go="tecnologia"]', label: "Tecnología Educativa" },
       { names: ["inclusion digital", "inclusion", "digital inclusion", "inclusão digital", "inclusion numérique"], selector: '[data-go="inclusion"]', label: "Inclusión Digital" }
     ];
-    const prefix = /^(?:por favor )?(?:abre|abrir|ir a|ve a|muestrame|mostrar|quiero ir a|llevame a|open|go to|show me|ouvrir|aller a|abra|ir para) /;
+    const prefix = /^(?:por favor )?(?:quiero aprender|quiero estudiar|ensename|ensename|aprende|aprendamos|abre|abrir|ir a|ve a|muestrame|mostrar|quiero ir a|llevame a|llevame|open|go to|show me|ouvrir|aller a|abra|ir para) /;
     const explicitBack = phrase === "volver al inicio" || phrase === "regresar al inicio";
     const target = prefix.test(phrase) ? phrase.replace(prefix, "") : phrase;
-    const area = areas.find(item => item.names.includes(target));
+    const area = areas.find(item => item.names.some(name => target === name || target.includes(name) || name.includes(target)) && target.length < 100);
     if (area) {
       const button = document.querySelector(area.selector);
       if (!button) { speakCommand("No encuentro el acceso a " + area.label + "."); return true; }
@@ -169,7 +170,6 @@
         question.value = transcript;
         waitingAnswer = true;
         status.textContent = "He escuchado tu pregunta. Estoy preparando la respuesta.";
-        say("He escuchado tu pregunta.");
         ask.click();
       };
       recognizer.onerror = event => {
@@ -181,7 +181,8 @@
           listen.textContent = "🎙️ Iniciar conversación por voz";
           listen.setAttribute("aria-pressed", "false");
         } else if (event.error !== "aborted" && event.error !== "no-speech") {
-          status.textContent = "No pude reconocer la voz. Vuelve a hablar después de la indicación.";
+          status.textContent = "No te escuché con claridad. Puedes volver a hablar; sigo aquí.";
+          if (event.error === "network") scheduleListening(1200);
         }
       };
       recognizer.onend = () => {
@@ -259,37 +260,23 @@
     }
   }, true);
 
-  /* Cuando la IA termina, leer la respuesta y volver a abrir el micrófono. */
+  /* La interfaz avisa directamente cuando llega la respuesta; no se sondea cada medio segundo. */
+  window.NEXORA_VOICE_ANSWER = function(text) {
+    if (!active) return;
+    waitingAnswer = true;
+    const clean = cleanForSpeech(text);
+    status.textContent = "NEXORA respondió. Puedes continuar la conversación.";
+    say(clean, () => {
+      waitingAnswer = false;
+      scheduleListening(350);
+    });
+  };
   ask.addEventListener("click", () => {
     if (!active) return;
     waitingAnswer = true;
-    const before = answer.textContent;
-    let attempts = 0;
-    const poll = () => {
-      if (!active) return;
-      attempts++;
-      const text = answer.textContent.trim();
-      const loading = /preparando tu respuesta/i.test(text);
-      if (text && !loading && (text !== before || attempts > 2)) {
-        if (/no pude conectar|no se pudo completar/i.test(text)) {
-          waitingAnswer = false;
-          say("No pude conectar con NEXORA. Comprueba la conexión a internet.", () => scheduleListening(700));
-        } else {
-          say(text, () => {
-            waitingAnswer = false;
-            status.textContent = "Puedes continuar hablando. NEXORA te escucha.";
-            scheduleListening(450);
-          });
-        }
-      } else if (attempts < 120) {
-        setTimeout(poll, 500);
-      } else {
-        waitingAnswer = false;
-        say("La respuesta está tardando. Puedes repetir tu pregunta.", () => scheduleListening(700));
-      }
-    };
-    setTimeout(poll, 300);
+    status.textContent = "Te escuché. Estoy preparando mi respuesta.";
   });
+
 
 
   /* NEXORA_ACCESS_KEY_F_V2: acceso por teclado y activación desde controles, sin interferir con formularios. */
