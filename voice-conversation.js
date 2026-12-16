@@ -26,10 +26,17 @@
 
   function pauseRecognitionForSpeech() {
     clearTimeout(restartTimer);
-    if (recognizer && listening) {
-      const current = recognizer;
-      listening = false;
-      try { current.stop(); } catch (_) { try { current.abort(); } catch (_) {} }
+    const current = recognizer;
+    recognizer = null;
+    listening = false;
+    if (current) {
+      /* Desconecta todos los eventos antes de abortar: Chrome puede entregar
+         un resultado final tardío al cerrar SpeechRecognition con stop(). */
+      current.onresult = null;
+      current.onerror = null;
+      current.onend = null;
+      current.onstart = null;
+      try { current.abort(); } catch (_) {}
     }
   }
 
@@ -160,7 +167,7 @@
   }
 
   function startListening() {
-    if (!active || waitingAnswer || listening || !Recognition) return;
+    if (!active || waitingAnswer || listening || !Recognition || window.speechSynthesis?.speaking) return;
     try {
       recognizer = new Recognition();
       recognizer.lang = voiceLocale();
@@ -174,21 +181,23 @@
         listen.setAttribute("aria-pressed", "true");
       };
       recognizer.onresult = event => {
+        /* Ignora cualquier evento tardío o recibido mientras NEXORA está hablando. */
+        if (!active || waitingAnswer || window.speechSynthesis?.speaking) return;
         const transcript = (event.results?.[0]?.[0]?.transcript || "").trim();
         if (!transcript) return;
-        /* Cierra el reconocimiento ANTES de ejecutar comandos o enviar texto. Así el TTS nunca se escucha a sí mismo. */
         waitingAnswer = true;
         pauseRecognitionForSpeech();
         if (handleVoiceCommand(transcript)) return;
         lastQuestion = transcript;
         question.value = transcript;
-        waitingAnswer = true;
-        status.textContent = "He escuchado tu pregunta. Estoy preparando la respuesta.";
+        status.textContent = "Te escuché. Estoy preparando la respuesta.";
         ask.click();
       };
+      const thisRecognizer = recognizer;
       recognizer.onerror = event => {
+        if (recognizer !== thisRecognizer) return;
         listening = false;
-        if (!active) return;
+        if (!active || waitingAnswer) return;
         if (event.error === "not-allowed" || event.error === "service-not-allowed") {
           active = false;
           status.textContent = "No tengo permiso para usar el micrófono. Autorízalo en el navegador y vuelve a activar el modo de conversación.";
@@ -200,8 +209,10 @@
         }
       };
       recognizer.onend = () => {
+        if (recognizer !== thisRecognizer) return;
         listening = false;
-        if (active && !waitingAnswer) scheduleListening(650);
+        recognizer = null;
+        if (active && !waitingAnswer && !window.speechSynthesis?.speaking) scheduleListening(650);
       };
       recognizer.start();
     } catch (_) {
