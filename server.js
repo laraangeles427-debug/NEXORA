@@ -135,7 +135,7 @@ app.post("/api/realtime/session", requireNexoraUser, ipChatLimiter, userChatLimi
           properties: {
             target: {
               type: "string",
-              enum: ["inicio","explorar","historia","guia","aulas","laboratorio","comunidad","accesibilidad","perfil","planes","herramientas","privacidad","finanzas","contabilidad","tributacion","tecnologia","inclusion"]
+              enum: ["inicio","explorar","historia","guia","aulas","laboratorio","comunidad","accesibilidad","perfil","planes","herramientas","privacidad","finanzas","contabilidad","tributacion","tecnologia","inclusion","disponibilidad","acceso","access","educacion financiera","inclusion digital","tecnologia educativa","mi perfil","mi progreso","herramientas practicas","nexora lab","guia nexora","explorar areas","aulas virtuales","financiera"]
             }
           },
           required: ["target"],
