@@ -292,21 +292,22 @@
   });
 
 
-  /* NEXORA_ACCESS_KEY_F_V1: acceso rápido por teclado, sin interferir con escritura ni lectores de pantalla. */
+  /* NEXORA_ACCESS_KEY_F_V2: acceso por teclado y activación desde controles, sin interferir con formularios. */
   function cleanForSpeech(value) {
     return String(value || "")
-      .replace(/\\*\\*(.*?)\\*\\*/g, "$1")
-      .replace(/__(.*?)__/g, "$1")
-      .replace(/\\*(.*?)\\*/g, "$1")
-      .replace(/_(.*?)_/g, "$1")
-      .replace(/^#{1,6}\\s*/gm, "")
-      .replace(/\\[(.*?)\\]\\((.*?)\\)/g, "$1")
-      .replace(/![(.*?)]\\((.*?)\\)/g, "$1")
-      .replace(/[*_~`#>|]/g, " ")
-      .replace(/\\s+/g, " ")
+      .replace(/\*\*(.*?)\*\*/gs, "$1")
+      .replace(/__(.*?)__/gs, "$1")
+      .replace(/\*(.*?)\*/gs, "$1")
+      .replace(/_(.*?)_/gs, "$1")
+      .replace(/^#{1,6}\s*/gm, "")
+      .replace(/\[(.*?)\]\((.*?)\)/g, "$1")
+      .replace(/!\[(.*?)\]\((.*?)\)/g, "$1")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/https?:\/\/\S+/g, " enlace")
+      .replace(/[\*_~`#>|]/g, " ")
+      .replace(/\s+/g, " ")
       .trim();
   }
-  /* Sobrescribe say para que nunca verbalice asteriscos ni marcas Markdown. */
   const originalSay = say;
   say = function(text, done) {
     originalSay(cleanForSpeech(text), done);
@@ -321,7 +322,7 @@
         event.preventDefault();
         stopListening();
         status.textContent = "Conversación detenida.";
-        say("He detenido la conversación. Pulsa la tecla F cuando quieras volver a hablar conmigo.");
+        say("He detenido la conversación. Pulsa F cuando quieras volver a hablar conmigo.");
       }
       return;
     }
@@ -339,10 +340,31 @@
       updateModeStatus("Atajo de teclado activado. NEXORA está iniciando la conversación por voz.");
       startConversation();
     } else {
-      status.textContent = "NEXORA ya está escuchando. Puedes hacer tu pregunta.";
-      say("Ya estoy aquí. Te escucho. ¿Qué deseas aprender?");
+      status.textContent = "NEXORA ya está escuchando.";
+      say("Ya estoy aquí. Te escucho. ¿Qué necesitas?");
     }
   }, true);
+
+  /* En modo accesible, cualquier botón o enlace puede reabrir el asistente.
+     No cancela la acción original ni interfiere con controles del propio asistente. */
+  document.addEventListener("click", event => {
+    if (!storedOn() || active) return;
+    const target = event.target && event.target.closest
+      ? event.target.closest("button, a, [role='button'], [role='link']")
+      : null;
+    if (!target || target.closest("#voicePanel") || target.id === "voiceToggle" ||
+        target.id === "voiceGuidedReadToggle") return;
+    const panel = $("voicePanel");
+    if (panel) panel.hidden = false;
+    if (toggle) {
+      toggle.textContent = "Desactivar modo de voz";
+      toggle.setAttribute("aria-pressed", "true");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+    status.textContent = "Abriendo el asistente de voz.";
+    startConversation();
+  }, true);
+
 
   if (!Recognition) {
     listen.textContent = "Micrófono no compatible";
